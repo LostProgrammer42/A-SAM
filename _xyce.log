@@ -1,0 +1,726 @@
+
+*****
+***** Welcome to the Xyce(TM) Parallel Electronic Simulator
+*****
+***** This is version Xyce DEVELOPMENT-202507290020-(Release-7.10.0-40-g44e1f165)-opensource
+***** Date: Fri Aug 15 23:17:31 IST 2025
+
+
+***** Executing netlist _xyce.sp
+
+***** Reading and parsing netlist...
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG02:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG05:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG19:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG28:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG17:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__T:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 91428
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM2_:SKY130_FD_PR__NFET_01V8__MODEL.161:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice
+ at or near line 69720
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG00:X__F:XM3_:SKY130_FD_PR__NFET_01V8__MODEL.80:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG10:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 56487
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG10:X__T:XM0_:SKY130_FD_PR__PFET_01V8__MODEL.98:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG10:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Model card specifies BSIM4 version 4.5 which is older than the oldest version
+ supported in Xyce (4.6.1).  Using oldest version available.
+ 
+Netlist warning in file
+ /home/stavan/skywater-pdk/libraries/sky130_fd_pr/latest/models/../cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice
+ at or near line 49089
+ Device model
+ XCPU:XRF:XE271:X__PASSTHRU__:XG10:X__T:XM1_:SKY130_FD_PR__PFET_01V8__MODEL.71:
+ Given pbswgd is less than 0.1. Pbswgd is set to 0.1
+Maximum warning count has been exceeded and will no longer be displayed
+***** Setting up topology...
+
+***** Device Count Summary ...
+       C level 1 (Capacitor)                             75382
+       M level 14 (BSIM4)                               409073
+       V level 1 (Independent Voltage Source)                2
+       YADC level 1 (Analog to Digital Interface) (ADC)    131
+       YDAC level 1 (Digital to Analog Interface) (DAC)     68
+       -------------------------------------------------------
+       Total Devices                                    484656
+***** Setting up matrix structure...
+***** Number of Unknowns = 2271387
+***** Initializing...
+

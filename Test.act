@@ -1,0 +1,4756 @@
+import "A-SAM.act";
+import "syn/qdi/_all_.act";
+open syn;
+import "expr.act";
+
+defproc sdt_Reg_File <: Reg_File ()
++{
+  syn::sdtvar<1> rw;
+  syn::sdtchan<5> write_address;
+  syn::sdtchan<32> write_in;
+  syn::sdtvar<5> addresses;
+  syn::sdtchan<1> rw_chan;
+  syn::sdtchan<5> read_address1;
+  syn::sdtchan<32> read_out2;
+  syn::sdtvar<32> registers;
+  syn::sdtvar<32> data_in;
+  syn::sdtchan<5> read_address2;
+  syn::sdtchan<32> read_out1;
+}
+{
+ refine {
+   syn::muxinport<5,1> write__address_muxi(write_address);
+   syn::var_int_ports<32,1,2> var_registers_59_6(registers[9]);
+   syn::var_int_ports<32,1,2> var_registers_520_6(registers[20]);
+   syn::var_int_ports<32,1,2> var_registers_524_6(registers[24]);
+   syn::muxinport<1,1> rw__chan_muxi(rw_chan);
+   syn::var_int_ports<32,1,2> var_registers_522_6(registers[22]);
+   syn::muxinport<32,1> write__in_muxi(write_in);
+   syn::var_int_ports<32,1,2> var_registers_52_6(registers[2]);
+   syn::var_int_ports<32,1,2> var_registers_513_6(registers[13]);
+   syn::var_int_ports<32,1,2> var_registers_55_6(registers[5]);
+   syn::var_int_ports<32,1,2> var_registers_50_6(registers[0]);
+   syn::muxoutport<32,31> read__out1_muxo(read_out1);
+   syn::muxoutport<32,31> read__out2_muxo(read_out2);
+   syn::var_int_ports<32,1,2> var_registers_56_6(registers[6]);
+   syn::var_int_ports<32,1,2> var_registers_54_6(registers[4]);
+   syn::var_int_ports<5,1,47> var_addresses_51_6(addresses[1]);
+   syn::var_int_ports<5,1,47> var_addresses_50_6(addresses[0]);
+   syn::var_int_ports<32,1,2> var_registers_526_6(registers[26]);
+   syn::var_int_ports<32,1,2> var_registers_57_6(registers[7]);
+   syn::muxinport<5,1> read__address2_muxi(read_address2);
+   syn::var_int_ports<1,1,2> var_rw(rw);
+   syn::var_int_ports<32,1,2> var_registers_519_6(registers[19]);
+   syn::var_int_ports<32,1,31> var_data__in(data_in);
+   syn::var_int_ports<32,1,2> var_registers_512_6(registers[12]);
+   syn::var_int_ports<32,1,2> var_registers_517_6(registers[17]);
+   syn::var_int_ports<32,1,2> var_registers_528_6(registers[28]);
+   syn::var_int_ports<32,1,2> var_registers_58_6(registers[8]);
+   syn::var_int_ports<32,1,2> var_registers_53_6(registers[3]);
+   syn::muxinport<5,1> read__address1_muxi(read_address1);
+   syn::var_int_ports<32,1,2> var_registers_514_6(registers[14]);
+   syn::var_int_ports<32,1,2> var_registers_518_6(registers[18]);
+   syn::var_int_ports<32,1,2> var_registers_521_6(registers[21]);
+   syn::var_int_ports<32,1,2> var_registers_527_6(registers[27]);
+   syn::var_int_ports<32,1,2> var_registers_510_6(registers[10]);
+   syn::var_int_ports<32,1,2> var_registers_525_6(registers[25]);
+   syn::var_int_ports<32,1,2> var_registers_530_6(registers[30]);
+   syn::var_int_ports<32,1,2> var_registers_529_6(registers[29]);
+   syn::var_int_ports<32,1,2> var_registers_51_6(registers[1]);
+   syn::var_int_ports<32,1,2> var_registers_516_6(registers[16]);
+   syn::var_int_ports<5,1,47> var_addresses_52_6(addresses[2]);
+   syn::var_int_ports<32,1,2> var_registers_511_6(registers[11]);
+   syn::var_int_ports<32,1,2> var_registers_515_6(registers[15]);
+   syn::var_int_ports<32,1,2> var_registers_523_6(registers[23]);
+   a1of1 c0;
+   syn::expr::const<1,1> e0;
+   a1of1 c1;
+   a1of1 c2;
+   syn::recvport<1,1> s_0(c2,rw__chan_muxi.m[0],var_rw.in[0]);   a1of1 c3;
+  syn::expr::nullint<1> e1(var_rw.out[0]);
+   syn::expr::blk0 e2(e1.out);
+   // wrap and ctl bypass
+   syn::expr::null e3(e2.out);
+   //end expr blk0
+   syn::sdtvar<1> fvar0;
+   syn::var_int_ports<1,1,1> var_fvar0(fvar0);
+   a1of1 c4;
+   syn::transfer<1> s_1(c4, e3.out,var_fvar0.in[0]);
+   a1of1 c5;
+   syn::fullseq s_2(c5,c4);
+  syn::expr::nullint<1> e4(var_fvar0.out[0]);
+   syn::expr::null e5;
+   e5.out.r = c5.r; c5.a = e4.out.r; e5.out.d=e4.out.d;
+  syn::expr::nullint<1> e6(var_rw.out[1]);
+   syn::expr::blk1 e7(e6.out);
+   // wrap and ctl bypass
+   syn::expr::null e8(e7.out);
+   //end expr blk1
+   syn::sdtvar<1> fvar1;
+   syn::var_int_ports<1,1,1> var_fvar1(fvar1);
+   a1of1 c6;
+   syn::transfer<1> s_3(c6, e8.out,var_fvar1.in[0]);
+   a1of1 c7;
+   syn::fullseq s_4(c7,c6);
+  syn::expr::nullint<1> e9(var_fvar1.out[0]);
+   syn::expr::null e10;
+   e10.out.r = c7.r; c7.a = e9.out.r; e10.out.d=e9.out.d;
+   a1of1 c8;
+   a1of1 c9;
+   a1of1 c10;
+   a1of1 c11;
+   syn::semi<1> s_5(c10,{c11});
+   syn::recvport<5,5> s_6(c11,read__address1_muxi.m[0],var_addresses_51_6.in[0]);   a1of1 c12;
+   a1of1 c13;
+   syn::semi<1> s_7(c12,{c13});
+   syn::recvport<5,5> s_8(c13,read__address2_muxi.m[0],var_addresses_52_6.in[0]);   syn::comma<2> s_9(c9,{c10,c12});
+   a1of1 c14;
+   a1of1 c15;
+   a1of1 c16;
+   syn::semi<1> s_10(c15,{c16});
+  syn::expr::nullint<5> e11(var_addresses_51_6.out[0]);
+  syn::expr::nullint<5> e12(var_addresses_51_6.out[1]);
+   syn::expr::wrap_to_array<5> e13(e12.out);
+   syn::expr::wrap_to_array<5> e14(e11.out);
+   syn::expr::blk2 e15(e13.out, e14.out);
+   // wrap and ctl bypass
+   syn::expr::null e16(e15.out);
+   //end expr blk2
+   syn::sdtvar<1> fvar2;
+   syn::var_int_ports<1,1,1> var_fvar2(fvar2);
+   a1of1 c17;
+   syn::transfer<1> s_11(c17, e16.out,var_fvar2.in[0]);
+   a1of1 c18;
+   syn::fullseq s_12(c18,c17);
+  syn::expr::nullint<1> e17(var_fvar2.out[0]);
+   syn::expr::null e18;
+   e18.out.r = c18.r; c18.a = e17.out.r; e18.out.d=e17.out.d;
+  syn::expr::nullint<5> e19(var_addresses_51_6.out[2]);
+  syn::expr::nullint<5> e20(var_addresses_51_6.out[3]);
+   syn::expr::wrap_to_array<5> e21(e20.out);
+   syn::expr::wrap_to_array<5> e22(e19.out);
+   syn::expr::blk3 e23(e21.out, e22.out);
+   // wrap and ctl bypass
+   syn::expr::null e24(e23.out);
+   //end expr blk3
+   syn::sdtvar<1> fvar3;
+   syn::var_int_ports<1,1,1> var_fvar3(fvar3);
+   a1of1 c19;
+   syn::transfer<1> s_13(c19, e24.out,var_fvar3.in[0]);
+   a1of1 c20;
+   syn::fullseq s_14(c20,c19);
+  syn::expr::nullint<1> e25(var_fvar3.out[0]);
+   syn::expr::null e26;
+   e26.out.r = c20.r; c20.a = e25.out.r; e26.out.d=e25.out.d;
+  syn::expr::nullint<5> e27(var_addresses_51_6.out[4]);
+  syn::expr::nullint<5> e28(var_addresses_51_6.out[5]);
+   syn::expr::wrap_to_array<5> e29(e28.out);
+   syn::expr::wrap_to_array<5> e30(e27.out);
+   syn::expr::blk4 e31(e29.out, e30.out);
+   // wrap and ctl bypass
+   syn::expr::null e32(e31.out);
+   //end expr blk4
+   syn::sdtvar<1> fvar4;
+   syn::var_int_ports<1,1,1> var_fvar4(fvar4);
+   a1of1 c21;
+   syn::transfer<1> s_15(c21, e32.out,var_fvar4.in[0]);
+   a1of1 c22;
+   syn::fullseq s_16(c22,c21);
+  syn::expr::nullint<1> e33(var_fvar4.out[0]);
+   syn::expr::null e34;
+   e34.out.r = c22.r; c22.a = e33.out.r; e34.out.d=e33.out.d;
+  syn::expr::nullint<5> e35(var_addresses_51_6.out[6]);
+  syn::expr::nullint<5> e36(var_addresses_51_6.out[7]);
+   syn::expr::wrap_to_array<5> e37(e36.out);
+   syn::expr::wrap_to_array<5> e38(e35.out);
+   syn::expr::blk5 e39(e37.out, e38.out);
+   // wrap and ctl bypass
+   syn::expr::null e40(e39.out);
+   //end expr blk5
+   syn::sdtvar<1> fvar5;
+   syn::var_int_ports<1,1,1> var_fvar5(fvar5);
+   a1of1 c23;
+   syn::transfer<1> s_17(c23, e40.out,var_fvar5.in[0]);
+   a1of1 c24;
+   syn::fullseq s_18(c24,c23);
+  syn::expr::nullint<1> e41(var_fvar5.out[0]);
+   syn::expr::null e42;
+   e42.out.r = c24.r; c24.a = e41.out.r; e42.out.d=e41.out.d;
+  syn::expr::nullint<5> e43(var_addresses_51_6.out[8]);
+  syn::expr::nullint<5> e44(var_addresses_51_6.out[9]);
+   syn::expr::wrap_to_array<5> e45(e44.out);
+   syn::expr::wrap_to_array<5> e46(e43.out);
+   syn::expr::blk6 e47(e45.out, e46.out);
+   // wrap and ctl bypass
+   syn::expr::null e48(e47.out);
+   //end expr blk6
+   syn::sdtvar<1> fvar6;
+   syn::var_int_ports<1,1,1> var_fvar6(fvar6);
+   a1of1 c25;
+   syn::transfer<1> s_19(c25, e48.out,var_fvar6.in[0]);
+   a1of1 c26;
+   syn::fullseq s_20(c26,c25);
+  syn::expr::nullint<1> e49(var_fvar6.out[0]);
+   syn::expr::null e50;
+   e50.out.r = c26.r; c26.a = e49.out.r; e50.out.d=e49.out.d;
+  syn::expr::nullint<5> e51(var_addresses_51_6.out[10]);
+  syn::expr::nullint<5> e52(var_addresses_51_6.out[11]);
+   syn::expr::wrap_to_array<5> e53(e52.out);
+   syn::expr::wrap_to_array<5> e54(e51.out);
+   syn::expr::blk7 e55(e53.out, e54.out);
+   // wrap and ctl bypass
+   syn::expr::null e56(e55.out);
+   //end expr blk7
+   syn::sdtvar<1> fvar7;
+   syn::var_int_ports<1,1,1> var_fvar7(fvar7);
+   a1of1 c27;
+   syn::transfer<1> s_21(c27, e56.out,var_fvar7.in[0]);
+   a1of1 c28;
+   syn::fullseq s_22(c28,c27);
+  syn::expr::nullint<1> e57(var_fvar7.out[0]);
+   syn::expr::null e58;
+   e58.out.r = c28.r; c28.a = e57.out.r; e58.out.d=e57.out.d;
+  syn::expr::nullint<5> e59(var_addresses_51_6.out[12]);
+  syn::expr::nullint<5> e60(var_addresses_51_6.out[13]);
+   syn::expr::wrap_to_array<5> e61(e60.out);
+   syn::expr::wrap_to_array<5> e62(e59.out);
+   syn::expr::blk8 e63(e61.out, e62.out);
+   // wrap and ctl bypass
+   syn::expr::null e64(e63.out);
+   //end expr blk8
+   syn::sdtvar<1> fvar8;
+   syn::var_int_ports<1,1,1> var_fvar8(fvar8);
+   a1of1 c29;
+   syn::transfer<1> s_23(c29, e64.out,var_fvar8.in[0]);
+   a1of1 c30;
+   syn::fullseq s_24(c30,c29);
+  syn::expr::nullint<1> e65(var_fvar8.out[0]);
+   syn::expr::null e66;
+   e66.out.r = c30.r; c30.a = e65.out.r; e66.out.d=e65.out.d;
+  syn::expr::nullint<5> e67(var_addresses_51_6.out[14]);
+  syn::expr::nullint<5> e68(var_addresses_51_6.out[15]);
+   syn::expr::wrap_to_array<5> e69(e68.out);
+   syn::expr::wrap_to_array<5> e70(e67.out);
+   syn::expr::blk9 e71(e69.out, e70.out);
+   // wrap and ctl bypass
+   syn::expr::null e72(e71.out);
+   //end expr blk9
+   syn::sdtvar<1> fvar9;
+   syn::var_int_ports<1,1,1> var_fvar9(fvar9);
+   a1of1 c31;
+   syn::transfer<1> s_25(c31, e72.out,var_fvar9.in[0]);
+   a1of1 c32;
+   syn::fullseq s_26(c32,c31);
+  syn::expr::nullint<1> e73(var_fvar9.out[0]);
+   syn::expr::null e74;
+   e74.out.r = c32.r; c32.a = e73.out.r; e74.out.d=e73.out.d;
+  syn::expr::nullint<5> e75(var_addresses_51_6.out[16]);
+  syn::expr::nullint<5> e76(var_addresses_51_6.out[17]);
+   syn::expr::wrap_to_array<5> e77(e76.out);
+   syn::expr::wrap_to_array<5> e78(e75.out);
+   syn::expr::blk10 e79(e77.out, e78.out);
+   // wrap and ctl bypass
+   syn::expr::null e80(e79.out);
+   //end expr blk10
+   syn::sdtvar<1> fvar10;
+   syn::var_int_ports<1,1,1> var_fvar10(fvar10);
+   a1of1 c33;
+   syn::transfer<1> s_27(c33, e80.out,var_fvar10.in[0]);
+   a1of1 c34;
+   syn::fullseq s_28(c34,c33);
+  syn::expr::nullint<1> e81(var_fvar10.out[0]);
+   syn::expr::null e82;
+   e82.out.r = c34.r; c34.a = e81.out.r; e82.out.d=e81.out.d;
+  syn::expr::nullint<5> e83(var_addresses_51_6.out[18]);
+  syn::expr::nullint<5> e84(var_addresses_51_6.out[19]);
+   syn::expr::wrap_to_array<5> e85(e84.out);
+   syn::expr::wrap_to_array<5> e86(e83.out);
+   syn::expr::blk11 e87(e85.out, e86.out);
+   // wrap and ctl bypass
+   syn::expr::null e88(e87.out);
+   //end expr blk11
+   syn::sdtvar<1> fvar11;
+   syn::var_int_ports<1,1,1> var_fvar11(fvar11);
+   a1of1 c35;
+   syn::transfer<1> s_29(c35, e88.out,var_fvar11.in[0]);
+   a1of1 c36;
+   syn::fullseq s_30(c36,c35);
+  syn::expr::nullint<1> e89(var_fvar11.out[0]);
+   syn::expr::null e90;
+   e90.out.r = c36.r; c36.a = e89.out.r; e90.out.d=e89.out.d;
+  syn::expr::nullint<5> e91(var_addresses_51_6.out[20]);
+  syn::expr::nullint<5> e92(var_addresses_51_6.out[21]);
+   syn::expr::wrap_to_array<5> e93(e92.out);
+   syn::expr::wrap_to_array<5> e94(e91.out);
+   syn::expr::blk12 e95(e93.out, e94.out);
+   // wrap and ctl bypass
+   syn::expr::null e96(e95.out);
+   //end expr blk12
+   syn::sdtvar<1> fvar12;
+   syn::var_int_ports<1,1,1> var_fvar12(fvar12);
+   a1of1 c37;
+   syn::transfer<1> s_31(c37, e96.out,var_fvar12.in[0]);
+   a1of1 c38;
+   syn::fullseq s_32(c38,c37);
+  syn::expr::nullint<1> e97(var_fvar12.out[0]);
+   syn::expr::null e98;
+   e98.out.r = c38.r; c38.a = e97.out.r; e98.out.d=e97.out.d;
+  syn::expr::nullint<5> e99(var_addresses_51_6.out[22]);
+  syn::expr::nullint<5> e100(var_addresses_51_6.out[23]);
+   syn::expr::wrap_to_array<5> e101(e100.out);
+   syn::expr::wrap_to_array<5> e102(e99.out);
+   syn::expr::blk13 e103(e101.out, e102.out);
+   // wrap and ctl bypass
+   syn::expr::null e104(e103.out);
+   //end expr blk13
+   syn::sdtvar<1> fvar13;
+   syn::var_int_ports<1,1,1> var_fvar13(fvar13);
+   a1of1 c39;
+   syn::transfer<1> s_33(c39, e104.out,var_fvar13.in[0]);
+   a1of1 c40;
+   syn::fullseq s_34(c40,c39);
+  syn::expr::nullint<1> e105(var_fvar13.out[0]);
+   syn::expr::null e106;
+   e106.out.r = c40.r; c40.a = e105.out.r; e106.out.d=e105.out.d;
+  syn::expr::nullint<5> e107(var_addresses_51_6.out[24]);
+  syn::expr::nullint<5> e108(var_addresses_51_6.out[25]);
+   syn::expr::wrap_to_array<5> e109(e108.out);
+   syn::expr::wrap_to_array<5> e110(e107.out);
+   syn::expr::blk14 e111(e109.out, e110.out);
+   // wrap and ctl bypass
+   syn::expr::null e112(e111.out);
+   //end expr blk14
+   syn::sdtvar<1> fvar14;
+   syn::var_int_ports<1,1,1> var_fvar14(fvar14);
+   a1of1 c41;
+   syn::transfer<1> s_35(c41, e112.out,var_fvar14.in[0]);
+   a1of1 c42;
+   syn::fullseq s_36(c42,c41);
+  syn::expr::nullint<1> e113(var_fvar14.out[0]);
+   syn::expr::null e114;
+   e114.out.r = c42.r; c42.a = e113.out.r; e114.out.d=e113.out.d;
+  syn::expr::nullint<5> e115(var_addresses_51_6.out[26]);
+  syn::expr::nullint<5> e116(var_addresses_51_6.out[27]);
+   syn::expr::wrap_to_array<5> e117(e116.out);
+   syn::expr::wrap_to_array<5> e118(e115.out);
+   syn::expr::blk15 e119(e117.out, e118.out);
+   // wrap and ctl bypass
+   syn::expr::null e120(e119.out);
+   //end expr blk15
+   syn::sdtvar<1> fvar15;
+   syn::var_int_ports<1,1,1> var_fvar15(fvar15);
+   a1of1 c43;
+   syn::transfer<1> s_37(c43, e120.out,var_fvar15.in[0]);
+   a1of1 c44;
+   syn::fullseq s_38(c44,c43);
+  syn::expr::nullint<1> e121(var_fvar15.out[0]);
+   syn::expr::null e122;
+   e122.out.r = c44.r; c44.a = e121.out.r; e122.out.d=e121.out.d;
+  syn::expr::nullint<5> e123(var_addresses_51_6.out[28]);
+  syn::expr::nullint<5> e124(var_addresses_51_6.out[29]);
+   syn::expr::wrap_to_array<5> e125(e124.out);
+   syn::expr::wrap_to_array<5> e126(e123.out);
+   syn::expr::blk16 e127(e125.out, e126.out);
+   // wrap and ctl bypass
+   syn::expr::null e128(e127.out);
+   //end expr blk16
+   syn::sdtvar<1> fvar16;
+   syn::var_int_ports<1,1,1> var_fvar16(fvar16);
+   a1of1 c45;
+   syn::transfer<1> s_39(c45, e128.out,var_fvar16.in[0]);
+   a1of1 c46;
+   syn::fullseq s_40(c46,c45);
+  syn::expr::nullint<1> e129(var_fvar16.out[0]);
+   syn::expr::null e130;
+   e130.out.r = c46.r; c46.a = e129.out.r; e130.out.d=e129.out.d;
+  syn::expr::nullint<5> e131(var_addresses_51_6.out[30]);
+  syn::expr::nullint<5> e132(var_addresses_51_6.out[31]);
+   syn::expr::wrap_to_array<5> e133(e132.out);
+   syn::expr::wrap_to_array<5> e134(e131.out);
+   syn::expr::blk17 e135(e133.out, e134.out);
+   // wrap and ctl bypass
+   syn::expr::null e136(e135.out);
+   //end expr blk17
+   syn::sdtvar<1> fvar17;
+   syn::var_int_ports<1,1,1> var_fvar17(fvar17);
+   a1of1 c47;
+   syn::transfer<1> s_41(c47, e136.out,var_fvar17.in[0]);
+   a1of1 c48;
+   syn::fullseq s_42(c48,c47);
+  syn::expr::nullint<1> e137(var_fvar17.out[0]);
+   syn::expr::null e138;
+   e138.out.r = c48.r; c48.a = e137.out.r; e138.out.d=e137.out.d;
+  syn::expr::nullint<5> e139(var_addresses_51_6.out[32]);
+   syn::expr::wrap_to_array<5> e140(e139.out);
+   syn::expr::blk18 e141(e140.out);
+   // wrap and ctl bypass
+   syn::expr::null e142(e141.out);
+   //end expr blk18
+   syn::sdtvar<1> fvar18;
+   syn::var_int_ports<1,1,1> var_fvar18(fvar18);
+   a1of1 c49;
+   syn::transfer<1> s_43(c49, e142.out,var_fvar18.in[0]);
+   a1of1 c50;
+   syn::fullseq s_44(c50,c49);
+  syn::expr::nullint<1> e143(var_fvar18.out[0]);
+   syn::expr::null e144;
+   e144.out.r = c50.r; c50.a = e143.out.r; e144.out.d=e143.out.d;
+  syn::expr::nullint<5> e145(var_addresses_51_6.out[33]);
+   syn::expr::wrap_to_array<5> e146(e145.out);
+   syn::expr::blk19 e147(e146.out);
+   // wrap and ctl bypass
+   syn::expr::null e148(e147.out);
+   //end expr blk19
+   syn::sdtvar<1> fvar19;
+   syn::var_int_ports<1,1,1> var_fvar19(fvar19);
+   a1of1 c51;
+   syn::transfer<1> s_45(c51, e148.out,var_fvar19.in[0]);
+   a1of1 c52;
+   syn::fullseq s_46(c52,c51);
+  syn::expr::nullint<1> e149(var_fvar19.out[0]);
+   syn::expr::null e150;
+   e150.out.r = c52.r; c52.a = e149.out.r; e150.out.d=e149.out.d;
+  syn::expr::nullint<5> e151(var_addresses_51_6.out[34]);
+   syn::expr::wrap_to_array<5> e152(e151.out);
+   syn::expr::blk20 e153(e152.out);
+   // wrap and ctl bypass
+   syn::expr::null e154(e153.out);
+   //end expr blk20
+   syn::sdtvar<1> fvar20;
+   syn::var_int_ports<1,1,1> var_fvar20(fvar20);
+   a1of1 c53;
+   syn::transfer<1> s_47(c53, e154.out,var_fvar20.in[0]);
+   a1of1 c54;
+   syn::fullseq s_48(c54,c53);
+  syn::expr::nullint<1> e155(var_fvar20.out[0]);
+   syn::expr::null e156;
+   e156.out.r = c54.r; c54.a = e155.out.r; e156.out.d=e155.out.d;
+  syn::expr::nullint<5> e157(var_addresses_51_6.out[35]);
+   syn::expr::wrap_to_array<5> e158(e157.out);
+   syn::expr::blk21 e159(e158.out);
+   // wrap and ctl bypass
+   syn::expr::null e160(e159.out);
+   //end expr blk21
+   syn::sdtvar<1> fvar21;
+   syn::var_int_ports<1,1,1> var_fvar21(fvar21);
+   a1of1 c55;
+   syn::transfer<1> s_49(c55, e160.out,var_fvar21.in[0]);
+   a1of1 c56;
+   syn::fullseq s_50(c56,c55);
+  syn::expr::nullint<1> e161(var_fvar21.out[0]);
+   syn::expr::null e162;
+   e162.out.r = c56.r; c56.a = e161.out.r; e162.out.d=e161.out.d;
+  syn::expr::nullint<5> e163(var_addresses_51_6.out[36]);
+   syn::expr::wrap_to_array<5> e164(e163.out);
+   syn::expr::blk22 e165(e164.out);
+   // wrap and ctl bypass
+   syn::expr::null e166(e165.out);
+   //end expr blk22
+   syn::sdtvar<1> fvar22;
+   syn::var_int_ports<1,1,1> var_fvar22(fvar22);
+   a1of1 c57;
+   syn::transfer<1> s_51(c57, e166.out,var_fvar22.in[0]);
+   a1of1 c58;
+   syn::fullseq s_52(c58,c57);
+  syn::expr::nullint<1> e167(var_fvar22.out[0]);
+   syn::expr::null e168;
+   e168.out.r = c58.r; c58.a = e167.out.r; e168.out.d=e167.out.d;
+  syn::expr::nullint<5> e169(var_addresses_51_6.out[37]);
+   syn::expr::wrap_to_array<5> e170(e169.out);
+   syn::expr::blk23 e171(e170.out);
+   // wrap and ctl bypass
+   syn::expr::null e172(e171.out);
+   //end expr blk23
+   syn::sdtvar<1> fvar23;
+   syn::var_int_ports<1,1,1> var_fvar23(fvar23);
+   a1of1 c59;
+   syn::transfer<1> s_53(c59, e172.out,var_fvar23.in[0]);
+   a1of1 c60;
+   syn::fullseq s_54(c60,c59);
+  syn::expr::nullint<1> e173(var_fvar23.out[0]);
+   syn::expr::null e174;
+   e174.out.r = c60.r; c60.a = e173.out.r; e174.out.d=e173.out.d;
+  syn::expr::nullint<5> e175(var_addresses_51_6.out[38]);
+   syn::expr::wrap_to_array<5> e176(e175.out);
+   syn::expr::blk24 e177(e176.out);
+   // wrap and ctl bypass
+   syn::expr::null e178(e177.out);
+   //end expr blk24
+   syn::sdtvar<1> fvar24;
+   syn::var_int_ports<1,1,1> var_fvar24(fvar24);
+   a1of1 c61;
+   syn::transfer<1> s_55(c61, e178.out,var_fvar24.in[0]);
+   a1of1 c62;
+   syn::fullseq s_56(c62,c61);
+  syn::expr::nullint<1> e179(var_fvar24.out[0]);
+   syn::expr::null e180;
+   e180.out.r = c62.r; c62.a = e179.out.r; e180.out.d=e179.out.d;
+  syn::expr::nullint<5> e181(var_addresses_51_6.out[39]);
+   syn::expr::wrap_to_array<5> e182(e181.out);
+   syn::expr::blk25 e183(e182.out);
+   // wrap and ctl bypass
+   syn::expr::null e184(e183.out);
+   //end expr blk25
+   syn::sdtvar<1> fvar25;
+   syn::var_int_ports<1,1,1> var_fvar25(fvar25);
+   a1of1 c63;
+   syn::transfer<1> s_57(c63, e184.out,var_fvar25.in[0]);
+   a1of1 c64;
+   syn::fullseq s_58(c64,c63);
+  syn::expr::nullint<1> e185(var_fvar25.out[0]);
+   syn::expr::null e186;
+   e186.out.r = c64.r; c64.a = e185.out.r; e186.out.d=e185.out.d;
+  syn::expr::nullint<5> e187(var_addresses_51_6.out[40]);
+   syn::expr::wrap_to_array<5> e188(e187.out);
+   syn::expr::blk26 e189(e188.out);
+   // wrap and ctl bypass
+   syn::expr::null e190(e189.out);
+   //end expr blk26
+   syn::sdtvar<1> fvar26;
+   syn::var_int_ports<1,1,1> var_fvar26(fvar26);
+   a1of1 c65;
+   syn::transfer<1> s_59(c65, e190.out,var_fvar26.in[0]);
+   a1of1 c66;
+   syn::fullseq s_60(c66,c65);
+  syn::expr::nullint<1> e191(var_fvar26.out[0]);
+   syn::expr::null e192;
+   e192.out.r = c66.r; c66.a = e191.out.r; e192.out.d=e191.out.d;
+  syn::expr::nullint<5> e193(var_addresses_51_6.out[41]);
+   syn::expr::wrap_to_array<5> e194(e193.out);
+   syn::expr::blk27 e195(e194.out);
+   // wrap and ctl bypass
+   syn::expr::null e196(e195.out);
+   //end expr blk27
+   syn::sdtvar<1> fvar27;
+   syn::var_int_ports<1,1,1> var_fvar27(fvar27);
+   a1of1 c67;
+   syn::transfer<1> s_61(c67, e196.out,var_fvar27.in[0]);
+   a1of1 c68;
+   syn::fullseq s_62(c68,c67);
+  syn::expr::nullint<1> e197(var_fvar27.out[0]);
+   syn::expr::null e198;
+   e198.out.r = c68.r; c68.a = e197.out.r; e198.out.d=e197.out.d;
+  syn::expr::nullint<5> e199(var_addresses_51_6.out[42]);
+   syn::expr::wrap_to_array<5> e200(e199.out);
+   syn::expr::blk28 e201(e200.out);
+   // wrap and ctl bypass
+   syn::expr::null e202(e201.out);
+   //end expr blk28
+   syn::sdtvar<1> fvar28;
+   syn::var_int_ports<1,1,1> var_fvar28(fvar28);
+   a1of1 c69;
+   syn::transfer<1> s_63(c69, e202.out,var_fvar28.in[0]);
+   a1of1 c70;
+   syn::fullseq s_64(c70,c69);
+  syn::expr::nullint<1> e203(var_fvar28.out[0]);
+   syn::expr::null e204;
+   e204.out.r = c70.r; c70.a = e203.out.r; e204.out.d=e203.out.d;
+  syn::expr::nullint<5> e205(var_addresses_51_6.out[43]);
+   syn::expr::wrap_to_array<5> e206(e205.out);
+   syn::expr::blk29 e207(e206.out);
+   // wrap and ctl bypass
+   syn::expr::null e208(e207.out);
+   //end expr blk29
+   syn::sdtvar<1> fvar29;
+   syn::var_int_ports<1,1,1> var_fvar29(fvar29);
+   a1of1 c71;
+   syn::transfer<1> s_65(c71, e208.out,var_fvar29.in[0]);
+   a1of1 c72;
+   syn::fullseq s_66(c72,c71);
+  syn::expr::nullint<1> e209(var_fvar29.out[0]);
+   syn::expr::null e210;
+   e210.out.r = c72.r; c72.a = e209.out.r; e210.out.d=e209.out.d;
+  syn::expr::nullint<5> e211(var_addresses_51_6.out[44]);
+   syn::expr::wrap_to_array<5> e212(e211.out);
+   syn::expr::blk30 e213(e212.out);
+   // wrap and ctl bypass
+   syn::expr::null e214(e213.out);
+   //end expr blk30
+   syn::sdtvar<1> fvar30;
+   syn::var_int_ports<1,1,1> var_fvar30(fvar30);
+   a1of1 c73;
+   syn::transfer<1> s_67(c73, e214.out,var_fvar30.in[0]);
+   a1of1 c74;
+   syn::fullseq s_68(c74,c73);
+  syn::expr::nullint<1> e215(var_fvar30.out[0]);
+   syn::expr::null e216;
+   e216.out.r = c74.r; c74.a = e215.out.r; e216.out.d=e215.out.d;
+  syn::expr::nullint<5> e217(var_addresses_51_6.out[45]);
+   syn::expr::wrap_to_array<5> e218(e217.out);
+   syn::expr::blk31 e219(e218.out);
+   // wrap and ctl bypass
+   syn::expr::null e220(e219.out);
+   //end expr blk31
+   syn::sdtvar<1> fvar31;
+   syn::var_int_ports<1,1,1> var_fvar31(fvar31);
+   a1of1 c75;
+   syn::transfer<1> s_69(c75, e220.out,var_fvar31.in[0]);
+   a1of1 c76;
+   syn::fullseq s_70(c76,c75);
+  syn::expr::nullint<1> e221(var_fvar31.out[0]);
+   syn::expr::null e222;
+   e222.out.r = c76.r; c76.a = e221.out.r; e222.out.d=e221.out.d;
+  syn::expr::nullint<5> e223(var_addresses_51_6.out[46]);
+   syn::expr::wrap_to_array<5> e224(e223.out);
+   syn::expr::blk32 e225(e224.out);
+   // wrap and ctl bypass
+   syn::expr::null e226(e225.out);
+   //end expr blk32
+   syn::sdtvar<1> fvar32;
+   syn::var_int_ports<1,1,1> var_fvar32(fvar32);
+   a1of1 c77;
+   syn::transfer<1> s_71(c77, e226.out,var_fvar32.in[0]);
+   a1of1 c78;
+   syn::fullseq s_72(c78,c77);
+  syn::expr::nullint<1> e227(var_fvar32.out[0]);
+   syn::expr::null e228;
+   e228.out.r = c78.r; c78.a = e227.out.r; e228.out.d=e227.out.d;
+   a1of1 c79;
+  syn::expr::nullint<32> e229(var_registers_50_6.out[0]);
+   syn::expr::wrap_to_array<32> e230(e229.out);
+   syn::expr::blk33 e231(e230.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e232(e231.out);
+   //end expr blk33
+   syn::transfer<32> s_73(c79, e232.out,read__out1_muxo.m[0]);
+   a1of1 c80;
+  syn::expr::nullint<32> e233(var_registers_51_6.out[0]);
+   syn::expr::wrap_to_array<32> e234(e233.out);
+   syn::expr::blk34 e235(e234.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e236(e235.out);
+   //end expr blk34
+   syn::transfer<32> s_74(c80, e236.out,read__out1_muxo.m[1]);
+   a1of1 c81;
+  syn::expr::nullint<32> e237(var_registers_52_6.out[0]);
+   syn::expr::wrap_to_array<32> e238(e237.out);
+   syn::expr::blk35 e239(e238.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e240(e239.out);
+   //end expr blk35
+   syn::transfer<32> s_75(c81, e240.out,read__out1_muxo.m[2]);
+   a1of1 c82;
+  syn::expr::nullint<32> e241(var_registers_53_6.out[0]);
+   syn::expr::wrap_to_array<32> e242(e241.out);
+   syn::expr::blk36 e243(e242.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e244(e243.out);
+   //end expr blk36
+   syn::transfer<32> s_76(c82, e244.out,read__out1_muxo.m[3]);
+   a1of1 c83;
+  syn::expr::nullint<32> e245(var_registers_54_6.out[0]);
+   syn::expr::wrap_to_array<32> e246(e245.out);
+   syn::expr::blk37 e247(e246.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e248(e247.out);
+   //end expr blk37
+   syn::transfer<32> s_77(c83, e248.out,read__out1_muxo.m[4]);
+   a1of1 c84;
+  syn::expr::nullint<32> e249(var_registers_55_6.out[0]);
+   syn::expr::wrap_to_array<32> e250(e249.out);
+   syn::expr::blk38 e251(e250.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e252(e251.out);
+   //end expr blk38
+   syn::transfer<32> s_78(c84, e252.out,read__out1_muxo.m[5]);
+   a1of1 c85;
+  syn::expr::nullint<32> e253(var_registers_56_6.out[0]);
+   syn::expr::wrap_to_array<32> e254(e253.out);
+   syn::expr::blk39 e255(e254.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e256(e255.out);
+   //end expr blk39
+   syn::transfer<32> s_79(c85, e256.out,read__out1_muxo.m[6]);
+   a1of1 c86;
+  syn::expr::nullint<32> e257(var_registers_57_6.out[0]);
+   syn::expr::wrap_to_array<32> e258(e257.out);
+   syn::expr::blk40 e259(e258.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e260(e259.out);
+   //end expr blk40
+   syn::transfer<32> s_80(c86, e260.out,read__out1_muxo.m[7]);
+   a1of1 c87;
+  syn::expr::nullint<32> e261(var_registers_58_6.out[0]);
+   syn::expr::wrap_to_array<32> e262(e261.out);
+   syn::expr::blk41 e263(e262.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e264(e263.out);
+   //end expr blk41
+   syn::transfer<32> s_81(c87, e264.out,read__out1_muxo.m[8]);
+   a1of1 c88;
+  syn::expr::nullint<32> e265(var_registers_59_6.out[0]);
+   syn::expr::wrap_to_array<32> e266(e265.out);
+   syn::expr::blk42 e267(e266.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e268(e267.out);
+   //end expr blk42
+   syn::transfer<32> s_82(c88, e268.out,read__out1_muxo.m[9]);
+   a1of1 c89;
+  syn::expr::nullint<32> e269(var_registers_510_6.out[0]);
+   syn::expr::wrap_to_array<32> e270(e269.out);
+   syn::expr::blk43 e271(e270.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e272(e271.out);
+   //end expr blk43
+   syn::transfer<32> s_83(c89, e272.out,read__out1_muxo.m[10]);
+   a1of1 c90;
+  syn::expr::nullint<32> e273(var_registers_511_6.out[0]);
+   syn::expr::wrap_to_array<32> e274(e273.out);
+   syn::expr::blk44 e275(e274.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e276(e275.out);
+   //end expr blk44
+   syn::transfer<32> s_84(c90, e276.out,read__out1_muxo.m[11]);
+   a1of1 c91;
+  syn::expr::nullint<32> e277(var_registers_512_6.out[0]);
+   syn::expr::wrap_to_array<32> e278(e277.out);
+   syn::expr::blk45 e279(e278.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e280(e279.out);
+   //end expr blk45
+   syn::transfer<32> s_85(c91, e280.out,read__out1_muxo.m[12]);
+   a1of1 c92;
+  syn::expr::nullint<32> e281(var_registers_513_6.out[0]);
+   syn::expr::wrap_to_array<32> e282(e281.out);
+   syn::expr::blk46 e283(e282.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e284(e283.out);
+   //end expr blk46
+   syn::transfer<32> s_86(c92, e284.out,read__out1_muxo.m[13]);
+   a1of1 c93;
+  syn::expr::nullint<32> e285(var_registers_514_6.out[0]);
+   syn::expr::wrap_to_array<32> e286(e285.out);
+   syn::expr::blk47 e287(e286.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e288(e287.out);
+   //end expr blk47
+   syn::transfer<32> s_87(c93, e288.out,read__out1_muxo.m[14]);
+   a1of1 c94;
+  syn::expr::nullint<32> e289(var_registers_515_6.out[0]);
+   syn::expr::wrap_to_array<32> e290(e289.out);
+   syn::expr::blk48 e291(e290.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e292(e291.out);
+   //end expr blk48
+   syn::transfer<32> s_88(c94, e292.out,read__out1_muxo.m[15]);
+   a1of1 c95;
+  syn::expr::nullint<32> e293(var_registers_516_6.out[0]);
+   syn::expr::wrap_to_array<32> e294(e293.out);
+   syn::expr::blk49 e295(e294.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e296(e295.out);
+   //end expr blk49
+   syn::transfer<32> s_89(c95, e296.out,read__out1_muxo.m[16]);
+   a1of1 c96;
+  syn::expr::nullint<32> e297(var_registers_517_6.out[0]);
+   syn::expr::wrap_to_array<32> e298(e297.out);
+   syn::expr::blk50 e299(e298.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e300(e299.out);
+   //end expr blk50
+   syn::transfer<32> s_90(c96, e300.out,read__out1_muxo.m[17]);
+   a1of1 c97;
+  syn::expr::nullint<32> e301(var_registers_518_6.out[0]);
+   syn::expr::wrap_to_array<32> e302(e301.out);
+   syn::expr::blk51 e303(e302.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e304(e303.out);
+   //end expr blk51
+   syn::transfer<32> s_91(c97, e304.out,read__out1_muxo.m[18]);
+   a1of1 c98;
+  syn::expr::nullint<32> e305(var_registers_519_6.out[0]);
+   syn::expr::wrap_to_array<32> e306(e305.out);
+   syn::expr::blk52 e307(e306.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e308(e307.out);
+   //end expr blk52
+   syn::transfer<32> s_92(c98, e308.out,read__out1_muxo.m[19]);
+   a1of1 c99;
+  syn::expr::nullint<32> e309(var_registers_520_6.out[0]);
+   syn::expr::wrap_to_array<32> e310(e309.out);
+   syn::expr::blk53 e311(e310.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e312(e311.out);
+   //end expr blk53
+   syn::transfer<32> s_93(c99, e312.out,read__out1_muxo.m[20]);
+   a1of1 c100;
+  syn::expr::nullint<32> e313(var_registers_521_6.out[0]);
+   syn::expr::wrap_to_array<32> e314(e313.out);
+   syn::expr::blk54 e315(e314.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e316(e315.out);
+   //end expr blk54
+   syn::transfer<32> s_94(c100, e316.out,read__out1_muxo.m[21]);
+   a1of1 c101;
+  syn::expr::nullint<32> e317(var_registers_522_6.out[0]);
+   syn::expr::wrap_to_array<32> e318(e317.out);
+   syn::expr::blk55 e319(e318.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e320(e319.out);
+   //end expr blk55
+   syn::transfer<32> s_95(c101, e320.out,read__out1_muxo.m[22]);
+   a1of1 c102;
+  syn::expr::nullint<32> e321(var_registers_523_6.out[0]);
+   syn::expr::wrap_to_array<32> e322(e321.out);
+   syn::expr::blk56 e323(e322.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e324(e323.out);
+   //end expr blk56
+   syn::transfer<32> s_96(c102, e324.out,read__out1_muxo.m[23]);
+   a1of1 c103;
+  syn::expr::nullint<32> e325(var_registers_524_6.out[0]);
+   syn::expr::wrap_to_array<32> e326(e325.out);
+   syn::expr::blk57 e327(e326.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e328(e327.out);
+   //end expr blk57
+   syn::transfer<32> s_97(c103, e328.out,read__out1_muxo.m[24]);
+   a1of1 c104;
+  syn::expr::nullint<32> e329(var_registers_525_6.out[0]);
+   syn::expr::wrap_to_array<32> e330(e329.out);
+   syn::expr::blk58 e331(e330.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e332(e331.out);
+   //end expr blk58
+   syn::transfer<32> s_98(c104, e332.out,read__out1_muxo.m[25]);
+   a1of1 c105;
+  syn::expr::nullint<32> e333(var_registers_526_6.out[0]);
+   syn::expr::wrap_to_array<32> e334(e333.out);
+   syn::expr::blk59 e335(e334.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e336(e335.out);
+   //end expr blk59
+   syn::transfer<32> s_99(c105, e336.out,read__out1_muxo.m[26]);
+   a1of1 c106;
+  syn::expr::nullint<32> e337(var_registers_527_6.out[0]);
+   syn::expr::wrap_to_array<32> e338(e337.out);
+   syn::expr::blk60 e339(e338.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e340(e339.out);
+   //end expr blk60
+   syn::transfer<32> s_100(c106, e340.out,read__out1_muxo.m[27]);
+   a1of1 c107;
+  syn::expr::nullint<32> e341(var_registers_528_6.out[0]);
+   syn::expr::wrap_to_array<32> e342(e341.out);
+   syn::expr::blk61 e343(e342.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e344(e343.out);
+   //end expr blk61
+   syn::transfer<32> s_101(c107, e344.out,read__out1_muxo.m[28]);
+   a1of1 c108;
+  syn::expr::nullint<32> e345(var_registers_529_6.out[0]);
+   syn::expr::wrap_to_array<32> e346(e345.out);
+   syn::expr::blk62 e347(e346.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e348(e347.out);
+   //end expr blk62
+   syn::transfer<32> s_102(c108, e348.out,read__out1_muxo.m[29]);
+   a1of1 c109;
+  syn::expr::nullint<32> e349(var_registers_530_6.out[0]);
+   syn::expr::wrap_to_array<32> e350(e349.out);
+   syn::expr::blk63 e351(e350.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e352(e351.out);
+   //end expr blk63
+   syn::transfer<32> s_103(c109, e352.out,read__out1_muxo.m[30]);
+   syn::select<31,false> s_104(c16,{e18.out,e26.out,e34.out,e42.out,e50.out,e58.out,e66.out,e74.out,e82.out,e90.out,e98.out,e106.out,e114.out,e122.out,e130.out,e138.out,e144.out,e150.out,e156.out,e162.out,e168.out,e174.out,e180.out,e186.out,e192.out,e198.out,e204.out,e210.out,e216.out,e222.out,e228.out},{c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109});
+   a1of1 c110;
+   a1of1 c111;
+   syn::semi<1> s_105(c110,{c111});
+  syn::expr::nullint<5> e353(var_addresses_52_6.out[0]);
+  syn::expr::nullint<5> e354(var_addresses_52_6.out[1]);
+   syn::expr::wrap_to_array<5> e355(e354.out);
+   syn::expr::wrap_to_array<5> e356(e353.out);
+   syn::expr::blk64 e357(e355.out, e356.out);
+   // wrap and ctl bypass
+   syn::expr::null e358(e357.out);
+   //end expr blk64
+   syn::sdtvar<1> fvar33;
+   syn::var_int_ports<1,1,1> var_fvar33(fvar33);
+   a1of1 c112;
+   syn::transfer<1> s_106(c112, e358.out,var_fvar33.in[0]);
+   a1of1 c113;
+   syn::fullseq s_107(c113,c112);
+  syn::expr::nullint<1> e359(var_fvar33.out[0]);
+   syn::expr::null e360;
+   e360.out.r = c113.r; c113.a = e359.out.r; e360.out.d=e359.out.d;
+  syn::expr::nullint<5> e361(var_addresses_52_6.out[2]);
+  syn::expr::nullint<5> e362(var_addresses_52_6.out[3]);
+   syn::expr::wrap_to_array<5> e363(e362.out);
+   syn::expr::wrap_to_array<5> e364(e361.out);
+   syn::expr::blk65 e365(e363.out, e364.out);
+   // wrap and ctl bypass
+   syn::expr::null e366(e365.out);
+   //end expr blk65
+   syn::sdtvar<1> fvar34;
+   syn::var_int_ports<1,1,1> var_fvar34(fvar34);
+   a1of1 c114;
+   syn::transfer<1> s_108(c114, e366.out,var_fvar34.in[0]);
+   a1of1 c115;
+   syn::fullseq s_109(c115,c114);
+  syn::expr::nullint<1> e367(var_fvar34.out[0]);
+   syn::expr::null e368;
+   e368.out.r = c115.r; c115.a = e367.out.r; e368.out.d=e367.out.d;
+  syn::expr::nullint<5> e369(var_addresses_52_6.out[4]);
+  syn::expr::nullint<5> e370(var_addresses_52_6.out[5]);
+   syn::expr::wrap_to_array<5> e371(e370.out);
+   syn::expr::wrap_to_array<5> e372(e369.out);
+   syn::expr::blk66 e373(e371.out, e372.out);
+   // wrap and ctl bypass
+   syn::expr::null e374(e373.out);
+   //end expr blk66
+   syn::sdtvar<1> fvar35;
+   syn::var_int_ports<1,1,1> var_fvar35(fvar35);
+   a1of1 c116;
+   syn::transfer<1> s_110(c116, e374.out,var_fvar35.in[0]);
+   a1of1 c117;
+   syn::fullseq s_111(c117,c116);
+  syn::expr::nullint<1> e375(var_fvar35.out[0]);
+   syn::expr::null e376;
+   e376.out.r = c117.r; c117.a = e375.out.r; e376.out.d=e375.out.d;
+  syn::expr::nullint<5> e377(var_addresses_52_6.out[6]);
+  syn::expr::nullint<5> e378(var_addresses_52_6.out[7]);
+   syn::expr::wrap_to_array<5> e379(e378.out);
+   syn::expr::wrap_to_array<5> e380(e377.out);
+   syn::expr::blk67 e381(e379.out, e380.out);
+   // wrap and ctl bypass
+   syn::expr::null e382(e381.out);
+   //end expr blk67
+   syn::sdtvar<1> fvar36;
+   syn::var_int_ports<1,1,1> var_fvar36(fvar36);
+   a1of1 c118;
+   syn::transfer<1> s_112(c118, e382.out,var_fvar36.in[0]);
+   a1of1 c119;
+   syn::fullseq s_113(c119,c118);
+  syn::expr::nullint<1> e383(var_fvar36.out[0]);
+   syn::expr::null e384;
+   e384.out.r = c119.r; c119.a = e383.out.r; e384.out.d=e383.out.d;
+  syn::expr::nullint<5> e385(var_addresses_52_6.out[8]);
+  syn::expr::nullint<5> e386(var_addresses_52_6.out[9]);
+   syn::expr::wrap_to_array<5> e387(e386.out);
+   syn::expr::wrap_to_array<5> e388(e385.out);
+   syn::expr::blk68 e389(e387.out, e388.out);
+   // wrap and ctl bypass
+   syn::expr::null e390(e389.out);
+   //end expr blk68
+   syn::sdtvar<1> fvar37;
+   syn::var_int_ports<1,1,1> var_fvar37(fvar37);
+   a1of1 c120;
+   syn::transfer<1> s_114(c120, e390.out,var_fvar37.in[0]);
+   a1of1 c121;
+   syn::fullseq s_115(c121,c120);
+  syn::expr::nullint<1> e391(var_fvar37.out[0]);
+   syn::expr::null e392;
+   e392.out.r = c121.r; c121.a = e391.out.r; e392.out.d=e391.out.d;
+  syn::expr::nullint<5> e393(var_addresses_52_6.out[10]);
+  syn::expr::nullint<5> e394(var_addresses_52_6.out[11]);
+   syn::expr::wrap_to_array<5> e395(e394.out);
+   syn::expr::wrap_to_array<5> e396(e393.out);
+   syn::expr::blk69 e397(e395.out, e396.out);
+   // wrap and ctl bypass
+   syn::expr::null e398(e397.out);
+   //end expr blk69
+   syn::sdtvar<1> fvar38;
+   syn::var_int_ports<1,1,1> var_fvar38(fvar38);
+   a1of1 c122;
+   syn::transfer<1> s_116(c122, e398.out,var_fvar38.in[0]);
+   a1of1 c123;
+   syn::fullseq s_117(c123,c122);
+  syn::expr::nullint<1> e399(var_fvar38.out[0]);
+   syn::expr::null e400;
+   e400.out.r = c123.r; c123.a = e399.out.r; e400.out.d=e399.out.d;
+  syn::expr::nullint<5> e401(var_addresses_52_6.out[12]);
+  syn::expr::nullint<5> e402(var_addresses_52_6.out[13]);
+   syn::expr::wrap_to_array<5> e403(e402.out);
+   syn::expr::wrap_to_array<5> e404(e401.out);
+   syn::expr::blk70 e405(e403.out, e404.out);
+   // wrap and ctl bypass
+   syn::expr::null e406(e405.out);
+   //end expr blk70
+   syn::sdtvar<1> fvar39;
+   syn::var_int_ports<1,1,1> var_fvar39(fvar39);
+   a1of1 c124;
+   syn::transfer<1> s_118(c124, e406.out,var_fvar39.in[0]);
+   a1of1 c125;
+   syn::fullseq s_119(c125,c124);
+  syn::expr::nullint<1> e407(var_fvar39.out[0]);
+   syn::expr::null e408;
+   e408.out.r = c125.r; c125.a = e407.out.r; e408.out.d=e407.out.d;
+  syn::expr::nullint<5> e409(var_addresses_52_6.out[14]);
+  syn::expr::nullint<5> e410(var_addresses_52_6.out[15]);
+   syn::expr::wrap_to_array<5> e411(e410.out);
+   syn::expr::wrap_to_array<5> e412(e409.out);
+   syn::expr::blk71 e413(e411.out, e412.out);
+   // wrap and ctl bypass
+   syn::expr::null e414(e413.out);
+   //end expr blk71
+   syn::sdtvar<1> fvar40;
+   syn::var_int_ports<1,1,1> var_fvar40(fvar40);
+   a1of1 c126;
+   syn::transfer<1> s_120(c126, e414.out,var_fvar40.in[0]);
+   a1of1 c127;
+   syn::fullseq s_121(c127,c126);
+  syn::expr::nullint<1> e415(var_fvar40.out[0]);
+   syn::expr::null e416;
+   e416.out.r = c127.r; c127.a = e415.out.r; e416.out.d=e415.out.d;
+  syn::expr::nullint<5> e417(var_addresses_52_6.out[16]);
+  syn::expr::nullint<5> e418(var_addresses_52_6.out[17]);
+   syn::expr::wrap_to_array<5> e419(e418.out);
+   syn::expr::wrap_to_array<5> e420(e417.out);
+   syn::expr::blk72 e421(e419.out, e420.out);
+   // wrap and ctl bypass
+   syn::expr::null e422(e421.out);
+   //end expr blk72
+   syn::sdtvar<1> fvar41;
+   syn::var_int_ports<1,1,1> var_fvar41(fvar41);
+   a1of1 c128;
+   syn::transfer<1> s_122(c128, e422.out,var_fvar41.in[0]);
+   a1of1 c129;
+   syn::fullseq s_123(c129,c128);
+  syn::expr::nullint<1> e423(var_fvar41.out[0]);
+   syn::expr::null e424;
+   e424.out.r = c129.r; c129.a = e423.out.r; e424.out.d=e423.out.d;
+  syn::expr::nullint<5> e425(var_addresses_52_6.out[18]);
+  syn::expr::nullint<5> e426(var_addresses_52_6.out[19]);
+   syn::expr::wrap_to_array<5> e427(e426.out);
+   syn::expr::wrap_to_array<5> e428(e425.out);
+   syn::expr::blk73 e429(e427.out, e428.out);
+   // wrap and ctl bypass
+   syn::expr::null e430(e429.out);
+   //end expr blk73
+   syn::sdtvar<1> fvar42;
+   syn::var_int_ports<1,1,1> var_fvar42(fvar42);
+   a1of1 c130;
+   syn::transfer<1> s_124(c130, e430.out,var_fvar42.in[0]);
+   a1of1 c131;
+   syn::fullseq s_125(c131,c130);
+  syn::expr::nullint<1> e431(var_fvar42.out[0]);
+   syn::expr::null e432;
+   e432.out.r = c131.r; c131.a = e431.out.r; e432.out.d=e431.out.d;
+  syn::expr::nullint<5> e433(var_addresses_52_6.out[20]);
+  syn::expr::nullint<5> e434(var_addresses_52_6.out[21]);
+   syn::expr::wrap_to_array<5> e435(e434.out);
+   syn::expr::wrap_to_array<5> e436(e433.out);
+   syn::expr::blk74 e437(e435.out, e436.out);
+   // wrap and ctl bypass
+   syn::expr::null e438(e437.out);
+   //end expr blk74
+   syn::sdtvar<1> fvar43;
+   syn::var_int_ports<1,1,1> var_fvar43(fvar43);
+   a1of1 c132;
+   syn::transfer<1> s_126(c132, e438.out,var_fvar43.in[0]);
+   a1of1 c133;
+   syn::fullseq s_127(c133,c132);
+  syn::expr::nullint<1> e439(var_fvar43.out[0]);
+   syn::expr::null e440;
+   e440.out.r = c133.r; c133.a = e439.out.r; e440.out.d=e439.out.d;
+  syn::expr::nullint<5> e441(var_addresses_52_6.out[22]);
+  syn::expr::nullint<5> e442(var_addresses_52_6.out[23]);
+   syn::expr::wrap_to_array<5> e443(e442.out);
+   syn::expr::wrap_to_array<5> e444(e441.out);
+   syn::expr::blk75 e445(e443.out, e444.out);
+   // wrap and ctl bypass
+   syn::expr::null e446(e445.out);
+   //end expr blk75
+   syn::sdtvar<1> fvar44;
+   syn::var_int_ports<1,1,1> var_fvar44(fvar44);
+   a1of1 c134;
+   syn::transfer<1> s_128(c134, e446.out,var_fvar44.in[0]);
+   a1of1 c135;
+   syn::fullseq s_129(c135,c134);
+  syn::expr::nullint<1> e447(var_fvar44.out[0]);
+   syn::expr::null e448;
+   e448.out.r = c135.r; c135.a = e447.out.r; e448.out.d=e447.out.d;
+  syn::expr::nullint<5> e449(var_addresses_52_6.out[24]);
+  syn::expr::nullint<5> e450(var_addresses_52_6.out[25]);
+   syn::expr::wrap_to_array<5> e451(e450.out);
+   syn::expr::wrap_to_array<5> e452(e449.out);
+   syn::expr::blk76 e453(e451.out, e452.out);
+   // wrap and ctl bypass
+   syn::expr::null e454(e453.out);
+   //end expr blk76
+   syn::sdtvar<1> fvar45;
+   syn::var_int_ports<1,1,1> var_fvar45(fvar45);
+   a1of1 c136;
+   syn::transfer<1> s_130(c136, e454.out,var_fvar45.in[0]);
+   a1of1 c137;
+   syn::fullseq s_131(c137,c136);
+  syn::expr::nullint<1> e455(var_fvar45.out[0]);
+   syn::expr::null e456;
+   e456.out.r = c137.r; c137.a = e455.out.r; e456.out.d=e455.out.d;
+  syn::expr::nullint<5> e457(var_addresses_52_6.out[26]);
+  syn::expr::nullint<5> e458(var_addresses_52_6.out[27]);
+   syn::expr::wrap_to_array<5> e459(e458.out);
+   syn::expr::wrap_to_array<5> e460(e457.out);
+   syn::expr::blk77 e461(e459.out, e460.out);
+   // wrap and ctl bypass
+   syn::expr::null e462(e461.out);
+   //end expr blk77
+   syn::sdtvar<1> fvar46;
+   syn::var_int_ports<1,1,1> var_fvar46(fvar46);
+   a1of1 c138;
+   syn::transfer<1> s_132(c138, e462.out,var_fvar46.in[0]);
+   a1of1 c139;
+   syn::fullseq s_133(c139,c138);
+  syn::expr::nullint<1> e463(var_fvar46.out[0]);
+   syn::expr::null e464;
+   e464.out.r = c139.r; c139.a = e463.out.r; e464.out.d=e463.out.d;
+  syn::expr::nullint<5> e465(var_addresses_52_6.out[28]);
+  syn::expr::nullint<5> e466(var_addresses_52_6.out[29]);
+   syn::expr::wrap_to_array<5> e467(e466.out);
+   syn::expr::wrap_to_array<5> e468(e465.out);
+   syn::expr::blk78 e469(e467.out, e468.out);
+   // wrap and ctl bypass
+   syn::expr::null e470(e469.out);
+   //end expr blk78
+   syn::sdtvar<1> fvar47;
+   syn::var_int_ports<1,1,1> var_fvar47(fvar47);
+   a1of1 c140;
+   syn::transfer<1> s_134(c140, e470.out,var_fvar47.in[0]);
+   a1of1 c141;
+   syn::fullseq s_135(c141,c140);
+  syn::expr::nullint<1> e471(var_fvar47.out[0]);
+   syn::expr::null e472;
+   e472.out.r = c141.r; c141.a = e471.out.r; e472.out.d=e471.out.d;
+  syn::expr::nullint<5> e473(var_addresses_52_6.out[30]);
+  syn::expr::nullint<5> e474(var_addresses_52_6.out[31]);
+   syn::expr::wrap_to_array<5> e475(e474.out);
+   syn::expr::wrap_to_array<5> e476(e473.out);
+   syn::expr::blk79 e477(e475.out, e476.out);
+   // wrap and ctl bypass
+   syn::expr::null e478(e477.out);
+   //end expr blk79
+   syn::sdtvar<1> fvar48;
+   syn::var_int_ports<1,1,1> var_fvar48(fvar48);
+   a1of1 c142;
+   syn::transfer<1> s_136(c142, e478.out,var_fvar48.in[0]);
+   a1of1 c143;
+   syn::fullseq s_137(c143,c142);
+  syn::expr::nullint<1> e479(var_fvar48.out[0]);
+   syn::expr::null e480;
+   e480.out.r = c143.r; c143.a = e479.out.r; e480.out.d=e479.out.d;
+  syn::expr::nullint<5> e481(var_addresses_52_6.out[32]);
+   syn::expr::wrap_to_array<5> e482(e481.out);
+   syn::expr::blk80 e483(e482.out);
+   // wrap and ctl bypass
+   syn::expr::null e484(e483.out);
+   //end expr blk80
+   syn::sdtvar<1> fvar49;
+   syn::var_int_ports<1,1,1> var_fvar49(fvar49);
+   a1of1 c144;
+   syn::transfer<1> s_138(c144, e484.out,var_fvar49.in[0]);
+   a1of1 c145;
+   syn::fullseq s_139(c145,c144);
+  syn::expr::nullint<1> e485(var_fvar49.out[0]);
+   syn::expr::null e486;
+   e486.out.r = c145.r; c145.a = e485.out.r; e486.out.d=e485.out.d;
+  syn::expr::nullint<5> e487(var_addresses_52_6.out[33]);
+   syn::expr::wrap_to_array<5> e488(e487.out);
+   syn::expr::blk81 e489(e488.out);
+   // wrap and ctl bypass
+   syn::expr::null e490(e489.out);
+   //end expr blk81
+   syn::sdtvar<1> fvar50;
+   syn::var_int_ports<1,1,1> var_fvar50(fvar50);
+   a1of1 c146;
+   syn::transfer<1> s_140(c146, e490.out,var_fvar50.in[0]);
+   a1of1 c147;
+   syn::fullseq s_141(c147,c146);
+  syn::expr::nullint<1> e491(var_fvar50.out[0]);
+   syn::expr::null e492;
+   e492.out.r = c147.r; c147.a = e491.out.r; e492.out.d=e491.out.d;
+  syn::expr::nullint<5> e493(var_addresses_52_6.out[34]);
+   syn::expr::wrap_to_array<5> e494(e493.out);
+   syn::expr::blk82 e495(e494.out);
+   // wrap and ctl bypass
+   syn::expr::null e496(e495.out);
+   //end expr blk82
+   syn::sdtvar<1> fvar51;
+   syn::var_int_ports<1,1,1> var_fvar51(fvar51);
+   a1of1 c148;
+   syn::transfer<1> s_142(c148, e496.out,var_fvar51.in[0]);
+   a1of1 c149;
+   syn::fullseq s_143(c149,c148);
+  syn::expr::nullint<1> e497(var_fvar51.out[0]);
+   syn::expr::null e498;
+   e498.out.r = c149.r; c149.a = e497.out.r; e498.out.d=e497.out.d;
+  syn::expr::nullint<5> e499(var_addresses_52_6.out[35]);
+   syn::expr::wrap_to_array<5> e500(e499.out);
+   syn::expr::blk83 e501(e500.out);
+   // wrap and ctl bypass
+   syn::expr::null e502(e501.out);
+   //end expr blk83
+   syn::sdtvar<1> fvar52;
+   syn::var_int_ports<1,1,1> var_fvar52(fvar52);
+   a1of1 c150;
+   syn::transfer<1> s_144(c150, e502.out,var_fvar52.in[0]);
+   a1of1 c151;
+   syn::fullseq s_145(c151,c150);
+  syn::expr::nullint<1> e503(var_fvar52.out[0]);
+   syn::expr::null e504;
+   e504.out.r = c151.r; c151.a = e503.out.r; e504.out.d=e503.out.d;
+  syn::expr::nullint<5> e505(var_addresses_52_6.out[36]);
+   syn::expr::wrap_to_array<5> e506(e505.out);
+   syn::expr::blk84 e507(e506.out);
+   // wrap and ctl bypass
+   syn::expr::null e508(e507.out);
+   //end expr blk84
+   syn::sdtvar<1> fvar53;
+   syn::var_int_ports<1,1,1> var_fvar53(fvar53);
+   a1of1 c152;
+   syn::transfer<1> s_146(c152, e508.out,var_fvar53.in[0]);
+   a1of1 c153;
+   syn::fullseq s_147(c153,c152);
+  syn::expr::nullint<1> e509(var_fvar53.out[0]);
+   syn::expr::null e510;
+   e510.out.r = c153.r; c153.a = e509.out.r; e510.out.d=e509.out.d;
+  syn::expr::nullint<5> e511(var_addresses_52_6.out[37]);
+   syn::expr::wrap_to_array<5> e512(e511.out);
+   syn::expr::blk85 e513(e512.out);
+   // wrap and ctl bypass
+   syn::expr::null e514(e513.out);
+   //end expr blk85
+   syn::sdtvar<1> fvar54;
+   syn::var_int_ports<1,1,1> var_fvar54(fvar54);
+   a1of1 c154;
+   syn::transfer<1> s_148(c154, e514.out,var_fvar54.in[0]);
+   a1of1 c155;
+   syn::fullseq s_149(c155,c154);
+  syn::expr::nullint<1> e515(var_fvar54.out[0]);
+   syn::expr::null e516;
+   e516.out.r = c155.r; c155.a = e515.out.r; e516.out.d=e515.out.d;
+  syn::expr::nullint<5> e517(var_addresses_52_6.out[38]);
+   syn::expr::wrap_to_array<5> e518(e517.out);
+   syn::expr::blk86 e519(e518.out);
+   // wrap and ctl bypass
+   syn::expr::null e520(e519.out);
+   //end expr blk86
+   syn::sdtvar<1> fvar55;
+   syn::var_int_ports<1,1,1> var_fvar55(fvar55);
+   a1of1 c156;
+   syn::transfer<1> s_150(c156, e520.out,var_fvar55.in[0]);
+   a1of1 c157;
+   syn::fullseq s_151(c157,c156);
+  syn::expr::nullint<1> e521(var_fvar55.out[0]);
+   syn::expr::null e522;
+   e522.out.r = c157.r; c157.a = e521.out.r; e522.out.d=e521.out.d;
+  syn::expr::nullint<5> e523(var_addresses_52_6.out[39]);
+   syn::expr::wrap_to_array<5> e524(e523.out);
+   syn::expr::blk87 e525(e524.out);
+   // wrap and ctl bypass
+   syn::expr::null e526(e525.out);
+   //end expr blk87
+   syn::sdtvar<1> fvar56;
+   syn::var_int_ports<1,1,1> var_fvar56(fvar56);
+   a1of1 c158;
+   syn::transfer<1> s_152(c158, e526.out,var_fvar56.in[0]);
+   a1of1 c159;
+   syn::fullseq s_153(c159,c158);
+  syn::expr::nullint<1> e527(var_fvar56.out[0]);
+   syn::expr::null e528;
+   e528.out.r = c159.r; c159.a = e527.out.r; e528.out.d=e527.out.d;
+  syn::expr::nullint<5> e529(var_addresses_52_6.out[40]);
+   syn::expr::wrap_to_array<5> e530(e529.out);
+   syn::expr::blk88 e531(e530.out);
+   // wrap and ctl bypass
+   syn::expr::null e532(e531.out);
+   //end expr blk88
+   syn::sdtvar<1> fvar57;
+   syn::var_int_ports<1,1,1> var_fvar57(fvar57);
+   a1of1 c160;
+   syn::transfer<1> s_154(c160, e532.out,var_fvar57.in[0]);
+   a1of1 c161;
+   syn::fullseq s_155(c161,c160);
+  syn::expr::nullint<1> e533(var_fvar57.out[0]);
+   syn::expr::null e534;
+   e534.out.r = c161.r; c161.a = e533.out.r; e534.out.d=e533.out.d;
+  syn::expr::nullint<5> e535(var_addresses_52_6.out[41]);
+   syn::expr::wrap_to_array<5> e536(e535.out);
+   syn::expr::blk89 e537(e536.out);
+   // wrap and ctl bypass
+   syn::expr::null e538(e537.out);
+   //end expr blk89
+   syn::sdtvar<1> fvar58;
+   syn::var_int_ports<1,1,1> var_fvar58(fvar58);
+   a1of1 c162;
+   syn::transfer<1> s_156(c162, e538.out,var_fvar58.in[0]);
+   a1of1 c163;
+   syn::fullseq s_157(c163,c162);
+  syn::expr::nullint<1> e539(var_fvar58.out[0]);
+   syn::expr::null e540;
+   e540.out.r = c163.r; c163.a = e539.out.r; e540.out.d=e539.out.d;
+  syn::expr::nullint<5> e541(var_addresses_52_6.out[42]);
+   syn::expr::wrap_to_array<5> e542(e541.out);
+   syn::expr::blk90 e543(e542.out);
+   // wrap and ctl bypass
+   syn::expr::null e544(e543.out);
+   //end expr blk90
+   syn::sdtvar<1> fvar59;
+   syn::var_int_ports<1,1,1> var_fvar59(fvar59);
+   a1of1 c164;
+   syn::transfer<1> s_158(c164, e544.out,var_fvar59.in[0]);
+   a1of1 c165;
+   syn::fullseq s_159(c165,c164);
+  syn::expr::nullint<1> e545(var_fvar59.out[0]);
+   syn::expr::null e546;
+   e546.out.r = c165.r; c165.a = e545.out.r; e546.out.d=e545.out.d;
+  syn::expr::nullint<5> e547(var_addresses_52_6.out[43]);
+   syn::expr::wrap_to_array<5> e548(e547.out);
+   syn::expr::blk91 e549(e548.out);
+   // wrap and ctl bypass
+   syn::expr::null e550(e549.out);
+   //end expr blk91
+   syn::sdtvar<1> fvar60;
+   syn::var_int_ports<1,1,1> var_fvar60(fvar60);
+   a1of1 c166;
+   syn::transfer<1> s_160(c166, e550.out,var_fvar60.in[0]);
+   a1of1 c167;
+   syn::fullseq s_161(c167,c166);
+  syn::expr::nullint<1> e551(var_fvar60.out[0]);
+   syn::expr::null e552;
+   e552.out.r = c167.r; c167.a = e551.out.r; e552.out.d=e551.out.d;
+  syn::expr::nullint<5> e553(var_addresses_52_6.out[44]);
+   syn::expr::wrap_to_array<5> e554(e553.out);
+   syn::expr::blk92 e555(e554.out);
+   // wrap and ctl bypass
+   syn::expr::null e556(e555.out);
+   //end expr blk92
+   syn::sdtvar<1> fvar61;
+   syn::var_int_ports<1,1,1> var_fvar61(fvar61);
+   a1of1 c168;
+   syn::transfer<1> s_162(c168, e556.out,var_fvar61.in[0]);
+   a1of1 c169;
+   syn::fullseq s_163(c169,c168);
+  syn::expr::nullint<1> e557(var_fvar61.out[0]);
+   syn::expr::null e558;
+   e558.out.r = c169.r; c169.a = e557.out.r; e558.out.d=e557.out.d;
+  syn::expr::nullint<5> e559(var_addresses_52_6.out[45]);
+   syn::expr::wrap_to_array<5> e560(e559.out);
+   syn::expr::blk93 e561(e560.out);
+   // wrap and ctl bypass
+   syn::expr::null e562(e561.out);
+   //end expr blk93
+   syn::sdtvar<1> fvar62;
+   syn::var_int_ports<1,1,1> var_fvar62(fvar62);
+   a1of1 c170;
+   syn::transfer<1> s_164(c170, e562.out,var_fvar62.in[0]);
+   a1of1 c171;
+   syn::fullseq s_165(c171,c170);
+  syn::expr::nullint<1> e563(var_fvar62.out[0]);
+   syn::expr::null e564;
+   e564.out.r = c171.r; c171.a = e563.out.r; e564.out.d=e563.out.d;
+  syn::expr::nullint<5> e565(var_addresses_52_6.out[46]);
+   syn::expr::wrap_to_array<5> e566(e565.out);
+   syn::expr::blk94 e567(e566.out);
+   // wrap and ctl bypass
+   syn::expr::null e568(e567.out);
+   //end expr blk94
+   syn::sdtvar<1> fvar63;
+   syn::var_int_ports<1,1,1> var_fvar63(fvar63);
+   a1of1 c172;
+   syn::transfer<1> s_166(c172, e568.out,var_fvar63.in[0]);
+   a1of1 c173;
+   syn::fullseq s_167(c173,c172);
+  syn::expr::nullint<1> e569(var_fvar63.out[0]);
+   syn::expr::null e570;
+   e570.out.r = c173.r; c173.a = e569.out.r; e570.out.d=e569.out.d;
+   a1of1 c174;
+  syn::expr::nullint<32> e571(var_registers_50_6.out[1]);
+   syn::expr::wrap_to_array<32> e572(e571.out);
+   syn::expr::blk95 e573(e572.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e574(e573.out);
+   //end expr blk95
+   syn::transfer<32> s_168(c174, e574.out,read__out2_muxo.m[0]);
+   a1of1 c175;
+  syn::expr::nullint<32> e575(var_registers_51_6.out[1]);
+   syn::expr::wrap_to_array<32> e576(e575.out);
+   syn::expr::blk96 e577(e576.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e578(e577.out);
+   //end expr blk96
+   syn::transfer<32> s_169(c175, e578.out,read__out2_muxo.m[1]);
+   a1of1 c176;
+  syn::expr::nullint<32> e579(var_registers_52_6.out[1]);
+   syn::expr::wrap_to_array<32> e580(e579.out);
+   syn::expr::blk97 e581(e580.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e582(e581.out);
+   //end expr blk97
+   syn::transfer<32> s_170(c176, e582.out,read__out2_muxo.m[2]);
+   a1of1 c177;
+  syn::expr::nullint<32> e583(var_registers_53_6.out[1]);
+   syn::expr::wrap_to_array<32> e584(e583.out);
+   syn::expr::blk98 e585(e584.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e586(e585.out);
+   //end expr blk98
+   syn::transfer<32> s_171(c177, e586.out,read__out2_muxo.m[3]);
+   a1of1 c178;
+  syn::expr::nullint<32> e587(var_registers_54_6.out[1]);
+   syn::expr::wrap_to_array<32> e588(e587.out);
+   syn::expr::blk99 e589(e588.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e590(e589.out);
+   //end expr blk99
+   syn::transfer<32> s_172(c178, e590.out,read__out2_muxo.m[4]);
+   a1of1 c179;
+  syn::expr::nullint<32> e591(var_registers_55_6.out[1]);
+   syn::expr::wrap_to_array<32> e592(e591.out);
+   syn::expr::blk100 e593(e592.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e594(e593.out);
+   //end expr blk100
+   syn::transfer<32> s_173(c179, e594.out,read__out2_muxo.m[5]);
+   a1of1 c180;
+  syn::expr::nullint<32> e595(var_registers_56_6.out[1]);
+   syn::expr::wrap_to_array<32> e596(e595.out);
+   syn::expr::blk101 e597(e596.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e598(e597.out);
+   //end expr blk101
+   syn::transfer<32> s_174(c180, e598.out,read__out2_muxo.m[6]);
+   a1of1 c181;
+  syn::expr::nullint<32> e599(var_registers_57_6.out[1]);
+   syn::expr::wrap_to_array<32> e600(e599.out);
+   syn::expr::blk102 e601(e600.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e602(e601.out);
+   //end expr blk102
+   syn::transfer<32> s_175(c181, e602.out,read__out2_muxo.m[7]);
+   a1of1 c182;
+  syn::expr::nullint<32> e603(var_registers_58_6.out[1]);
+   syn::expr::wrap_to_array<32> e604(e603.out);
+   syn::expr::blk103 e605(e604.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e606(e605.out);
+   //end expr blk103
+   syn::transfer<32> s_176(c182, e606.out,read__out2_muxo.m[8]);
+   a1of1 c183;
+  syn::expr::nullint<32> e607(var_registers_59_6.out[1]);
+   syn::expr::wrap_to_array<32> e608(e607.out);
+   syn::expr::blk104 e609(e608.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e610(e609.out);
+   //end expr blk104
+   syn::transfer<32> s_177(c183, e610.out,read__out2_muxo.m[9]);
+   a1of1 c184;
+  syn::expr::nullint<32> e611(var_registers_510_6.out[1]);
+   syn::expr::wrap_to_array<32> e612(e611.out);
+   syn::expr::blk105 e613(e612.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e614(e613.out);
+   //end expr blk105
+   syn::transfer<32> s_178(c184, e614.out,read__out2_muxo.m[10]);
+   a1of1 c185;
+  syn::expr::nullint<32> e615(var_registers_511_6.out[1]);
+   syn::expr::wrap_to_array<32> e616(e615.out);
+   syn::expr::blk106 e617(e616.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e618(e617.out);
+   //end expr blk106
+   syn::transfer<32> s_179(c185, e618.out,read__out2_muxo.m[11]);
+   a1of1 c186;
+  syn::expr::nullint<32> e619(var_registers_512_6.out[1]);
+   syn::expr::wrap_to_array<32> e620(e619.out);
+   syn::expr::blk107 e621(e620.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e622(e621.out);
+   //end expr blk107
+   syn::transfer<32> s_180(c186, e622.out,read__out2_muxo.m[12]);
+   a1of1 c187;
+  syn::expr::nullint<32> e623(var_registers_513_6.out[1]);
+   syn::expr::wrap_to_array<32> e624(e623.out);
+   syn::expr::blk108 e625(e624.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e626(e625.out);
+   //end expr blk108
+   syn::transfer<32> s_181(c187, e626.out,read__out2_muxo.m[13]);
+   a1of1 c188;
+  syn::expr::nullint<32> e627(var_registers_514_6.out[1]);
+   syn::expr::wrap_to_array<32> e628(e627.out);
+   syn::expr::blk109 e629(e628.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e630(e629.out);
+   //end expr blk109
+   syn::transfer<32> s_182(c188, e630.out,read__out2_muxo.m[14]);
+   a1of1 c189;
+  syn::expr::nullint<32> e631(var_registers_515_6.out[1]);
+   syn::expr::wrap_to_array<32> e632(e631.out);
+   syn::expr::blk110 e633(e632.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e634(e633.out);
+   //end expr blk110
+   syn::transfer<32> s_183(c189, e634.out,read__out2_muxo.m[15]);
+   a1of1 c190;
+  syn::expr::nullint<32> e635(var_registers_516_6.out[1]);
+   syn::expr::wrap_to_array<32> e636(e635.out);
+   syn::expr::blk111 e637(e636.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e638(e637.out);
+   //end expr blk111
+   syn::transfer<32> s_184(c190, e638.out,read__out2_muxo.m[16]);
+   a1of1 c191;
+  syn::expr::nullint<32> e639(var_registers_517_6.out[1]);
+   syn::expr::wrap_to_array<32> e640(e639.out);
+   syn::expr::blk112 e641(e640.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e642(e641.out);
+   //end expr blk112
+   syn::transfer<32> s_185(c191, e642.out,read__out2_muxo.m[17]);
+   a1of1 c192;
+  syn::expr::nullint<32> e643(var_registers_518_6.out[1]);
+   syn::expr::wrap_to_array<32> e644(e643.out);
+   syn::expr::blk113 e645(e644.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e646(e645.out);
+   //end expr blk113
+   syn::transfer<32> s_186(c192, e646.out,read__out2_muxo.m[18]);
+   a1of1 c193;
+  syn::expr::nullint<32> e647(var_registers_519_6.out[1]);
+   syn::expr::wrap_to_array<32> e648(e647.out);
+   syn::expr::blk114 e649(e648.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e650(e649.out);
+   //end expr blk114
+   syn::transfer<32> s_187(c193, e650.out,read__out2_muxo.m[19]);
+   a1of1 c194;
+  syn::expr::nullint<32> e651(var_registers_520_6.out[1]);
+   syn::expr::wrap_to_array<32> e652(e651.out);
+   syn::expr::blk115 e653(e652.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e654(e653.out);
+   //end expr blk115
+   syn::transfer<32> s_188(c194, e654.out,read__out2_muxo.m[20]);
+   a1of1 c195;
+  syn::expr::nullint<32> e655(var_registers_521_6.out[1]);
+   syn::expr::wrap_to_array<32> e656(e655.out);
+   syn::expr::blk116 e657(e656.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e658(e657.out);
+   //end expr blk116
+   syn::transfer<32> s_189(c195, e658.out,read__out2_muxo.m[21]);
+   a1of1 c196;
+  syn::expr::nullint<32> e659(var_registers_522_6.out[1]);
+   syn::expr::wrap_to_array<32> e660(e659.out);
+   syn::expr::blk117 e661(e660.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e662(e661.out);
+   //end expr blk117
+   syn::transfer<32> s_190(c196, e662.out,read__out2_muxo.m[22]);
+   a1of1 c197;
+  syn::expr::nullint<32> e663(var_registers_523_6.out[1]);
+   syn::expr::wrap_to_array<32> e664(e663.out);
+   syn::expr::blk118 e665(e664.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e666(e665.out);
+   //end expr blk118
+   syn::transfer<32> s_191(c197, e666.out,read__out2_muxo.m[23]);
+   a1of1 c198;
+  syn::expr::nullint<32> e667(var_registers_524_6.out[1]);
+   syn::expr::wrap_to_array<32> e668(e667.out);
+   syn::expr::blk119 e669(e668.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e670(e669.out);
+   //end expr blk119
+   syn::transfer<32> s_192(c198, e670.out,read__out2_muxo.m[24]);
+   a1of1 c199;
+  syn::expr::nullint<32> e671(var_registers_525_6.out[1]);
+   syn::expr::wrap_to_array<32> e672(e671.out);
+   syn::expr::blk120 e673(e672.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e674(e673.out);
+   //end expr blk120
+   syn::transfer<32> s_193(c199, e674.out,read__out2_muxo.m[25]);
+   a1of1 c200;
+  syn::expr::nullint<32> e675(var_registers_526_6.out[1]);
+   syn::expr::wrap_to_array<32> e676(e675.out);
+   syn::expr::blk121 e677(e676.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e678(e677.out);
+   //end expr blk121
+   syn::transfer<32> s_194(c200, e678.out,read__out2_muxo.m[26]);
+   a1of1 c201;
+  syn::expr::nullint<32> e679(var_registers_527_6.out[1]);
+   syn::expr::wrap_to_array<32> e680(e679.out);
+   syn::expr::blk122 e681(e680.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e682(e681.out);
+   //end expr blk122
+   syn::transfer<32> s_195(c201, e682.out,read__out2_muxo.m[27]);
+   a1of1 c202;
+  syn::expr::nullint<32> e683(var_registers_528_6.out[1]);
+   syn::expr::wrap_to_array<32> e684(e683.out);
+   syn::expr::blk123 e685(e684.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e686(e685.out);
+   //end expr blk123
+   syn::transfer<32> s_196(c202, e686.out,read__out2_muxo.m[28]);
+   a1of1 c203;
+  syn::expr::nullint<32> e687(var_registers_529_6.out[1]);
+   syn::expr::wrap_to_array<32> e688(e687.out);
+   syn::expr::blk124 e689(e688.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e690(e689.out);
+   //end expr blk124
+   syn::transfer<32> s_197(c203, e690.out,read__out2_muxo.m[29]);
+   a1of1 c204;
+  syn::expr::nullint<32> e691(var_registers_530_6.out[1]);
+   syn::expr::wrap_to_array<32> e692(e691.out);
+   syn::expr::blk125 e693(e692.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e694(e693.out);
+   //end expr blk125
+   syn::transfer<32> s_198(c204, e694.out,read__out2_muxo.m[30]);
+   syn::select<31,false> s_199(c111,{e360.out,e368.out,e376.out,e384.out,e392.out,e400.out,e408.out,e416.out,e424.out,e432.out,e440.out,e448.out,e456.out,e464.out,e472.out,e480.out,e486.out,e492.out,e498.out,e504.out,e510.out,e516.out,e522.out,e528.out,e534.out,e540.out,e546.out,e552.out,e558.out,e564.out,e570.out},{c174,c175,c176,c177,c178,c179,c180,c181,c182,c183,c184,c185,c186,c187,c188,c189,c190,c191,c192,c193,c194,c195,c196,c197,c198,c199,c200,c201,c202,c203,c204});
+   syn::comma<2> s_200(c14,{c15,c110});
+   syn::semi<2> s_201(c8,{c9,c14});
+   a1of1 c205;
+   a1of1 c206;
+   a1of1 c207;
+   a1of1 c208;
+   syn::semi<1> s_202(c207,{c208});
+   syn::recvport<5,5> s_203(c208,write__address_muxi.m[0],var_addresses_50_6.in[0]);   a1of1 c209;
+   a1of1 c210;
+   syn::semi<1> s_204(c209,{c210});
+   syn::recvport<32,32> s_205(c210,write__in_muxi.m[0],var_data__in.in[0]);   syn::comma<2> s_206(c206,{c207,c209});
+   a1of1 c211;
+  syn::expr::nullint<5> e695(var_addresses_50_6.out[0]);
+  syn::expr::nullint<5> e696(var_addresses_50_6.out[1]);
+   syn::expr::wrap_to_array<5> e697(e696.out);
+   syn::expr::wrap_to_array<5> e698(e695.out);
+   syn::expr::blk126 e699(e697.out, e698.out);
+   // wrap and ctl bypass
+   syn::expr::null e700(e699.out);
+   //end expr blk126
+   syn::sdtvar<1> fvar64;
+   syn::var_int_ports<1,1,1> var_fvar64(fvar64);
+   a1of1 c212;
+   syn::transfer<1> s_207(c212, e700.out,var_fvar64.in[0]);
+   a1of1 c213;
+   syn::fullseq s_208(c213,c212);
+  syn::expr::nullint<1> e701(var_fvar64.out[0]);
+   syn::expr::null e702;
+   e702.out.r = c213.r; c213.a = e701.out.r; e702.out.d=e701.out.d;
+  syn::expr::nullint<5> e703(var_addresses_50_6.out[2]);
+  syn::expr::nullint<5> e704(var_addresses_50_6.out[3]);
+   syn::expr::wrap_to_array<5> e705(e704.out);
+   syn::expr::wrap_to_array<5> e706(e703.out);
+   syn::expr::blk127 e707(e705.out, e706.out);
+   // wrap and ctl bypass
+   syn::expr::null e708(e707.out);
+   //end expr blk127
+   syn::sdtvar<1> fvar65;
+   syn::var_int_ports<1,1,1> var_fvar65(fvar65);
+   a1of1 c214;
+   syn::transfer<1> s_209(c214, e708.out,var_fvar65.in[0]);
+   a1of1 c215;
+   syn::fullseq s_210(c215,c214);
+  syn::expr::nullint<1> e709(var_fvar65.out[0]);
+   syn::expr::null e710;
+   e710.out.r = c215.r; c215.a = e709.out.r; e710.out.d=e709.out.d;
+  syn::expr::nullint<5> e711(var_addresses_50_6.out[4]);
+  syn::expr::nullint<5> e712(var_addresses_50_6.out[5]);
+   syn::expr::wrap_to_array<5> e713(e712.out);
+   syn::expr::wrap_to_array<5> e714(e711.out);
+   syn::expr::blk128 e715(e713.out, e714.out);
+   // wrap and ctl bypass
+   syn::expr::null e716(e715.out);
+   //end expr blk128
+   syn::sdtvar<1> fvar66;
+   syn::var_int_ports<1,1,1> var_fvar66(fvar66);
+   a1of1 c216;
+   syn::transfer<1> s_211(c216, e716.out,var_fvar66.in[0]);
+   a1of1 c217;
+   syn::fullseq s_212(c217,c216);
+  syn::expr::nullint<1> e717(var_fvar66.out[0]);
+   syn::expr::null e718;
+   e718.out.r = c217.r; c217.a = e717.out.r; e718.out.d=e717.out.d;
+  syn::expr::nullint<5> e719(var_addresses_50_6.out[6]);
+  syn::expr::nullint<5> e720(var_addresses_50_6.out[7]);
+   syn::expr::wrap_to_array<5> e721(e720.out);
+   syn::expr::wrap_to_array<5> e722(e719.out);
+   syn::expr::blk129 e723(e721.out, e722.out);
+   // wrap and ctl bypass
+   syn::expr::null e724(e723.out);
+   //end expr blk129
+   syn::sdtvar<1> fvar67;
+   syn::var_int_ports<1,1,1> var_fvar67(fvar67);
+   a1of1 c218;
+   syn::transfer<1> s_213(c218, e724.out,var_fvar67.in[0]);
+   a1of1 c219;
+   syn::fullseq s_214(c219,c218);
+  syn::expr::nullint<1> e725(var_fvar67.out[0]);
+   syn::expr::null e726;
+   e726.out.r = c219.r; c219.a = e725.out.r; e726.out.d=e725.out.d;
+  syn::expr::nullint<5> e727(var_addresses_50_6.out[8]);
+  syn::expr::nullint<5> e728(var_addresses_50_6.out[9]);
+   syn::expr::wrap_to_array<5> e729(e728.out);
+   syn::expr::wrap_to_array<5> e730(e727.out);
+   syn::expr::blk130 e731(e729.out, e730.out);
+   // wrap and ctl bypass
+   syn::expr::null e732(e731.out);
+   //end expr blk130
+   syn::sdtvar<1> fvar68;
+   syn::var_int_ports<1,1,1> var_fvar68(fvar68);
+   a1of1 c220;
+   syn::transfer<1> s_215(c220, e732.out,var_fvar68.in[0]);
+   a1of1 c221;
+   syn::fullseq s_216(c221,c220);
+  syn::expr::nullint<1> e733(var_fvar68.out[0]);
+   syn::expr::null e734;
+   e734.out.r = c221.r; c221.a = e733.out.r; e734.out.d=e733.out.d;
+  syn::expr::nullint<5> e735(var_addresses_50_6.out[10]);
+  syn::expr::nullint<5> e736(var_addresses_50_6.out[11]);
+   syn::expr::wrap_to_array<5> e737(e736.out);
+   syn::expr::wrap_to_array<5> e738(e735.out);
+   syn::expr::blk131 e739(e737.out, e738.out);
+   // wrap and ctl bypass
+   syn::expr::null e740(e739.out);
+   //end expr blk131
+   syn::sdtvar<1> fvar69;
+   syn::var_int_ports<1,1,1> var_fvar69(fvar69);
+   a1of1 c222;
+   syn::transfer<1> s_217(c222, e740.out,var_fvar69.in[0]);
+   a1of1 c223;
+   syn::fullseq s_218(c223,c222);
+  syn::expr::nullint<1> e741(var_fvar69.out[0]);
+   syn::expr::null e742;
+   e742.out.r = c223.r; c223.a = e741.out.r; e742.out.d=e741.out.d;
+  syn::expr::nullint<5> e743(var_addresses_50_6.out[12]);
+  syn::expr::nullint<5> e744(var_addresses_50_6.out[13]);
+   syn::expr::wrap_to_array<5> e745(e744.out);
+   syn::expr::wrap_to_array<5> e746(e743.out);
+   syn::expr::blk132 e747(e745.out, e746.out);
+   // wrap and ctl bypass
+   syn::expr::null e748(e747.out);
+   //end expr blk132
+   syn::sdtvar<1> fvar70;
+   syn::var_int_ports<1,1,1> var_fvar70(fvar70);
+   a1of1 c224;
+   syn::transfer<1> s_219(c224, e748.out,var_fvar70.in[0]);
+   a1of1 c225;
+   syn::fullseq s_220(c225,c224);
+  syn::expr::nullint<1> e749(var_fvar70.out[0]);
+   syn::expr::null e750;
+   e750.out.r = c225.r; c225.a = e749.out.r; e750.out.d=e749.out.d;
+  syn::expr::nullint<5> e751(var_addresses_50_6.out[14]);
+  syn::expr::nullint<5> e752(var_addresses_50_6.out[15]);
+   syn::expr::wrap_to_array<5> e753(e752.out);
+   syn::expr::wrap_to_array<5> e754(e751.out);
+   syn::expr::blk133 e755(e753.out, e754.out);
+   // wrap and ctl bypass
+   syn::expr::null e756(e755.out);
+   //end expr blk133
+   syn::sdtvar<1> fvar71;
+   syn::var_int_ports<1,1,1> var_fvar71(fvar71);
+   a1of1 c226;
+   syn::transfer<1> s_221(c226, e756.out,var_fvar71.in[0]);
+   a1of1 c227;
+   syn::fullseq s_222(c227,c226);
+  syn::expr::nullint<1> e757(var_fvar71.out[0]);
+   syn::expr::null e758;
+   e758.out.r = c227.r; c227.a = e757.out.r; e758.out.d=e757.out.d;
+  syn::expr::nullint<5> e759(var_addresses_50_6.out[16]);
+  syn::expr::nullint<5> e760(var_addresses_50_6.out[17]);
+   syn::expr::wrap_to_array<5> e761(e760.out);
+   syn::expr::wrap_to_array<5> e762(e759.out);
+   syn::expr::blk134 e763(e761.out, e762.out);
+   // wrap and ctl bypass
+   syn::expr::null e764(e763.out);
+   //end expr blk134
+   syn::sdtvar<1> fvar72;
+   syn::var_int_ports<1,1,1> var_fvar72(fvar72);
+   a1of1 c228;
+   syn::transfer<1> s_223(c228, e764.out,var_fvar72.in[0]);
+   a1of1 c229;
+   syn::fullseq s_224(c229,c228);
+  syn::expr::nullint<1> e765(var_fvar72.out[0]);
+   syn::expr::null e766;
+   e766.out.r = c229.r; c229.a = e765.out.r; e766.out.d=e765.out.d;
+  syn::expr::nullint<5> e767(var_addresses_50_6.out[18]);
+  syn::expr::nullint<5> e768(var_addresses_50_6.out[19]);
+   syn::expr::wrap_to_array<5> e769(e768.out);
+   syn::expr::wrap_to_array<5> e770(e767.out);
+   syn::expr::blk135 e771(e769.out, e770.out);
+   // wrap and ctl bypass
+   syn::expr::null e772(e771.out);
+   //end expr blk135
+   syn::sdtvar<1> fvar73;
+   syn::var_int_ports<1,1,1> var_fvar73(fvar73);
+   a1of1 c230;
+   syn::transfer<1> s_225(c230, e772.out,var_fvar73.in[0]);
+   a1of1 c231;
+   syn::fullseq s_226(c231,c230);
+  syn::expr::nullint<1> e773(var_fvar73.out[0]);
+   syn::expr::null e774;
+   e774.out.r = c231.r; c231.a = e773.out.r; e774.out.d=e773.out.d;
+  syn::expr::nullint<5> e775(var_addresses_50_6.out[20]);
+  syn::expr::nullint<5> e776(var_addresses_50_6.out[21]);
+   syn::expr::wrap_to_array<5> e777(e776.out);
+   syn::expr::wrap_to_array<5> e778(e775.out);
+   syn::expr::blk136 e779(e777.out, e778.out);
+   // wrap and ctl bypass
+   syn::expr::null e780(e779.out);
+   //end expr blk136
+   syn::sdtvar<1> fvar74;
+   syn::var_int_ports<1,1,1> var_fvar74(fvar74);
+   a1of1 c232;
+   syn::transfer<1> s_227(c232, e780.out,var_fvar74.in[0]);
+   a1of1 c233;
+   syn::fullseq s_228(c233,c232);
+  syn::expr::nullint<1> e781(var_fvar74.out[0]);
+   syn::expr::null e782;
+   e782.out.r = c233.r; c233.a = e781.out.r; e782.out.d=e781.out.d;
+  syn::expr::nullint<5> e783(var_addresses_50_6.out[22]);
+  syn::expr::nullint<5> e784(var_addresses_50_6.out[23]);
+   syn::expr::wrap_to_array<5> e785(e784.out);
+   syn::expr::wrap_to_array<5> e786(e783.out);
+   syn::expr::blk137 e787(e785.out, e786.out);
+   // wrap and ctl bypass
+   syn::expr::null e788(e787.out);
+   //end expr blk137
+   syn::sdtvar<1> fvar75;
+   syn::var_int_ports<1,1,1> var_fvar75(fvar75);
+   a1of1 c234;
+   syn::transfer<1> s_229(c234, e788.out,var_fvar75.in[0]);
+   a1of1 c235;
+   syn::fullseq s_230(c235,c234);
+  syn::expr::nullint<1> e789(var_fvar75.out[0]);
+   syn::expr::null e790;
+   e790.out.r = c235.r; c235.a = e789.out.r; e790.out.d=e789.out.d;
+  syn::expr::nullint<5> e791(var_addresses_50_6.out[24]);
+  syn::expr::nullint<5> e792(var_addresses_50_6.out[25]);
+   syn::expr::wrap_to_array<5> e793(e792.out);
+   syn::expr::wrap_to_array<5> e794(e791.out);
+   syn::expr::blk138 e795(e793.out, e794.out);
+   // wrap and ctl bypass
+   syn::expr::null e796(e795.out);
+   //end expr blk138
+   syn::sdtvar<1> fvar76;
+   syn::var_int_ports<1,1,1> var_fvar76(fvar76);
+   a1of1 c236;
+   syn::transfer<1> s_231(c236, e796.out,var_fvar76.in[0]);
+   a1of1 c237;
+   syn::fullseq s_232(c237,c236);
+  syn::expr::nullint<1> e797(var_fvar76.out[0]);
+   syn::expr::null e798;
+   e798.out.r = c237.r; c237.a = e797.out.r; e798.out.d=e797.out.d;
+  syn::expr::nullint<5> e799(var_addresses_50_6.out[26]);
+  syn::expr::nullint<5> e800(var_addresses_50_6.out[27]);
+   syn::expr::wrap_to_array<5> e801(e800.out);
+   syn::expr::wrap_to_array<5> e802(e799.out);
+   syn::expr::blk139 e803(e801.out, e802.out);
+   // wrap and ctl bypass
+   syn::expr::null e804(e803.out);
+   //end expr blk139
+   syn::sdtvar<1> fvar77;
+   syn::var_int_ports<1,1,1> var_fvar77(fvar77);
+   a1of1 c238;
+   syn::transfer<1> s_233(c238, e804.out,var_fvar77.in[0]);
+   a1of1 c239;
+   syn::fullseq s_234(c239,c238);
+  syn::expr::nullint<1> e805(var_fvar77.out[0]);
+   syn::expr::null e806;
+   e806.out.r = c239.r; c239.a = e805.out.r; e806.out.d=e805.out.d;
+  syn::expr::nullint<5> e807(var_addresses_50_6.out[28]);
+  syn::expr::nullint<5> e808(var_addresses_50_6.out[29]);
+   syn::expr::wrap_to_array<5> e809(e808.out);
+   syn::expr::wrap_to_array<5> e810(e807.out);
+   syn::expr::blk140 e811(e809.out, e810.out);
+   // wrap and ctl bypass
+   syn::expr::null e812(e811.out);
+   //end expr blk140
+   syn::sdtvar<1> fvar78;
+   syn::var_int_ports<1,1,1> var_fvar78(fvar78);
+   a1of1 c240;
+   syn::transfer<1> s_235(c240, e812.out,var_fvar78.in[0]);
+   a1of1 c241;
+   syn::fullseq s_236(c241,c240);
+  syn::expr::nullint<1> e813(var_fvar78.out[0]);
+   syn::expr::null e814;
+   e814.out.r = c241.r; c241.a = e813.out.r; e814.out.d=e813.out.d;
+  syn::expr::nullint<5> e815(var_addresses_50_6.out[30]);
+  syn::expr::nullint<5> e816(var_addresses_50_6.out[31]);
+   syn::expr::wrap_to_array<5> e817(e816.out);
+   syn::expr::wrap_to_array<5> e818(e815.out);
+   syn::expr::blk141 e819(e817.out, e818.out);
+   // wrap and ctl bypass
+   syn::expr::null e820(e819.out);
+   //end expr blk141
+   syn::sdtvar<1> fvar79;
+   syn::var_int_ports<1,1,1> var_fvar79(fvar79);
+   a1of1 c242;
+   syn::transfer<1> s_237(c242, e820.out,var_fvar79.in[0]);
+   a1of1 c243;
+   syn::fullseq s_238(c243,c242);
+  syn::expr::nullint<1> e821(var_fvar79.out[0]);
+   syn::expr::null e822;
+   e822.out.r = c243.r; c243.a = e821.out.r; e822.out.d=e821.out.d;
+  syn::expr::nullint<5> e823(var_addresses_50_6.out[32]);
+   syn::expr::wrap_to_array<5> e824(e823.out);
+   syn::expr::blk142 e825(e824.out);
+   // wrap and ctl bypass
+   syn::expr::null e826(e825.out);
+   //end expr blk142
+   syn::sdtvar<1> fvar80;
+   syn::var_int_ports<1,1,1> var_fvar80(fvar80);
+   a1of1 c244;
+   syn::transfer<1> s_239(c244, e826.out,var_fvar80.in[0]);
+   a1of1 c245;
+   syn::fullseq s_240(c245,c244);
+  syn::expr::nullint<1> e827(var_fvar80.out[0]);
+   syn::expr::null e828;
+   e828.out.r = c245.r; c245.a = e827.out.r; e828.out.d=e827.out.d;
+  syn::expr::nullint<5> e829(var_addresses_50_6.out[33]);
+   syn::expr::wrap_to_array<5> e830(e829.out);
+   syn::expr::blk143 e831(e830.out);
+   // wrap and ctl bypass
+   syn::expr::null e832(e831.out);
+   //end expr blk143
+   syn::sdtvar<1> fvar81;
+   syn::var_int_ports<1,1,1> var_fvar81(fvar81);
+   a1of1 c246;
+   syn::transfer<1> s_241(c246, e832.out,var_fvar81.in[0]);
+   a1of1 c247;
+   syn::fullseq s_242(c247,c246);
+  syn::expr::nullint<1> e833(var_fvar81.out[0]);
+   syn::expr::null e834;
+   e834.out.r = c247.r; c247.a = e833.out.r; e834.out.d=e833.out.d;
+  syn::expr::nullint<5> e835(var_addresses_50_6.out[34]);
+   syn::expr::wrap_to_array<5> e836(e835.out);
+   syn::expr::blk144 e837(e836.out);
+   // wrap and ctl bypass
+   syn::expr::null e838(e837.out);
+   //end expr blk144
+   syn::sdtvar<1> fvar82;
+   syn::var_int_ports<1,1,1> var_fvar82(fvar82);
+   a1of1 c248;
+   syn::transfer<1> s_243(c248, e838.out,var_fvar82.in[0]);
+   a1of1 c249;
+   syn::fullseq s_244(c249,c248);
+  syn::expr::nullint<1> e839(var_fvar82.out[0]);
+   syn::expr::null e840;
+   e840.out.r = c249.r; c249.a = e839.out.r; e840.out.d=e839.out.d;
+  syn::expr::nullint<5> e841(var_addresses_50_6.out[35]);
+   syn::expr::wrap_to_array<5> e842(e841.out);
+   syn::expr::blk145 e843(e842.out);
+   // wrap and ctl bypass
+   syn::expr::null e844(e843.out);
+   //end expr blk145
+   syn::sdtvar<1> fvar83;
+   syn::var_int_ports<1,1,1> var_fvar83(fvar83);
+   a1of1 c250;
+   syn::transfer<1> s_245(c250, e844.out,var_fvar83.in[0]);
+   a1of1 c251;
+   syn::fullseq s_246(c251,c250);
+  syn::expr::nullint<1> e845(var_fvar83.out[0]);
+   syn::expr::null e846;
+   e846.out.r = c251.r; c251.a = e845.out.r; e846.out.d=e845.out.d;
+  syn::expr::nullint<5> e847(var_addresses_50_6.out[36]);
+   syn::expr::wrap_to_array<5> e848(e847.out);
+   syn::expr::blk146 e849(e848.out);
+   // wrap and ctl bypass
+   syn::expr::null e850(e849.out);
+   //end expr blk146
+   syn::sdtvar<1> fvar84;
+   syn::var_int_ports<1,1,1> var_fvar84(fvar84);
+   a1of1 c252;
+   syn::transfer<1> s_247(c252, e850.out,var_fvar84.in[0]);
+   a1of1 c253;
+   syn::fullseq s_248(c253,c252);
+  syn::expr::nullint<1> e851(var_fvar84.out[0]);
+   syn::expr::null e852;
+   e852.out.r = c253.r; c253.a = e851.out.r; e852.out.d=e851.out.d;
+  syn::expr::nullint<5> e853(var_addresses_50_6.out[37]);
+   syn::expr::wrap_to_array<5> e854(e853.out);
+   syn::expr::blk147 e855(e854.out);
+   // wrap and ctl bypass
+   syn::expr::null e856(e855.out);
+   //end expr blk147
+   syn::sdtvar<1> fvar85;
+   syn::var_int_ports<1,1,1> var_fvar85(fvar85);
+   a1of1 c254;
+   syn::transfer<1> s_249(c254, e856.out,var_fvar85.in[0]);
+   a1of1 c255;
+   syn::fullseq s_250(c255,c254);
+  syn::expr::nullint<1> e857(var_fvar85.out[0]);
+   syn::expr::null e858;
+   e858.out.r = c255.r; c255.a = e857.out.r; e858.out.d=e857.out.d;
+  syn::expr::nullint<5> e859(var_addresses_50_6.out[38]);
+   syn::expr::wrap_to_array<5> e860(e859.out);
+   syn::expr::blk148 e861(e860.out);
+   // wrap and ctl bypass
+   syn::expr::null e862(e861.out);
+   //end expr blk148
+   syn::sdtvar<1> fvar86;
+   syn::var_int_ports<1,1,1> var_fvar86(fvar86);
+   a1of1 c256;
+   syn::transfer<1> s_251(c256, e862.out,var_fvar86.in[0]);
+   a1of1 c257;
+   syn::fullseq s_252(c257,c256);
+  syn::expr::nullint<1> e863(var_fvar86.out[0]);
+   syn::expr::null e864;
+   e864.out.r = c257.r; c257.a = e863.out.r; e864.out.d=e863.out.d;
+  syn::expr::nullint<5> e865(var_addresses_50_6.out[39]);
+   syn::expr::wrap_to_array<5> e866(e865.out);
+   syn::expr::blk149 e867(e866.out);
+   // wrap and ctl bypass
+   syn::expr::null e868(e867.out);
+   //end expr blk149
+   syn::sdtvar<1> fvar87;
+   syn::var_int_ports<1,1,1> var_fvar87(fvar87);
+   a1of1 c258;
+   syn::transfer<1> s_253(c258, e868.out,var_fvar87.in[0]);
+   a1of1 c259;
+   syn::fullseq s_254(c259,c258);
+  syn::expr::nullint<1> e869(var_fvar87.out[0]);
+   syn::expr::null e870;
+   e870.out.r = c259.r; c259.a = e869.out.r; e870.out.d=e869.out.d;
+  syn::expr::nullint<5> e871(var_addresses_50_6.out[40]);
+   syn::expr::wrap_to_array<5> e872(e871.out);
+   syn::expr::blk150 e873(e872.out);
+   // wrap and ctl bypass
+   syn::expr::null e874(e873.out);
+   //end expr blk150
+   syn::sdtvar<1> fvar88;
+   syn::var_int_ports<1,1,1> var_fvar88(fvar88);
+   a1of1 c260;
+   syn::transfer<1> s_255(c260, e874.out,var_fvar88.in[0]);
+   a1of1 c261;
+   syn::fullseq s_256(c261,c260);
+  syn::expr::nullint<1> e875(var_fvar88.out[0]);
+   syn::expr::null e876;
+   e876.out.r = c261.r; c261.a = e875.out.r; e876.out.d=e875.out.d;
+  syn::expr::nullint<5> e877(var_addresses_50_6.out[41]);
+   syn::expr::wrap_to_array<5> e878(e877.out);
+   syn::expr::blk151 e879(e878.out);
+   // wrap and ctl bypass
+   syn::expr::null e880(e879.out);
+   //end expr blk151
+   syn::sdtvar<1> fvar89;
+   syn::var_int_ports<1,1,1> var_fvar89(fvar89);
+   a1of1 c262;
+   syn::transfer<1> s_257(c262, e880.out,var_fvar89.in[0]);
+   a1of1 c263;
+   syn::fullseq s_258(c263,c262);
+  syn::expr::nullint<1> e881(var_fvar89.out[0]);
+   syn::expr::null e882;
+   e882.out.r = c263.r; c263.a = e881.out.r; e882.out.d=e881.out.d;
+  syn::expr::nullint<5> e883(var_addresses_50_6.out[42]);
+   syn::expr::wrap_to_array<5> e884(e883.out);
+   syn::expr::blk152 e885(e884.out);
+   // wrap and ctl bypass
+   syn::expr::null e886(e885.out);
+   //end expr blk152
+   syn::sdtvar<1> fvar90;
+   syn::var_int_ports<1,1,1> var_fvar90(fvar90);
+   a1of1 c264;
+   syn::transfer<1> s_259(c264, e886.out,var_fvar90.in[0]);
+   a1of1 c265;
+   syn::fullseq s_260(c265,c264);
+  syn::expr::nullint<1> e887(var_fvar90.out[0]);
+   syn::expr::null e888;
+   e888.out.r = c265.r; c265.a = e887.out.r; e888.out.d=e887.out.d;
+  syn::expr::nullint<5> e889(var_addresses_50_6.out[43]);
+   syn::expr::wrap_to_array<5> e890(e889.out);
+   syn::expr::blk153 e891(e890.out);
+   // wrap and ctl bypass
+   syn::expr::null e892(e891.out);
+   //end expr blk153
+   syn::sdtvar<1> fvar91;
+   syn::var_int_ports<1,1,1> var_fvar91(fvar91);
+   a1of1 c266;
+   syn::transfer<1> s_261(c266, e892.out,var_fvar91.in[0]);
+   a1of1 c267;
+   syn::fullseq s_262(c267,c266);
+  syn::expr::nullint<1> e893(var_fvar91.out[0]);
+   syn::expr::null e894;
+   e894.out.r = c267.r; c267.a = e893.out.r; e894.out.d=e893.out.d;
+  syn::expr::nullint<5> e895(var_addresses_50_6.out[44]);
+   syn::expr::wrap_to_array<5> e896(e895.out);
+   syn::expr::blk154 e897(e896.out);
+   // wrap and ctl bypass
+   syn::expr::null e898(e897.out);
+   //end expr blk154
+   syn::sdtvar<1> fvar92;
+   syn::var_int_ports<1,1,1> var_fvar92(fvar92);
+   a1of1 c268;
+   syn::transfer<1> s_263(c268, e898.out,var_fvar92.in[0]);
+   a1of1 c269;
+   syn::fullseq s_264(c269,c268);
+  syn::expr::nullint<1> e899(var_fvar92.out[0]);
+   syn::expr::null e900;
+   e900.out.r = c269.r; c269.a = e899.out.r; e900.out.d=e899.out.d;
+  syn::expr::nullint<5> e901(var_addresses_50_6.out[45]);
+   syn::expr::wrap_to_array<5> e902(e901.out);
+   syn::expr::blk155 e903(e902.out);
+   // wrap and ctl bypass
+   syn::expr::null e904(e903.out);
+   //end expr blk155
+   syn::sdtvar<1> fvar93;
+   syn::var_int_ports<1,1,1> var_fvar93(fvar93);
+   a1of1 c270;
+   syn::transfer<1> s_265(c270, e904.out,var_fvar93.in[0]);
+   a1of1 c271;
+   syn::fullseq s_266(c271,c270);
+  syn::expr::nullint<1> e905(var_fvar93.out[0]);
+   syn::expr::null e906;
+   e906.out.r = c271.r; c271.a = e905.out.r; e906.out.d=e905.out.d;
+  syn::expr::nullint<5> e907(var_addresses_50_6.out[46]);
+   syn::expr::wrap_to_array<5> e908(e907.out);
+   syn::expr::blk156 e909(e908.out);
+   // wrap and ctl bypass
+   syn::expr::null e910(e909.out);
+   //end expr blk156
+   syn::sdtvar<1> fvar94;
+   syn::var_int_ports<1,1,1> var_fvar94(fvar94);
+   a1of1 c272;
+   syn::transfer<1> s_267(c272, e910.out,var_fvar94.in[0]);
+   a1of1 c273;
+   syn::fullseq s_268(c273,c272);
+  syn::expr::nullint<1> e911(var_fvar94.out[0]);
+   syn::expr::null e912;
+   e912.out.r = c273.r; c273.a = e911.out.r; e912.out.d=e911.out.d;
+   a1of1 c274;
+  syn::expr::nullint<32> e913(var_data__in.out[0]);
+   syn::expr::wrap_to_array<32> e914(e913.out);
+   syn::expr::blk157 e915(e914.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e916(e915.out);
+   //end expr blk157
+   syn::transfer<32> s_269(c274, e916.out,var_registers_50_6.in[0]);
+   a1of1 c275;
+  syn::expr::nullint<32> e917(var_data__in.out[1]);
+   syn::expr::wrap_to_array<32> e918(e917.out);
+   syn::expr::blk158 e919(e918.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e920(e919.out);
+   //end expr blk158
+   syn::transfer<32> s_270(c275, e920.out,var_registers_51_6.in[0]);
+   a1of1 c276;
+  syn::expr::nullint<32> e921(var_data__in.out[2]);
+   syn::expr::wrap_to_array<32> e922(e921.out);
+   syn::expr::blk159 e923(e922.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e924(e923.out);
+   //end expr blk159
+   syn::transfer<32> s_271(c276, e924.out,var_registers_52_6.in[0]);
+   a1of1 c277;
+  syn::expr::nullint<32> e925(var_data__in.out[3]);
+   syn::expr::wrap_to_array<32> e926(e925.out);
+   syn::expr::blk160 e927(e926.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e928(e927.out);
+   //end expr blk160
+   syn::transfer<32> s_272(c277, e928.out,var_registers_53_6.in[0]);
+   a1of1 c278;
+  syn::expr::nullint<32> e929(var_data__in.out[4]);
+   syn::expr::wrap_to_array<32> e930(e929.out);
+   syn::expr::blk161 e931(e930.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e932(e931.out);
+   //end expr blk161
+   syn::transfer<32> s_273(c278, e932.out,var_registers_54_6.in[0]);
+   a1of1 c279;
+  syn::expr::nullint<32> e933(var_data__in.out[5]);
+   syn::expr::wrap_to_array<32> e934(e933.out);
+   syn::expr::blk162 e935(e934.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e936(e935.out);
+   //end expr blk162
+   syn::transfer<32> s_274(c279, e936.out,var_registers_55_6.in[0]);
+   a1of1 c280;
+  syn::expr::nullint<32> e937(var_data__in.out[6]);
+   syn::expr::wrap_to_array<32> e938(e937.out);
+   syn::expr::blk163 e939(e938.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e940(e939.out);
+   //end expr blk163
+   syn::transfer<32> s_275(c280, e940.out,var_registers_56_6.in[0]);
+   a1of1 c281;
+  syn::expr::nullint<32> e941(var_data__in.out[7]);
+   syn::expr::wrap_to_array<32> e942(e941.out);
+   syn::expr::blk164 e943(e942.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e944(e943.out);
+   //end expr blk164
+   syn::transfer<32> s_276(c281, e944.out,var_registers_57_6.in[0]);
+   a1of1 c282;
+  syn::expr::nullint<32> e945(var_data__in.out[8]);
+   syn::expr::wrap_to_array<32> e946(e945.out);
+   syn::expr::blk165 e947(e946.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e948(e947.out);
+   //end expr blk165
+   syn::transfer<32> s_277(c282, e948.out,var_registers_58_6.in[0]);
+   a1of1 c283;
+  syn::expr::nullint<32> e949(var_data__in.out[9]);
+   syn::expr::wrap_to_array<32> e950(e949.out);
+   syn::expr::blk166 e951(e950.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e952(e951.out);
+   //end expr blk166
+   syn::transfer<32> s_278(c283, e952.out,var_registers_59_6.in[0]);
+   a1of1 c284;
+  syn::expr::nullint<32> e953(var_data__in.out[10]);
+   syn::expr::wrap_to_array<32> e954(e953.out);
+   syn::expr::blk167 e955(e954.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e956(e955.out);
+   //end expr blk167
+   syn::transfer<32> s_279(c284, e956.out,var_registers_510_6.in[0]);
+   a1of1 c285;
+  syn::expr::nullint<32> e957(var_data__in.out[11]);
+   syn::expr::wrap_to_array<32> e958(e957.out);
+   syn::expr::blk168 e959(e958.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e960(e959.out);
+   //end expr blk168
+   syn::transfer<32> s_280(c285, e960.out,var_registers_511_6.in[0]);
+   a1of1 c286;
+  syn::expr::nullint<32> e961(var_data__in.out[12]);
+   syn::expr::wrap_to_array<32> e962(e961.out);
+   syn::expr::blk169 e963(e962.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e964(e963.out);
+   //end expr blk169
+   syn::transfer<32> s_281(c286, e964.out,var_registers_512_6.in[0]);
+   a1of1 c287;
+  syn::expr::nullint<32> e965(var_data__in.out[13]);
+   syn::expr::wrap_to_array<32> e966(e965.out);
+   syn::expr::blk170 e967(e966.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e968(e967.out);
+   //end expr blk170
+   syn::transfer<32> s_282(c287, e968.out,var_registers_513_6.in[0]);
+   a1of1 c288;
+  syn::expr::nullint<32> e969(var_data__in.out[14]);
+   syn::expr::wrap_to_array<32> e970(e969.out);
+   syn::expr::blk171 e971(e970.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e972(e971.out);
+   //end expr blk171
+   syn::transfer<32> s_283(c288, e972.out,var_registers_514_6.in[0]);
+   a1of1 c289;
+  syn::expr::nullint<32> e973(var_data__in.out[15]);
+   syn::expr::wrap_to_array<32> e974(e973.out);
+   syn::expr::blk172 e975(e974.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e976(e975.out);
+   //end expr blk172
+   syn::transfer<32> s_284(c289, e976.out,var_registers_515_6.in[0]);
+   a1of1 c290;
+  syn::expr::nullint<32> e977(var_data__in.out[16]);
+   syn::expr::wrap_to_array<32> e978(e977.out);
+   syn::expr::blk173 e979(e978.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e980(e979.out);
+   //end expr blk173
+   syn::transfer<32> s_285(c290, e980.out,var_registers_516_6.in[0]);
+   a1of1 c291;
+  syn::expr::nullint<32> e981(var_data__in.out[17]);
+   syn::expr::wrap_to_array<32> e982(e981.out);
+   syn::expr::blk174 e983(e982.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e984(e983.out);
+   //end expr blk174
+   syn::transfer<32> s_286(c291, e984.out,var_registers_517_6.in[0]);
+   a1of1 c292;
+  syn::expr::nullint<32> e985(var_data__in.out[18]);
+   syn::expr::wrap_to_array<32> e986(e985.out);
+   syn::expr::blk175 e987(e986.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e988(e987.out);
+   //end expr blk175
+   syn::transfer<32> s_287(c292, e988.out,var_registers_518_6.in[0]);
+   a1of1 c293;
+  syn::expr::nullint<32> e989(var_data__in.out[19]);
+   syn::expr::wrap_to_array<32> e990(e989.out);
+   syn::expr::blk176 e991(e990.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e992(e991.out);
+   //end expr blk176
+   syn::transfer<32> s_288(c293, e992.out,var_registers_519_6.in[0]);
+   a1of1 c294;
+  syn::expr::nullint<32> e993(var_data__in.out[20]);
+   syn::expr::wrap_to_array<32> e994(e993.out);
+   syn::expr::blk177 e995(e994.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e996(e995.out);
+   //end expr blk177
+   syn::transfer<32> s_289(c294, e996.out,var_registers_520_6.in[0]);
+   a1of1 c295;
+  syn::expr::nullint<32> e997(var_data__in.out[21]);
+   syn::expr::wrap_to_array<32> e998(e997.out);
+   syn::expr::blk178 e999(e998.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1000(e999.out);
+   //end expr blk178
+   syn::transfer<32> s_290(c295, e1000.out,var_registers_521_6.in[0]);
+   a1of1 c296;
+  syn::expr::nullint<32> e1001(var_data__in.out[22]);
+   syn::expr::wrap_to_array<32> e1002(e1001.out);
+   syn::expr::blk179 e1003(e1002.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1004(e1003.out);
+   //end expr blk179
+   syn::transfer<32> s_291(c296, e1004.out,var_registers_522_6.in[0]);
+   a1of1 c297;
+  syn::expr::nullint<32> e1005(var_data__in.out[23]);
+   syn::expr::wrap_to_array<32> e1006(e1005.out);
+   syn::expr::blk180 e1007(e1006.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1008(e1007.out);
+   //end expr blk180
+   syn::transfer<32> s_292(c297, e1008.out,var_registers_523_6.in[0]);
+   a1of1 c298;
+  syn::expr::nullint<32> e1009(var_data__in.out[24]);
+   syn::expr::wrap_to_array<32> e1010(e1009.out);
+   syn::expr::blk181 e1011(e1010.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1012(e1011.out);
+   //end expr blk181
+   syn::transfer<32> s_293(c298, e1012.out,var_registers_524_6.in[0]);
+   a1of1 c299;
+  syn::expr::nullint<32> e1013(var_data__in.out[25]);
+   syn::expr::wrap_to_array<32> e1014(e1013.out);
+   syn::expr::blk182 e1015(e1014.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1016(e1015.out);
+   //end expr blk182
+   syn::transfer<32> s_294(c299, e1016.out,var_registers_525_6.in[0]);
+   a1of1 c300;
+  syn::expr::nullint<32> e1017(var_data__in.out[26]);
+   syn::expr::wrap_to_array<32> e1018(e1017.out);
+   syn::expr::blk183 e1019(e1018.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1020(e1019.out);
+   //end expr blk183
+   syn::transfer<32> s_295(c300, e1020.out,var_registers_526_6.in[0]);
+   a1of1 c301;
+  syn::expr::nullint<32> e1021(var_data__in.out[27]);
+   syn::expr::wrap_to_array<32> e1022(e1021.out);
+   syn::expr::blk184 e1023(e1022.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1024(e1023.out);
+   //end expr blk184
+   syn::transfer<32> s_296(c301, e1024.out,var_registers_527_6.in[0]);
+   a1of1 c302;
+  syn::expr::nullint<32> e1025(var_data__in.out[28]);
+   syn::expr::wrap_to_array<32> e1026(e1025.out);
+   syn::expr::blk185 e1027(e1026.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1028(e1027.out);
+   //end expr blk185
+   syn::transfer<32> s_297(c302, e1028.out,var_registers_528_6.in[0]);
+   a1of1 c303;
+  syn::expr::nullint<32> e1029(var_data__in.out[29]);
+   syn::expr::wrap_to_array<32> e1030(e1029.out);
+   syn::expr::blk186 e1031(e1030.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1032(e1031.out);
+   //end expr blk186
+   syn::transfer<32> s_298(c303, e1032.out,var_registers_529_6.in[0]);
+   a1of1 c304;
+  syn::expr::nullint<32> e1033(var_data__in.out[30]);
+   syn::expr::wrap_to_array<32> e1034(e1033.out);
+   syn::expr::blk187 e1035(e1034.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1036(e1035.out);
+   //end expr blk187
+   syn::transfer<32> s_299(c304, e1036.out,var_registers_530_6.in[0]);
+   syn::select<31,false> s_300(c211,{e702.out,e710.out,e718.out,e726.out,e734.out,e742.out,e750.out,e758.out,e766.out,e774.out,e782.out,e790.out,e798.out,e806.out,e814.out,e822.out,e828.out,e834.out,e840.out,e846.out,e852.out,e858.out,e864.out,e870.out,e876.out,e882.out,e888.out,e894.out,e900.out,e906.out,e912.out},{c274,c275,c276,c277,c278,c279,c280,c281,c282,c283,c284,c285,c286,c287,c288,c289,c290,c291,c292,c293,c294,c295,c296,c297,c298,c299,c300,c301,c302,c303,c304});
+   a1of1 c305;
+   syn::sskip s_301(c305);
+   syn::semi<3> s_302(c205,{c206,c211,c305});
+   syn::select<2,false> s_303(c3,{e5.out,e10.out},{c8,c205});
+   syn::semi<2> s_304(c1,{c2,c3});
+   syn::loop<1> s_305(c0,{e0.out},{c1});
+/*--- connect reset to go signal ---*/
+   a1of1 c306;
+   syn::sinit s306 (c0);
+ }
+}
+
+defproc sdt_ALU <: ALU ()
++{
+  syn::sdtvar<1> flip;
+  syn::sdtvar<4> select;
+  syn::sdtvar<32> r_in1;
+  syn::sdtchan<4> op;
+  syn::sdtvar<32> r_in2;
+  syn::sdtchan<32> out;
+  syn::sdtchan<32> input_2;
+  syn::sdtchan<32> input_1;
+}
+{
+ refine {
+   syn::muxinport<4,1> op_muxi(op);
+   syn::muxoutport<32,10> out_muxo(out);
+   syn::var_int_ports<4,1,20> var_select(select);
+   syn::var_int_ports<1,2,1> var_flip(flip);
+   syn::var_int_ports<32,1,12> var_r__in1(r_in1);
+   syn::var_int_ports<32,1,13> var_r__in2(r_in2);
+   syn::muxinport<32,1> input__2_muxi(input_2);
+   syn::muxinport<32,1> input__1_muxi(input_1);
+   a1of1 c0;
+   syn::expr::const<1,1> e0;
+   a1of1 c1;
+   a1of1 c2;
+   a1of1 c3;
+   a1of1 c4;
+   syn::semi<1> s_0(c3,{c4});
+   syn::recvport<32,32> s_1(c4,input__1_muxi.m[0],var_r__in1.in[0]);   a1of1 c5;
+   a1of1 c6;
+   syn::semi<1> s_2(c5,{c6});
+   syn::recvport<32,32> s_3(c6,input__2_muxi.m[0],var_r__in2.in[0]);   a1of1 c7;
+   a1of1 c8;
+   syn::semi<1> s_4(c7,{c8});
+   syn::recvport<4,4> s_5(c8,op_muxi.m[0],var_select.in[0]);   syn::comma<3> s_6(c2,{c3,c5,c7});
+   a1of1 c9;
+  syn::expr::nullint<4> e1(var_select.out[0]);
+  syn::expr::nullint<4> e2(var_select.out[1]);
+   syn::expr::wrap_to_array<4> e3(e2.out);
+   syn::expr::wrap_to_array<4> e4(e1.out);
+   syn::expr::blk188 e5(e3.out, e4.out);
+   // wrap and ctl bypass
+   syn::expr::null e6(e5.out);
+   //end expr blk188
+   syn::sdtvar<1> fvar95;
+   syn::var_int_ports<1,1,1> var_fvar95(fvar95);
+   a1of1 c10;
+   syn::transfer<1> s_7(c10, e6.out,var_fvar95.in[0]);
+   a1of1 c11;
+   syn::fullseq s_8(c11,c10);
+  syn::expr::nullint<1> e7(var_fvar95.out[0]);
+   syn::expr::null e8;
+   e8.out.r = c11.r; c11.a = e7.out.r; e8.out.d=e7.out.d;
+  syn::expr::nullint<4> e9(var_select.out[2]);
+  syn::expr::nullint<4> e10(var_select.out[3]);
+   syn::expr::wrap_to_array<4> e11(e10.out);
+   syn::expr::wrap_to_array<4> e12(e9.out);
+   syn::expr::blk189 e13(e11.out, e12.out);
+   // wrap and ctl bypass
+   syn::expr::null e14(e13.out);
+   //end expr blk189
+   syn::sdtvar<1> fvar96;
+   syn::var_int_ports<1,1,1> var_fvar96(fvar96);
+   a1of1 c12;
+   syn::transfer<1> s_9(c12, e14.out,var_fvar96.in[0]);
+   a1of1 c13;
+   syn::fullseq s_10(c13,c12);
+  syn::expr::nullint<1> e15(var_fvar96.out[0]);
+   syn::expr::null e16;
+   e16.out.r = c13.r; c13.a = e15.out.r; e16.out.d=e15.out.d;
+  syn::expr::nullint<4> e17(var_select.out[4]);
+  syn::expr::nullint<4> e18(var_select.out[5]);
+   syn::expr::wrap_to_array<4> e19(e18.out);
+   syn::expr::wrap_to_array<4> e20(e17.out);
+   syn::expr::blk190 e21(e19.out, e20.out);
+   // wrap and ctl bypass
+   syn::expr::null e22(e21.out);
+   //end expr blk190
+   syn::sdtvar<1> fvar97;
+   syn::var_int_ports<1,1,1> var_fvar97(fvar97);
+   a1of1 c14;
+   syn::transfer<1> s_11(c14, e22.out,var_fvar97.in[0]);
+   a1of1 c15;
+   syn::fullseq s_12(c15,c14);
+  syn::expr::nullint<1> e23(var_fvar97.out[0]);
+   syn::expr::null e24;
+   e24.out.r = c15.r; c15.a = e23.out.r; e24.out.d=e23.out.d;
+  syn::expr::nullint<4> e25(var_select.out[6]);
+  syn::expr::nullint<4> e26(var_select.out[7]);
+   syn::expr::wrap_to_array<4> e27(e26.out);
+   syn::expr::wrap_to_array<4> e28(e25.out);
+   syn::expr::blk191 e29(e27.out, e28.out);
+   // wrap and ctl bypass
+   syn::expr::null e30(e29.out);
+   //end expr blk191
+   syn::sdtvar<1> fvar98;
+   syn::var_int_ports<1,1,1> var_fvar98(fvar98);
+   a1of1 c16;
+   syn::transfer<1> s_13(c16, e30.out,var_fvar98.in[0]);
+   a1of1 c17;
+   syn::fullseq s_14(c17,c16);
+  syn::expr::nullint<1> e31(var_fvar98.out[0]);
+   syn::expr::null e32;
+   e32.out.r = c17.r; c17.a = e31.out.r; e32.out.d=e31.out.d;
+  syn::expr::nullint<4> e33(var_select.out[8]);
+  syn::expr::nullint<4> e34(var_select.out[9]);
+   syn::expr::wrap_to_array<4> e35(e34.out);
+   syn::expr::wrap_to_array<4> e36(e33.out);
+   syn::expr::blk192 e37(e35.out, e36.out);
+   // wrap and ctl bypass
+   syn::expr::null e38(e37.out);
+   //end expr blk192
+   syn::sdtvar<1> fvar99;
+   syn::var_int_ports<1,1,1> var_fvar99(fvar99);
+   a1of1 c18;
+   syn::transfer<1> s_15(c18, e38.out,var_fvar99.in[0]);
+   a1of1 c19;
+   syn::fullseq s_16(c19,c18);
+  syn::expr::nullint<1> e39(var_fvar99.out[0]);
+   syn::expr::null e40;
+   e40.out.r = c19.r; c19.a = e39.out.r; e40.out.d=e39.out.d;
+  syn::expr::nullint<4> e41(var_select.out[10]);
+  syn::expr::nullint<4> e42(var_select.out[11]);
+   syn::expr::wrap_to_array<4> e43(e42.out);
+   syn::expr::wrap_to_array<4> e44(e41.out);
+   syn::expr::blk193 e45(e43.out, e44.out);
+   // wrap and ctl bypass
+   syn::expr::null e46(e45.out);
+   //end expr blk193
+   syn::sdtvar<1> fvar100;
+   syn::var_int_ports<1,1,1> var_fvar100(fvar100);
+   a1of1 c20;
+   syn::transfer<1> s_17(c20, e46.out,var_fvar100.in[0]);
+   a1of1 c21;
+   syn::fullseq s_18(c21,c20);
+  syn::expr::nullint<1> e47(var_fvar100.out[0]);
+   syn::expr::null e48;
+   e48.out.r = c21.r; c21.a = e47.out.r; e48.out.d=e47.out.d;
+  syn::expr::nullint<4> e49(var_select.out[12]);
+  syn::expr::nullint<4> e50(var_select.out[13]);
+   syn::expr::wrap_to_array<4> e51(e50.out);
+   syn::expr::wrap_to_array<4> e52(e49.out);
+   syn::expr::blk194 e53(e51.out, e52.out);
+   // wrap and ctl bypass
+   syn::expr::null e54(e53.out);
+   //end expr blk194
+   syn::sdtvar<1> fvar101;
+   syn::var_int_ports<1,1,1> var_fvar101(fvar101);
+   a1of1 c22;
+   syn::transfer<1> s_19(c22, e54.out,var_fvar101.in[0]);
+   a1of1 c23;
+   syn::fullseq s_20(c23,c22);
+  syn::expr::nullint<1> e55(var_fvar101.out[0]);
+   syn::expr::null e56;
+   e56.out.r = c23.r; c23.a = e55.out.r; e56.out.d=e55.out.d;
+  syn::expr::nullint<4> e57(var_select.out[14]);
+  syn::expr::nullint<4> e58(var_select.out[15]);
+   syn::expr::wrap_to_array<4> e59(e58.out);
+   syn::expr::wrap_to_array<4> e60(e57.out);
+   syn::expr::blk195 e61(e59.out, e60.out);
+   // wrap and ctl bypass
+   syn::expr::null e62(e61.out);
+   //end expr blk195
+   syn::sdtvar<1> fvar102;
+   syn::var_int_ports<1,1,1> var_fvar102(fvar102);
+   a1of1 c24;
+   syn::transfer<1> s_21(c24, e62.out,var_fvar102.in[0]);
+   a1of1 c25;
+   syn::fullseq s_22(c25,c24);
+  syn::expr::nullint<1> e63(var_fvar102.out[0]);
+   syn::expr::null e64;
+   e64.out.r = c25.r; c25.a = e63.out.r; e64.out.d=e63.out.d;
+  syn::expr::nullint<4> e65(var_select.out[16]);
+  syn::expr::nullint<4> e66(var_select.out[17]);
+   syn::expr::wrap_to_array<4> e67(e66.out);
+   syn::expr::wrap_to_array<4> e68(e65.out);
+   syn::expr::blk196 e69(e67.out, e68.out);
+   // wrap and ctl bypass
+   syn::expr::null e70(e69.out);
+   //end expr blk196
+   syn::sdtvar<1> fvar103;
+   syn::var_int_ports<1,1,1> var_fvar103(fvar103);
+   a1of1 c26;
+   syn::transfer<1> s_23(c26, e70.out,var_fvar103.in[0]);
+   a1of1 c27;
+   syn::fullseq s_24(c27,c26);
+  syn::expr::nullint<1> e71(var_fvar103.out[0]);
+   syn::expr::null e72;
+   e72.out.r = c27.r; c27.a = e71.out.r; e72.out.d=e71.out.d;
+  syn::expr::nullint<4> e73(var_select.out[18]);
+   syn::expr::wrap_to_array<4> e74(e73.out);
+   syn::expr::blk197 e75(e74.out);
+   // wrap and ctl bypass
+   syn::expr::null e76(e75.out);
+   //end expr blk197
+   syn::sdtvar<1> fvar104;
+   syn::var_int_ports<1,1,1> var_fvar104(fvar104);
+   a1of1 c28;
+   syn::transfer<1> s_25(c28, e76.out,var_fvar104.in[0]);
+   a1of1 c29;
+   syn::fullseq s_26(c29,c28);
+  syn::expr::nullint<1> e77(var_fvar104.out[0]);
+   syn::expr::null e78;
+   e78.out.r = c29.r; c29.a = e77.out.r; e78.out.d=e77.out.d;
+   a1of1 c30;
+  syn::expr::nullint<32> e79(var_r__in1.out[0]);
+  syn::expr::nullint<32> e80(var_r__in2.out[0]);
+   syn::expr::wrap_to_array<32> e81(e80.out);
+   syn::expr::wrap_to_array<32> e82(e79.out);
+   syn::expr::blk198 e83(e81.out, e82.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e84(e83.out);
+   //end expr blk198
+   syn::transfer<32> s_27(c30, e84.out,out_muxo.m[0]);
+   a1of1 c31;
+  syn::expr::nullint<32> e85(var_r__in1.out[1]);
+  syn::expr::nullint<32> e86(var_r__in2.out[1]);
+   syn::expr::wrap_to_array<32> e87(e86.out);
+   syn::expr::wrap_to_array<32> e88(e85.out);
+   syn::expr::blk199 e89(e87.out, e88.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e90(e89.out);
+   //end expr blk199
+   syn::transfer<32> s_28(c31, e90.out,out_muxo.m[1]);
+   a1of1 c32;
+  syn::expr::nullint<32> e91(var_r__in1.out[2]);
+  syn::expr::nullint<32> e92(var_r__in2.out[2]);
+   syn::expr::wrap_to_array<32> e93(e92.out);
+   syn::expr::wrap_to_array<32> e94(e91.out);
+   syn::expr::blk200 e95(e93.out, e94.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e96(e95.out);
+   //end expr blk200
+   syn::transfer<32> s_29(c32, e96.out,out_muxo.m[2]);
+   a1of1 c33;
+  syn::expr::nullint<32> e97(var_r__in1.out[3]);
+  syn::expr::nullint<32> e98(var_r__in2.out[3]);
+   syn::expr::wrap_to_array<32> e99(e98.out);
+   syn::expr::wrap_to_array<32> e100(e97.out);
+   syn::expr::blk201 e101(e99.out, e100.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e102(e101.out);
+   //end expr blk201
+   syn::transfer<32> s_30(c33, e102.out,out_muxo.m[3]);
+   a1of1 c34;
+  syn::expr::nullint<32> e103(var_r__in1.out[4]);
+  syn::expr::nullint<32> e104(var_r__in2.out[4]);
+   syn::expr::wrap_to_array<32> e105(e104.out);
+   syn::expr::wrap_to_array<32> e106(e103.out);
+   syn::expr::blk202 e107(e105.out, e106.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e108(e107.out);
+   //end expr blk202
+   syn::transfer<32> s_31(c34, e108.out,out_muxo.m[4]);
+   a1of1 c35;
+  syn::expr::nullint<32> e109(var_r__in2.out[5]);
+  syn::expr::nullint<32> e110(var_r__in1.out[5]);
+  syn::expr::nullint<32> e111(var_r__in2.out[6]);
+   syn::expr::wrap_to_array<32> e112(e111.out);
+   syn::expr::wrap_to_array<32> e113(e110.out);
+   syn::expr::wrap_to_array<32> e114(e109.out);
+   syn::expr::blk203 e115(e112.out, e113.out, e114.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e116(e115.out);
+   //end expr blk203
+   syn::transfer<32> s_32(c35, e116.out,out_muxo.m[5]);
+   a1of1 c36;
+  syn::expr::nullint<32> e117(var_r__in1.out[6]);
+  syn::expr::nullint<32> e118(var_r__in2.out[7]);
+   syn::expr::wrap_to_array<32> e119(e118.out);
+   syn::expr::wrap_to_array<32> e120(e117.out);
+   syn::expr::blk204 e121(e119.out, e120.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e122(e121.out);
+   //end expr blk204
+   syn::transfer<32> s_33(c36, e122.out,out_muxo.m[6]);
+   a1of1 c37;
+  syn::expr::nullint<32> e123(var_r__in1.out[7]);
+  syn::expr::nullint<32> e124(var_r__in2.out[8]);
+   syn::expr::wrap_to_array<32> e125(e124.out);
+   syn::expr::wrap_to_array<32> e126(e123.out);
+   syn::expr::blk205 e127(e125.out, e126.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e128(e127.out);
+   //end expr blk205
+   syn::transfer<32> s_34(c37, e128.out,out_muxo.m[7]);
+   a1of1 c38;
+   a1of1 c39;
+  syn::expr::nullint<32> e129(var_r__in1.out[8]);
+  syn::expr::nullint<32> e130(var_r__in2.out[9]);
+   syn::expr::wrap_to_array<32> e131(e130.out);
+   syn::expr::wrap_to_array<32> e132(e129.out);
+   syn::expr::blk206 e133(e131.out, e132.out);
+   // wrap and ctl bypass
+   syn::expr::null e134(e133.out);
+   //end expr blk206
+   syn::sdtvar<1> fvar105;
+   syn::var_int_ports<1,1,1> var_fvar105(fvar105);
+   a1of1 c40;
+   syn::transfer<1> s_35(c40, e134.out,var_fvar105.in[0]);
+   a1of1 c41;
+   syn::fullseq s_36(c41,c40);
+  syn::expr::nullint<1> e135(var_fvar105.out[0]);
+   syn::expr::null e136;
+   e136.out.r = c41.r; c41.a = e135.out.r; e136.out.d=e135.out.d;
+  syn::expr::nullint<32> e137(var_r__in1.out[9]);
+  syn::expr::nullint<32> e138(var_r__in2.out[10]);
+   syn::expr::wrap_to_array<32> e139(e138.out);
+   syn::expr::wrap_to_array<32> e140(e137.out);
+   syn::expr::blk207 e141(e139.out, e140.out);
+   // wrap and ctl bypass
+   syn::expr::null e142(e141.out);
+   //end expr blk207
+   syn::sdtvar<1> fvar106;
+   syn::var_int_ports<1,1,1> var_fvar106(fvar106);
+   a1of1 c42;
+   syn::transfer<1> s_37(c42, e142.out,var_fvar106.in[0]);
+   a1of1 c43;
+   syn::fullseq s_38(c43,c42);
+  syn::expr::nullint<1> e143(var_fvar106.out[0]);
+   syn::expr::null e144;
+   e144.out.r = c43.r; c43.a = e143.out.r; e144.out.d=e143.out.d;
+   a1of1 c44;
+  syn::expr::nullint<4> e145(var_select.out[19]);
+   syn::expr::wrap_to_array<4> e146(e145.out);
+   syn::expr::blk208 e147(e146.out);
+   // wrap and ctl bypass
+   syn::expr::null e148(e147.out);
+   //end expr blk208
+   syn::transfer<1> s_39(c44, e148.out,var_flip.in[0]);
+   a1of1 c45;
+   syn::expr::blk209 e149();
+   // wrap and ctl bypass
+   syn::expr::null e150(e149.out);
+   //end expr blk209
+   syn::transfer<1> s_40(c45, e150.out,var_flip.in[1]);
+   syn::select<2,false> s_41(c39,{e136.out,e144.out},{c44,c45});
+   a1of1 c46;
+  syn::expr::nullint<32> e151(var_r__in1.out[10]);
+  syn::expr::nullint<32> e152(var_r__in2.out[11]);
+  syn::expr::nullint<1> e153(var_flip.out[0]);
+   syn::expr::wrap_to_array<32> e154(e152.out);
+   syn::expr::wrap_to_array<32> e155(e151.out);
+   syn::expr::blk210 e156(e153.out, e154.out, e155.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e157(e156.out);
+   //end expr blk210
+   syn::transfer<32> s_42(c46, e157.out,out_muxo.m[8]);
+   syn::semi<2> s_43(c38,{c39,c46});
+   a1of1 c47;
+  syn::expr::nullint<32> e158(var_r__in1.out[11]);
+  syn::expr::nullint<32> e159(var_r__in2.out[12]);
+   syn::expr::wrap_to_array<32> e160(e159.out);
+   syn::expr::wrap_to_array<32> e161(e158.out);
+   syn::expr::blk211 e162(e160.out, e161.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e163(e162.out);
+   //end expr blk211
+   syn::transfer<32> s_44(c47, e163.out,out_muxo.m[9]);
+   syn::select<10,false> s_45(c9,{e8.out,e16.out,e24.out,e32.out,e40.out,e48.out,e56.out,e64.out,e72.out,e78.out},{c30,c31,c32,c33,c34,c35,c36,c37,c38,c47});
+   syn::semi<2> s_46(c1,{c2,c9});
+   syn::loop<1> s_47(c0,{e0.out},{c1});
+/*--- connect reset to go signal ---*/
+   a1of1 c48;
+   syn::sinit s48 (c0);
+ }
+}
+
+defproc sdt_Control_Unit <: Control_Unit ()
++{
+  syn::sdtvar<32> temp2;
+  syn::sdtchan<5> r_d;
+  syn::sdtchan<1> reg_rw;
+  syn::sdtvar<1> branch_taken;
+  syn::sdtchan<5> r_s1;
+  syn::sdtchan<32> reg_read_data1;
+  syn::sdtchan<32> alu_output;
+  syn::sdtvar<1> jump;
+  syn::sdtvar<32> temp1;
+  syn::sdtvar<32> pc;
+  syn::sdtchan<32> mem_read_data;
+  syn::sdtchan<32> reg_read_data2;
+  syn::sdtchan<5> r_s2;
+  syn::sdtchan<32> mem_write_data;
+  syn::sdtchan<4> alu_sel;
+  syn::sdtchan<32> mem_address;
+  syn::sdtchan<1> mem_rw;
+  syn::sdtvar<32> mem_data;
+  syn::sdtchan<32> reg_write_data;
+  syn::sdtchan<32> alu_input1;
+  syn::sdtchan<32> alu_input2;
+  syn::sdtvar<32> instruction;
+}
+{
+ refine {
+   syn::muxinport<32,6> reg__read__data1_muxi(reg_read_data1);
+   syn::muxoutport<32,3> mem__address_muxo(mem_address);
+   syn::muxoutport<32,14> alu__input1_muxo(alu_input1);
+   syn::muxoutport<4,30> alu__sel_muxo(alu_sel);
+   syn::muxoutport<32,10> reg__write__data_muxo(reg_write_data);
+   syn::muxoutport<32,3> mem__write__data_muxo(mem_write_data);
+   syn::muxinport<32,6> reg__read__data2_muxi(reg_read_data2);
+   syn::muxinport<32,2> mem__read__data_muxi(mem_read_data);
+   syn::var_int_ports<32,1,130> var_instruction(instruction);
+   syn::var_int_ports<1,2,2> var_jump(jump);
+   syn::muxinport<32,11> alu__output_muxi(alu_output);
+   syn::var_int_ports<32,17,24> var_temp1(temp1);
+   syn::muxoutport<5,6> r__d_muxo(r_d);
+   syn::var_int_ports<1,2,1> var_branch__taken(branch_taken);
+   syn::muxoutport<32,15> alu__input2_muxo(alu_input2);
+   syn::muxoutport<5,6> r__s1_muxo(r_s1);
+   syn::muxoutport<1,3> mem__rw_muxo(mem_rw);
+   syn::var_int_ports<32,2,6> var_pc(pc);
+   syn::muxoutport<5,6> r__s2_muxo(r_s2);
+   syn::var_int_ports<32,6,6> var_temp2(temp2);
+   syn::muxoutport<1,12> reg__rw_muxo(reg_rw);
+   a1of1 c0;
+   a1of1 c1;
+   syn::expr::blk212 e0();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e1(e0.out);
+   //end expr blk212
+   syn::transfer<32> s_0(c1, e1.out,var_pc.in[0]);
+   a1of1 c2;
+   syn::expr::const<1,1> e2;
+   a1of1 c3;
+   a1of1 c4;
+   a1of1 c5;
+   a1of1 c6;
+   syn::semi<1> s_1(c5,{c6});
+   syn::expr::blk213 e3();
+   // wrap and ctl bypass
+   syn::expr::null e4(e3.out);
+   //end expr blk213
+   syn::transfer<1> s_2(c6, e4.out,mem__rw_muxo.m[0]);
+   a1of1 c7;
+   a1of1 c8;
+   syn::semi<1> s_3(c7,{c8});
+  syn::expr::nullint<32> e5(var_pc.out[0]);
+   syn::expr::wrap_to_array<32> e6(e5.out);
+   syn::expr::blk214 e7(e6.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e8(e7.out);
+   //end expr blk214
+   syn::transfer<32> s_4(c8, e8.out,mem__address_muxo.m[0]);
+   syn::comma<2> s_5(c4,{c5,c7});
+   a1of1 c9;
+   a1of1 c10;
+   a1of1 c11;
+   syn::comma<2> s_6(c9,{c10,c11});
+   syn::recvport<32,32> s_7(c10,mem__read__data_muxi.m[0],var_instruction.in[0]);   mem__read__data_muxi.ctrl[0]=c11;
+   a1of1 c12;
+   syn::expr::blk215 e9();
+   // wrap and ctl bypass
+   syn::expr::null e10(e9.out);
+   //end expr blk215
+   syn::transfer<1> s_8(c12, e10.out,var_branch__taken.in[0]);
+   a1of1 c13;
+   syn::expr::blk216 e11();
+   // wrap and ctl bypass
+   syn::expr::null e12(e11.out);
+   //end expr blk216
+   syn::transfer<1> s_9(c13, e12.out,var_jump.in[0]);
+   a1of1 c14;
+   syn::sskip s_10(c14);
+   a1of1 c15;
+  syn::expr::nullint<32> e13(var_instruction.out[0]);
+  syn::expr::nullint<32> e14(var_instruction.out[1]);
+   syn::expr::wrap_to_array<32> e15(e14.out);
+   syn::expr::wrap_to_array<32> e16(e13.out);
+   syn::expr::blk217 e17(e15.out, e16.out);
+   // wrap and ctl bypass
+   syn::expr::null e18(e17.out);
+   //end expr blk217
+   syn::sdtvar<1> fvar107;
+   syn::var_int_ports<1,1,1> var_fvar107(fvar107);
+   a1of1 c16;
+   syn::transfer<1> s_11(c16, e18.out,var_fvar107.in[0]);
+   a1of1 c17;
+   syn::fullseq s_12(c17,c16);
+  syn::expr::nullint<1> e19(var_fvar107.out[0]);
+   syn::expr::null e20;
+   e20.out.r = c17.r; c17.a = e19.out.r; e20.out.d=e19.out.d;
+  syn::expr::nullint<32> e21(var_instruction.out[2]);
+  syn::expr::nullint<32> e22(var_instruction.out[3]);
+   syn::expr::wrap_to_array<32> e23(e22.out);
+   syn::expr::wrap_to_array<32> e24(e21.out);
+   syn::expr::blk218 e25(e23.out, e24.out);
+   // wrap and ctl bypass
+   syn::expr::null e26(e25.out);
+   //end expr blk218
+   syn::sdtvar<1> fvar108;
+   syn::var_int_ports<1,1,1> var_fvar108(fvar108);
+   a1of1 c18;
+   syn::transfer<1> s_13(c18, e26.out,var_fvar108.in[0]);
+   a1of1 c19;
+   syn::fullseq s_14(c19,c18);
+  syn::expr::nullint<1> e27(var_fvar108.out[0]);
+   syn::expr::null e28;
+   e28.out.r = c19.r; c19.a = e27.out.r; e28.out.d=e27.out.d;
+  syn::expr::nullint<32> e29(var_instruction.out[4]);
+  syn::expr::nullint<32> e30(var_instruction.out[5]);
+   syn::expr::wrap_to_array<32> e31(e30.out);
+   syn::expr::wrap_to_array<32> e32(e29.out);
+   syn::expr::blk219 e33(e31.out, e32.out);
+   // wrap and ctl bypass
+   syn::expr::null e34(e33.out);
+   //end expr blk219
+   syn::sdtvar<1> fvar109;
+   syn::var_int_ports<1,1,1> var_fvar109(fvar109);
+   a1of1 c20;
+   syn::transfer<1> s_15(c20, e34.out,var_fvar109.in[0]);
+   a1of1 c21;
+   syn::fullseq s_16(c21,c20);
+  syn::expr::nullint<1> e35(var_fvar109.out[0]);
+   syn::expr::null e36;
+   e36.out.r = c21.r; c21.a = e35.out.r; e36.out.d=e35.out.d;
+  syn::expr::nullint<32> e37(var_instruction.out[6]);
+  syn::expr::nullint<32> e38(var_instruction.out[7]);
+   syn::expr::wrap_to_array<32> e39(e38.out);
+   syn::expr::wrap_to_array<32> e40(e37.out);
+   syn::expr::blk220 e41(e39.out, e40.out);
+   // wrap and ctl bypass
+   syn::expr::null e42(e41.out);
+   //end expr blk220
+   syn::sdtvar<1> fvar110;
+   syn::var_int_ports<1,1,1> var_fvar110(fvar110);
+   a1of1 c22;
+   syn::transfer<1> s_17(c22, e42.out,var_fvar110.in[0]);
+   a1of1 c23;
+   syn::fullseq s_18(c23,c22);
+  syn::expr::nullint<1> e43(var_fvar110.out[0]);
+   syn::expr::null e44;
+   e44.out.r = c23.r; c23.a = e43.out.r; e44.out.d=e43.out.d;
+  syn::expr::nullint<32> e45(var_instruction.out[8]);
+   syn::expr::wrap_to_array<32> e46(e45.out);
+   syn::expr::blk221 e47(e46.out);
+   // wrap and ctl bypass
+   syn::expr::null e48(e47.out);
+   //end expr blk221
+   syn::sdtvar<1> fvar111;
+   syn::var_int_ports<1,1,1> var_fvar111(fvar111);
+   a1of1 c24;
+   syn::transfer<1> s_19(c24, e48.out,var_fvar111.in[0]);
+   a1of1 c25;
+   syn::fullseq s_20(c25,c24);
+  syn::expr::nullint<1> e49(var_fvar111.out[0]);
+   syn::expr::null e50;
+   e50.out.r = c25.r; c25.a = e49.out.r; e50.out.d=e49.out.d;
+  syn::expr::nullint<32> e51(var_instruction.out[9]);
+  syn::expr::nullint<32> e52(var_instruction.out[10]);
+   syn::expr::wrap_to_array<32> e53(e52.out);
+   syn::expr::wrap_to_array<32> e54(e51.out);
+   syn::expr::blk222 e55(e53.out, e54.out);
+   // wrap and ctl bypass
+   syn::expr::null e56(e55.out);
+   //end expr blk222
+   syn::sdtvar<1> fvar112;
+   syn::var_int_ports<1,1,1> var_fvar112(fvar112);
+   a1of1 c26;
+   syn::transfer<1> s_21(c26, e56.out,var_fvar112.in[0]);
+   a1of1 c27;
+   syn::fullseq s_22(c27,c26);
+  syn::expr::nullint<1> e57(var_fvar112.out[0]);
+   syn::expr::null e58;
+   e58.out.r = c27.r; c27.a = e57.out.r; e58.out.d=e57.out.d;
+  syn::expr::nullint<32> e59(var_instruction.out[11]);
+  syn::expr::nullint<32> e60(var_instruction.out[12]);
+   syn::expr::wrap_to_array<32> e61(e60.out);
+   syn::expr::wrap_to_array<32> e62(e59.out);
+   syn::expr::blk223 e63(e61.out, e62.out);
+   // wrap and ctl bypass
+   syn::expr::null e64(e63.out);
+   //end expr blk223
+   syn::sdtvar<1> fvar113;
+   syn::var_int_ports<1,1,1> var_fvar113(fvar113);
+   a1of1 c28;
+   syn::transfer<1> s_23(c28, e64.out,var_fvar113.in[0]);
+   a1of1 c29;
+   syn::fullseq s_24(c29,c28);
+  syn::expr::nullint<1> e65(var_fvar113.out[0]);
+   syn::expr::null e66;
+   e66.out.r = c29.r; c29.a = e65.out.r; e66.out.d=e65.out.d;
+  syn::expr::nullint<32> e67(var_instruction.out[13]);
+  syn::expr::nullint<32> e68(var_instruction.out[14]);
+   syn::expr::wrap_to_array<32> e69(e68.out);
+   syn::expr::wrap_to_array<32> e70(e67.out);
+   syn::expr::blk224 e71(e69.out, e70.out);
+   // wrap and ctl bypass
+   syn::expr::null e72(e71.out);
+   //end expr blk224
+   syn::sdtvar<1> fvar114;
+   syn::var_int_ports<1,1,1> var_fvar114(fvar114);
+   a1of1 c30;
+   syn::transfer<1> s_25(c30, e72.out,var_fvar114.in[0]);
+   a1of1 c31;
+   syn::fullseq s_26(c31,c30);
+  syn::expr::nullint<1> e73(var_fvar114.out[0]);
+   syn::expr::null e74;
+   e74.out.r = c31.r; c31.a = e73.out.r; e74.out.d=e73.out.d;
+   a1of1 c32;
+   a1of1 c33;
+   a1of1 c34;
+   a1of1 c35;
+   syn::semi<1> s_27(c34,{c35});
+  syn::expr::nullint<32> e75(var_instruction.out[15]);
+   syn::expr::wrap_to_array<32> e76(e75.out);
+   syn::expr::blk225 e77(e76.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e78(e77.out);
+   //end expr blk225
+   syn::transfer<32> s_28(c35, e78.out,alu__input1_muxo.m[0]);
+   a1of1 c36;
+   a1of1 c37;
+   syn::semi<1> s_29(c36,{c37});
+   syn::expr::blk226 e79();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e80(e79.out);
+   //end expr blk226
+   syn::transfer<32> s_30(c37, e80.out,alu__input2_muxo.m[0]);
+   a1of1 c38;
+   a1of1 c39;
+   syn::semi<1> s_31(c38,{c39});
+   syn::expr::blk227 e81();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e82(e81.out);
+   //end expr blk227
+   syn::transfer<4> s_32(c39, e82.out,alu__sel_muxo.m[0]);
+   syn::comma<3> s_33(c33,{c34,c36,c38});
+   a1of1 c40;
+   a1of1 c41;
+   a1of1 c42;
+   syn::comma<2> s_34(c40,{c41,c42});
+   syn::recvport<32,32> s_35(c41,alu__output_muxi.m[0],var_temp1.in[0]);   alu__output_muxi.ctrl[0]=c42;
+   a1of1 c43;
+   a1of1 c44;
+   a1of1 c45;
+   syn::semi<1> s_36(c44,{c45});
+  syn::expr::nullint<32> e83(var_temp1.out[0]);
+   syn::expr::wrap_to_array<32> e84(e83.out);
+   syn::expr::blk228 e85(e84.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e86(e85.out);
+   //end expr blk228
+   syn::transfer<32> s_37(c45, e86.out,reg__write__data_muxo.m[0]);
+   a1of1 c46;
+   a1of1 c47;
+   syn::semi<1> s_38(c46,{c47});
+  syn::expr::nullint<32> e87(var_instruction.out[16]);
+   syn::expr::wrap_to_array<32> e88(e87.out);
+   syn::expr::blk229 e89(e88.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e90(e89.out);
+   //end expr blk229
+   syn::transfer<5> s_39(c47, e90.out,r__d_muxo.m[0]);
+   a1of1 c48;
+   a1of1 c49;
+   syn::semi<1> s_40(c48,{c49});
+   syn::expr::blk230 e91();
+   // wrap and ctl bypass
+   syn::expr::null e92(e91.out);
+   //end expr blk230
+   syn::transfer<1> s_41(c49, e92.out,reg__rw_muxo.m[0]);
+   syn::comma<3> s_42(c43,{c44,c46,c48});
+   syn::semi<3> s_43(c32,{c33,c40,c43});
+   a1of1 c50;
+   a1of1 c51;
+   a1of1 c52;
+   a1of1 c53;
+   syn::semi<1> s_44(c52,{c53});
+  syn::expr::nullint<32> e93(var_instruction.out[17]);
+   syn::expr::wrap_to_array<32> e94(e93.out);
+   syn::expr::blk231 e95(e94.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e96(e95.out);
+   //end expr blk231
+   syn::transfer<32> s_45(c53, e96.out,alu__input1_muxo.m[1]);
+   a1of1 c54;
+   a1of1 c55;
+   syn::semi<1> s_46(c54,{c55});
+   syn::expr::blk232 e97();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e98(e97.out);
+   //end expr blk232
+   syn::transfer<32> s_47(c55, e98.out,alu__input2_muxo.m[1]);
+   a1of1 c56;
+   a1of1 c57;
+   syn::semi<1> s_48(c56,{c57});
+   syn::expr::blk233 e99();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e100(e99.out);
+   //end expr blk233
+   syn::transfer<4> s_49(c57, e100.out,alu__sel_muxo.m[1]);
+   syn::comma<3> s_50(c51,{c52,c54,c56});
+   a1of1 c58;
+   a1of1 c59;
+   a1of1 c60;
+   syn::comma<2> s_51(c58,{c59,c60});
+   syn::recvport<32,32> s_52(c59,alu__output_muxi.m[1],var_temp1.in[1]);   alu__output_muxi.ctrl[1]=c60;
+   a1of1 c61;
+   a1of1 c62;
+   a1of1 c63;
+   syn::semi<1> s_53(c62,{c63});
+  syn::expr::nullint<32> e101(var_pc.out[1]);
+   syn::expr::wrap_to_array<32> e102(e101.out);
+   syn::expr::blk234 e103(e102.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e104(e103.out);
+   //end expr blk234
+   syn::transfer<32> s_54(c63, e104.out,alu__input1_muxo.m[2]);
+   a1of1 c64;
+   a1of1 c65;
+   syn::semi<1> s_55(c64,{c65});
+  syn::expr::nullint<32> e105(var_temp1.out[1]);
+   syn::expr::wrap_to_array<32> e106(e105.out);
+   syn::expr::blk235 e107(e106.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e108(e107.out);
+   //end expr blk235
+   syn::transfer<32> s_56(c65, e108.out,alu__input2_muxo.m[2]);
+   a1of1 c66;
+   a1of1 c67;
+   syn::semi<1> s_57(c66,{c67});
+   syn::expr::blk236 e109();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e110(e109.out);
+   //end expr blk236
+   syn::transfer<4> s_58(c67, e110.out,alu__sel_muxo.m[2]);
+   syn::comma<3> s_59(c61,{c62,c64,c66});
+   a1of1 c68;
+   a1of1 c69;
+   a1of1 c70;
+   syn::comma<2> s_60(c68,{c69,c70});
+   syn::recvport<32,32> s_61(c69,alu__output_muxi.m[2],var_temp1.in[2]);   alu__output_muxi.ctrl[2]=c70;
+   a1of1 c71;
+   a1of1 c72;
+   a1of1 c73;
+   syn::semi<1> s_62(c72,{c73});
+  syn::expr::nullint<32> e111(var_temp1.out[2]);
+   syn::expr::wrap_to_array<32> e112(e111.out);
+   syn::expr::blk237 e113(e112.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e114(e113.out);
+   //end expr blk237
+   syn::transfer<32> s_63(c73, e114.out,reg__write__data_muxo.m[1]);
+   a1of1 c74;
+   a1of1 c75;
+   syn::semi<1> s_64(c74,{c75});
+  syn::expr::nullint<32> e115(var_instruction.out[18]);
+   syn::expr::wrap_to_array<32> e116(e115.out);
+   syn::expr::blk238 e117(e116.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e118(e117.out);
+   //end expr blk238
+   syn::transfer<5> s_65(c75, e118.out,r__d_muxo.m[1]);
+   a1of1 c76;
+   a1of1 c77;
+   syn::semi<1> s_66(c76,{c77});
+   syn::expr::blk239 e119();
+   // wrap and ctl bypass
+   syn::expr::null e120(e119.out);
+   //end expr blk239
+   syn::transfer<1> s_67(c77, e120.out,reg__rw_muxo.m[1]);
+   syn::comma<3> s_68(c71,{c72,c74,c76});
+   syn::semi<5> s_69(c50,{c51,c58,c61,c68,c71});
+   a1of1 c78;
+   a1of1 c79;
+   a1of1 c80;
+   a1of1 c81;
+   syn::semi<1> s_70(c80,{c81});
+  syn::expr::nullint<32> e121(var_instruction.out[19]);
+   syn::expr::wrap_to_array<32> e122(e121.out);
+   syn::expr::blk240 e123(e122.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e124(e123.out);
+   //end expr blk240
+   syn::transfer<5> s_71(c81, e124.out,r__s1_muxo.m[0]);
+   a1of1 c82;
+   a1of1 c83;
+   syn::semi<1> s_72(c82,{c83});
+   syn::expr::blk241 e125();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e126(e125.out);
+   //end expr blk241
+   syn::transfer<5> s_73(c83, e126.out,r__s2_muxo.m[0]);
+   a1of1 c84;
+   a1of1 c85;
+   syn::semi<1> s_74(c84,{c85});
+   syn::expr::blk242 e127();
+   // wrap and ctl bypass
+   syn::expr::null e128(e127.out);
+   //end expr blk242
+   syn::transfer<1> s_75(c85, e128.out,reg__rw_muxo.m[2]);
+   syn::comma<3> s_76(c79,{c80,c82,c84});
+   a1of1 c86;
+   a1of1 c87;
+   a1of1 c88;
+   syn::semi<1> s_77(c87,{c88});
+   a1of1 c89;
+   a1of1 c90;
+   syn::comma<2> s_78(c88,{c89,c90});
+   syn::recvport<32,32> s_79(c89,reg__read__data1_muxi.m[0],var_temp1.in[3]);   reg__read__data1_muxi.ctrl[0]=c90;
+   a1of1 c91;
+   a1of1 c92;
+   syn::semi<1> s_80(c91,{c92});
+   a1of1 c93;
+   a1of1 c94;
+   syn::comma<2> s_81(c92,{c93,c94});
+   syn::recvport<32,32> s_82(c93,reg__read__data2_muxi.m[0],var_temp2.in[0]);   reg__read__data2_muxi.ctrl[0]=c94;
+   syn::comma<2> s_83(c86,{c87,c91});
+   a1of1 c95;
+   a1of1 c96;
+   a1of1 c97;
+   syn::semi<1> s_84(c96,{c97});
+  syn::expr::nullint<32> e129(var_temp1.out[3]);
+   syn::expr::wrap_to_array<32> e130(e129.out);
+   syn::expr::blk243 e131(e130.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e132(e131.out);
+   //end expr blk243
+   syn::transfer<32> s_85(c97, e132.out,alu__input1_muxo.m[3]);
+   a1of1 c98;
+   a1of1 c99;
+   syn::semi<1> s_86(c98,{c99});
+  syn::expr::nullint<32> e133(var_instruction.out[20]);
+  syn::expr::nullint<32> e134(var_instruction.out[21]);
+  syn::expr::nullint<32> e135(var_instruction.out[22]);
+   syn::expr::wrap_to_array<32> e136(e135.out);
+   syn::expr::wrap_to_array<32> e137(e134.out);
+   syn::expr::wrap_to_array<32> e138(e133.out);
+   syn::expr::blk244 e139(e136.out, e137.out, e138.out);
+   // wrap and ctl bypass
+   syn::expr::null e140(e139.out);
+   //end expr blk244
+   syn::sdtvar<1> fvar115;
+   syn::var_int_ports<1,1,1> var_fvar115(fvar115);
+   a1of1 c100;
+   syn::transfer<1> s_87(c100, e140.out,var_fvar115.in[0]);
+   a1of1 c101;
+   syn::fullseq s_88(c101,c100);
+  syn::expr::nullint<1> e141(var_fvar115.out[0]);
+   syn::expr::null e142;
+   e142.out.r = c101.r; c101.a = e141.out.r; e142.out.d=e141.out.d;
+   a1of1 c102;
+  syn::expr::nullint<32> e143(var_instruction.out[23]);
+   syn::expr::wrap_to_array<32> e144(e143.out);
+   syn::expr::blk245 e145(e144.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e146(e145.out);
+   //end expr blk245
+   syn::transfer<32> s_89(c102, e146.out,alu__input2_muxo.m[3]);
+   a1of1 c103;
+  syn::expr::nullint<32> e147(var_instruction.out[24]);
+   syn::expr::wrap_to_array<32> e148(e147.out);
+   syn::expr::blk246 e149(e148.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e150(e149.out);
+   //end expr blk246
+   syn::transfer<32> s_90(c103, e150.out,alu__input2_muxo.m[4]);
+   syn::select<1,true> s_91(c99,{e142.out},{c102,c103});
+   a1of1 c104;
+   a1of1 c105;
+   syn::semi<1> s_92(c104,{c105});
+  syn::expr::nullint<32> e151(var_instruction.out[25]);
+  syn::expr::nullint<32> e152(var_instruction.out[26]);
+   syn::expr::wrap_to_array<32> e153(e152.out);
+   syn::expr::wrap_to_array<32> e154(e151.out);
+   syn::expr::blk247 e155(e153.out, e154.out);
+   // wrap and ctl bypass
+   syn::expr::null e156(e155.out);
+   //end expr blk247
+   syn::sdtvar<1> fvar116;
+   syn::var_int_ports<1,1,1> var_fvar116(fvar116);
+   a1of1 c106;
+   syn::transfer<1> s_93(c106, e156.out,var_fvar116.in[0]);
+   a1of1 c107;
+   syn::fullseq s_94(c107,c106);
+  syn::expr::nullint<1> e157(var_fvar116.out[0]);
+   syn::expr::null e158;
+   e158.out.r = c107.r; c107.a = e157.out.r; e158.out.d=e157.out.d;
+  syn::expr::nullint<32> e159(var_instruction.out[27]);
+  syn::expr::nullint<32> e160(var_instruction.out[28]);
+   syn::expr::wrap_to_array<32> e161(e160.out);
+   syn::expr::wrap_to_array<32> e162(e159.out);
+   syn::expr::blk248 e163(e161.out, e162.out);
+   // wrap and ctl bypass
+   syn::expr::null e164(e163.out);
+   //end expr blk248
+   syn::sdtvar<1> fvar117;
+   syn::var_int_ports<1,1,1> var_fvar117(fvar117);
+   a1of1 c108;
+   syn::transfer<1> s_95(c108, e164.out,var_fvar117.in[0]);
+   a1of1 c109;
+   syn::fullseq s_96(c109,c108);
+  syn::expr::nullint<1> e165(var_fvar117.out[0]);
+   syn::expr::null e166;
+   e166.out.r = c109.r; c109.a = e165.out.r; e166.out.d=e165.out.d;
+  syn::expr::nullint<32> e167(var_instruction.out[29]);
+  syn::expr::nullint<32> e168(var_instruction.out[30]);
+   syn::expr::wrap_to_array<32> e169(e168.out);
+   syn::expr::wrap_to_array<32> e170(e167.out);
+   syn::expr::blk249 e171(e169.out, e170.out);
+   // wrap and ctl bypass
+   syn::expr::null e172(e171.out);
+   //end expr blk249
+   syn::sdtvar<1> fvar118;
+   syn::var_int_ports<1,1,1> var_fvar118(fvar118);
+   a1of1 c110;
+   syn::transfer<1> s_97(c110, e172.out,var_fvar118.in[0]);
+   a1of1 c111;
+   syn::fullseq s_98(c111,c110);
+  syn::expr::nullint<1> e173(var_fvar118.out[0]);
+   syn::expr::null e174;
+   e174.out.r = c111.r; c111.a = e173.out.r; e174.out.d=e173.out.d;
+  syn::expr::nullint<32> e175(var_instruction.out[31]);
+   syn::expr::wrap_to_array<32> e176(e175.out);
+   syn::expr::blk250 e177(e176.out);
+   // wrap and ctl bypass
+   syn::expr::null e178(e177.out);
+   //end expr blk250
+   syn::sdtvar<1> fvar119;
+   syn::var_int_ports<1,1,1> var_fvar119(fvar119);
+   a1of1 c112;
+   syn::transfer<1> s_99(c112, e178.out,var_fvar119.in[0]);
+   a1of1 c113;
+   syn::fullseq s_100(c113,c112);
+  syn::expr::nullint<1> e179(var_fvar119.out[0]);
+   syn::expr::null e180;
+   e180.out.r = c113.r; c113.a = e179.out.r; e180.out.d=e179.out.d;
+  syn::expr::nullint<32> e181(var_instruction.out[32]);
+   syn::expr::wrap_to_array<32> e182(e181.out);
+   syn::expr::blk251 e183(e182.out);
+   // wrap and ctl bypass
+   syn::expr::null e184(e183.out);
+   //end expr blk251
+   syn::sdtvar<1> fvar120;
+   syn::var_int_ports<1,1,1> var_fvar120(fvar120);
+   a1of1 c114;
+   syn::transfer<1> s_101(c114, e184.out,var_fvar120.in[0]);
+   a1of1 c115;
+   syn::fullseq s_102(c115,c114);
+  syn::expr::nullint<1> e185(var_fvar120.out[0]);
+   syn::expr::null e186;
+   e186.out.r = c115.r; c115.a = e185.out.r; e186.out.d=e185.out.d;
+  syn::expr::nullint<32> e187(var_instruction.out[33]);
+   syn::expr::wrap_to_array<32> e188(e187.out);
+   syn::expr::blk252 e189(e188.out);
+   // wrap and ctl bypass
+   syn::expr::null e190(e189.out);
+   //end expr blk252
+   syn::sdtvar<1> fvar121;
+   syn::var_int_ports<1,1,1> var_fvar121(fvar121);
+   a1of1 c116;
+   syn::transfer<1> s_103(c116, e190.out,var_fvar121.in[0]);
+   a1of1 c117;
+   syn::fullseq s_104(c117,c116);
+  syn::expr::nullint<1> e191(var_fvar121.out[0]);
+   syn::expr::null e192;
+   e192.out.r = c117.r; c117.a = e191.out.r; e192.out.d=e191.out.d;
+  syn::expr::nullint<32> e193(var_instruction.out[34]);
+  syn::expr::nullint<32> e194(var_instruction.out[35]);
+   syn::expr::wrap_to_array<32> e195(e194.out);
+   syn::expr::wrap_to_array<32> e196(e193.out);
+   syn::expr::blk253 e197(e195.out, e196.out);
+   // wrap and ctl bypass
+   syn::expr::null e198(e197.out);
+   //end expr blk253
+   syn::sdtvar<1> fvar122;
+   syn::var_int_ports<1,1,1> var_fvar122(fvar122);
+   a1of1 c118;
+   syn::transfer<1> s_105(c118, e198.out,var_fvar122.in[0]);
+   a1of1 c119;
+   syn::fullseq s_106(c119,c118);
+  syn::expr::nullint<1> e199(var_fvar122.out[0]);
+   syn::expr::null e200;
+   e200.out.r = c119.r; c119.a = e199.out.r; e200.out.d=e199.out.d;
+  syn::expr::nullint<32> e201(var_instruction.out[36]);
+   syn::expr::wrap_to_array<32> e202(e201.out);
+   syn::expr::blk254 e203(e202.out);
+   // wrap and ctl bypass
+   syn::expr::null e204(e203.out);
+   //end expr blk254
+   syn::sdtvar<1> fvar123;
+   syn::var_int_ports<1,1,1> var_fvar123(fvar123);
+   a1of1 c120;
+   syn::transfer<1> s_107(c120, e204.out,var_fvar123.in[0]);
+   a1of1 c121;
+   syn::fullseq s_108(c121,c120);
+  syn::expr::nullint<1> e205(var_fvar123.out[0]);
+   syn::expr::null e206;
+   e206.out.r = c121.r; c121.a = e205.out.r; e206.out.d=e205.out.d;
+   a1of1 c122;
+   syn::expr::blk255 e207();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e208(e207.out);
+   //end expr blk255
+   syn::transfer<4> s_109(c122, e208.out,alu__sel_muxo.m[3]);
+   a1of1 c123;
+   syn::expr::blk256 e209();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e210(e209.out);
+   //end expr blk256
+   syn::transfer<4> s_110(c123, e210.out,alu__sel_muxo.m[4]);
+   a1of1 c124;
+   syn::expr::blk257 e211();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e212(e211.out);
+   //end expr blk257
+   syn::transfer<4> s_111(c124, e212.out,alu__sel_muxo.m[5]);
+   a1of1 c125;
+   syn::expr::blk258 e213();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e214(e213.out);
+   //end expr blk258
+   syn::transfer<4> s_112(c125, e214.out,alu__sel_muxo.m[6]);
+   a1of1 c126;
+   syn::expr::blk259 e215();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e216(e215.out);
+   //end expr blk259
+   syn::transfer<4> s_113(c126, e216.out,alu__sel_muxo.m[7]);
+   a1of1 c127;
+   syn::expr::blk260 e217();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e218(e217.out);
+   //end expr blk260
+   syn::transfer<4> s_114(c127, e218.out,alu__sel_muxo.m[8]);
+   a1of1 c128;
+   syn::expr::blk261 e219();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e220(e219.out);
+   //end expr blk261
+   syn::transfer<4> s_115(c128, e220.out,alu__sel_muxo.m[9]);
+   a1of1 c129;
+  syn::expr::nullint<32> e221(var_instruction.out[37]);
+   syn::expr::wrap_to_array<32> e222(e221.out);
+   syn::expr::blk262 e223(e222.out);
+   // wrap and ctl bypass
+   syn::expr::null e224(e223.out);
+   //end expr blk262
+   syn::sdtvar<1> fvar124;
+   syn::var_int_ports<1,1,1> var_fvar124(fvar124);
+   a1of1 c130;
+   syn::transfer<1> s_116(c130, e224.out,var_fvar124.in[0]);
+   a1of1 c131;
+   syn::fullseq s_117(c131,c130);
+  syn::expr::nullint<1> e225(var_fvar124.out[0]);
+   syn::expr::null e226;
+   e226.out.r = c131.r; c131.a = e225.out.r; e226.out.d=e225.out.d;
+   a1of1 c132;
+   syn::expr::blk263 e227();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e228(e227.out);
+   //end expr blk263
+   syn::transfer<4> s_118(c132, e228.out,alu__sel_muxo.m[10]);
+   a1of1 c133;
+   syn::expr::blk264 e229();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e230(e229.out);
+   //end expr blk264
+   syn::transfer<4> s_119(c133, e230.out,alu__sel_muxo.m[11]);
+   syn::select<1,true> s_120(c129,{e226.out},{c132,c133});
+   syn::select<8,false> s_121(c105,{e158.out,e166.out,e174.out,e180.out,e186.out,e192.out,e200.out,e206.out},{c122,c123,c124,c125,c126,c127,c128,c129});
+   syn::comma<3> s_122(c95,{c96,c98,c104});
+   a1of1 c134;
+   a1of1 c135;
+   a1of1 c136;
+   syn::comma<2> s_123(c134,{c135,c136});
+   syn::recvport<32,32> s_124(c135,alu__output_muxi.m[3],var_temp1.in[4]);   alu__output_muxi.ctrl[3]=c136;
+   a1of1 c137;
+   a1of1 c138;
+   a1of1 c139;
+   syn::semi<1> s_125(c138,{c139});
+  syn::expr::nullint<32> e231(var_temp1.out[4]);
+   syn::expr::wrap_to_array<32> e232(e231.out);
+   syn::expr::blk265 e233(e232.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e234(e233.out);
+   //end expr blk265
+   syn::transfer<32> s_126(c139, e234.out,reg__write__data_muxo.m[2]);
+   a1of1 c140;
+   a1of1 c141;
+   syn::semi<1> s_127(c140,{c141});
+  syn::expr::nullint<32> e235(var_instruction.out[38]);
+   syn::expr::wrap_to_array<32> e236(e235.out);
+   syn::expr::blk266 e237(e236.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e238(e237.out);
+   //end expr blk266
+   syn::transfer<5> s_128(c141, e238.out,r__d_muxo.m[2]);
+   a1of1 c142;
+   a1of1 c143;
+   syn::semi<1> s_129(c142,{c143});
+   syn::expr::blk267 e239();
+   // wrap and ctl bypass
+   syn::expr::null e240(e239.out);
+   //end expr blk267
+   syn::transfer<1> s_130(c143, e240.out,reg__rw_muxo.m[3]);
+   syn::comma<3> s_131(c137,{c138,c140,c142});
+   syn::semi<5> s_132(c78,{c79,c86,c95,c134,c137});
+   a1of1 c144;
+   a1of1 c145;
+   a1of1 c146;
+   a1of1 c147;
+   syn::semi<1> s_133(c146,{c147});
+  syn::expr::nullint<32> e241(var_instruction.out[39]);
+   syn::expr::wrap_to_array<32> e242(e241.out);
+   syn::expr::blk268 e243(e242.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e244(e243.out);
+   //end expr blk268
+   syn::transfer<5> s_134(c147, e244.out,r__s1_muxo.m[1]);
+   a1of1 c148;
+   a1of1 c149;
+   syn::semi<1> s_135(c148,{c149});
+  syn::expr::nullint<32> e245(var_instruction.out[40]);
+   syn::expr::wrap_to_array<32> e246(e245.out);
+   syn::expr::blk269 e247(e246.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e248(e247.out);
+   //end expr blk269
+   syn::transfer<5> s_136(c149, e248.out,r__s2_muxo.m[1]);
+   a1of1 c150;
+   a1of1 c151;
+   syn::semi<1> s_137(c150,{c151});
+   syn::expr::blk270 e249();
+   // wrap and ctl bypass
+   syn::expr::null e250(e249.out);
+   //end expr blk270
+   syn::transfer<1> s_138(c151, e250.out,reg__rw_muxo.m[4]);
+   syn::comma<3> s_139(c145,{c146,c148,c150});
+   a1of1 c152;
+   a1of1 c153;
+   a1of1 c154;
+   syn::semi<1> s_140(c153,{c154});
+   a1of1 c155;
+   a1of1 c156;
+   syn::comma<2> s_141(c154,{c155,c156});
+   syn::recvport<32,32> s_142(c155,reg__read__data1_muxi.m[1],var_temp1.in[5]);   reg__read__data1_muxi.ctrl[1]=c156;
+   a1of1 c157;
+   a1of1 c158;
+   syn::semi<1> s_143(c157,{c158});
+   a1of1 c159;
+   a1of1 c160;
+   syn::comma<2> s_144(c158,{c159,c160});
+   syn::recvport<32,32> s_145(c159,reg__read__data2_muxi.m[1],var_temp2.in[1]);   reg__read__data2_muxi.ctrl[1]=c160;
+   syn::comma<2> s_146(c152,{c153,c157});
+   a1of1 c161;
+   a1of1 c162;
+   a1of1 c163;
+   syn::semi<1> s_147(c162,{c163});
+  syn::expr::nullint<32> e251(var_temp1.out[5]);
+   syn::expr::wrap_to_array<32> e252(e251.out);
+   syn::expr::blk271 e253(e252.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e254(e253.out);
+   //end expr blk271
+   syn::transfer<32> s_148(c163, e254.out,alu__input1_muxo.m[4]);
+   a1of1 c164;
+   a1of1 c165;
+   syn::semi<1> s_149(c164,{c165});
+  syn::expr::nullint<32> e255(var_temp2.out[0]);
+   syn::expr::wrap_to_array<32> e256(e255.out);
+   syn::expr::blk272 e257(e256.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e258(e257.out);
+   //end expr blk272
+   syn::transfer<32> s_150(c165, e258.out,alu__input2_muxo.m[5]);
+   a1of1 c166;
+   a1of1 c167;
+   syn::semi<1> s_151(c166,{c167});
+  syn::expr::nullint<32> e259(var_instruction.out[41]);
+  syn::expr::nullint<32> e260(var_instruction.out[42]);
+   syn::expr::wrap_to_array<32> e261(e260.out);
+   syn::expr::wrap_to_array<32> e262(e259.out);
+   syn::expr::blk273 e263(e261.out, e262.out);
+   // wrap and ctl bypass
+   syn::expr::null e264(e263.out);
+   //end expr blk273
+   syn::sdtvar<1> fvar125;
+   syn::var_int_ports<1,1,1> var_fvar125(fvar125);
+   a1of1 c168;
+   syn::transfer<1> s_152(c168, e264.out,var_fvar125.in[0]);
+   a1of1 c169;
+   syn::fullseq s_153(c169,c168);
+  syn::expr::nullint<1> e265(var_fvar125.out[0]);
+   syn::expr::null e266;
+   e266.out.r = c169.r; c169.a = e265.out.r; e266.out.d=e265.out.d;
+  syn::expr::nullint<32> e267(var_instruction.out[43]);
+  syn::expr::nullint<32> e268(var_instruction.out[44]);
+   syn::expr::wrap_to_array<32> e269(e268.out);
+   syn::expr::wrap_to_array<32> e270(e267.out);
+   syn::expr::blk274 e271(e269.out, e270.out);
+   // wrap and ctl bypass
+   syn::expr::null e272(e271.out);
+   //end expr blk274
+   syn::sdtvar<1> fvar126;
+   syn::var_int_ports<1,1,1> var_fvar126(fvar126);
+   a1of1 c170;
+   syn::transfer<1> s_154(c170, e272.out,var_fvar126.in[0]);
+   a1of1 c171;
+   syn::fullseq s_155(c171,c170);
+  syn::expr::nullint<1> e273(var_fvar126.out[0]);
+   syn::expr::null e274;
+   e274.out.r = c171.r; c171.a = e273.out.r; e274.out.d=e273.out.d;
+  syn::expr::nullint<32> e275(var_instruction.out[45]);
+  syn::expr::nullint<32> e276(var_instruction.out[46]);
+   syn::expr::wrap_to_array<32> e277(e276.out);
+   syn::expr::wrap_to_array<32> e278(e275.out);
+   syn::expr::blk275 e279(e277.out, e278.out);
+   // wrap and ctl bypass
+   syn::expr::null e280(e279.out);
+   //end expr blk275
+   syn::sdtvar<1> fvar127;
+   syn::var_int_ports<1,1,1> var_fvar127(fvar127);
+   a1of1 c172;
+   syn::transfer<1> s_156(c172, e280.out,var_fvar127.in[0]);
+   a1of1 c173;
+   syn::fullseq s_157(c173,c172);
+  syn::expr::nullint<1> e281(var_fvar127.out[0]);
+   syn::expr::null e282;
+   e282.out.r = c173.r; c173.a = e281.out.r; e282.out.d=e281.out.d;
+  syn::expr::nullint<32> e283(var_instruction.out[47]);
+   syn::expr::wrap_to_array<32> e284(e283.out);
+   syn::expr::blk276 e285(e284.out);
+   // wrap and ctl bypass
+   syn::expr::null e286(e285.out);
+   //end expr blk276
+   syn::sdtvar<1> fvar128;
+   syn::var_int_ports<1,1,1> var_fvar128(fvar128);
+   a1of1 c174;
+   syn::transfer<1> s_158(c174, e286.out,var_fvar128.in[0]);
+   a1of1 c175;
+   syn::fullseq s_159(c175,c174);
+  syn::expr::nullint<1> e287(var_fvar128.out[0]);
+   syn::expr::null e288;
+   e288.out.r = c175.r; c175.a = e287.out.r; e288.out.d=e287.out.d;
+  syn::expr::nullint<32> e289(var_instruction.out[48]);
+   syn::expr::wrap_to_array<32> e290(e289.out);
+   syn::expr::blk277 e291(e290.out);
+   // wrap and ctl bypass
+   syn::expr::null e292(e291.out);
+   //end expr blk277
+   syn::sdtvar<1> fvar129;
+   syn::var_int_ports<1,1,1> var_fvar129(fvar129);
+   a1of1 c176;
+   syn::transfer<1> s_160(c176, e292.out,var_fvar129.in[0]);
+   a1of1 c177;
+   syn::fullseq s_161(c177,c176);
+  syn::expr::nullint<1> e293(var_fvar129.out[0]);
+   syn::expr::null e294;
+   e294.out.r = c177.r; c177.a = e293.out.r; e294.out.d=e293.out.d;
+  syn::expr::nullint<32> e295(var_instruction.out[49]);
+   syn::expr::wrap_to_array<32> e296(e295.out);
+   syn::expr::blk278 e297(e296.out);
+   // wrap and ctl bypass
+   syn::expr::null e298(e297.out);
+   //end expr blk278
+   syn::sdtvar<1> fvar130;
+   syn::var_int_ports<1,1,1> var_fvar130(fvar130);
+   a1of1 c178;
+   syn::transfer<1> s_162(c178, e298.out,var_fvar130.in[0]);
+   a1of1 c179;
+   syn::fullseq s_163(c179,c178);
+  syn::expr::nullint<1> e299(var_fvar130.out[0]);
+   syn::expr::null e300;
+   e300.out.r = c179.r; c179.a = e299.out.r; e300.out.d=e299.out.d;
+  syn::expr::nullint<32> e301(var_instruction.out[50]);
+  syn::expr::nullint<32> e302(var_instruction.out[51]);
+   syn::expr::wrap_to_array<32> e303(e302.out);
+   syn::expr::wrap_to_array<32> e304(e301.out);
+   syn::expr::blk279 e305(e303.out, e304.out);
+   // wrap and ctl bypass
+   syn::expr::null e306(e305.out);
+   //end expr blk279
+   syn::sdtvar<1> fvar131;
+   syn::var_int_ports<1,1,1> var_fvar131(fvar131);
+   a1of1 c180;
+   syn::transfer<1> s_164(c180, e306.out,var_fvar131.in[0]);
+   a1of1 c181;
+   syn::fullseq s_165(c181,c180);
+  syn::expr::nullint<1> e307(var_fvar131.out[0]);
+   syn::expr::null e308;
+   e308.out.r = c181.r; c181.a = e307.out.r; e308.out.d=e307.out.d;
+  syn::expr::nullint<32> e309(var_instruction.out[52]);
+   syn::expr::wrap_to_array<32> e310(e309.out);
+   syn::expr::blk280 e311(e310.out);
+   // wrap and ctl bypass
+   syn::expr::null e312(e311.out);
+   //end expr blk280
+   syn::sdtvar<1> fvar132;
+   syn::var_int_ports<1,1,1> var_fvar132(fvar132);
+   a1of1 c182;
+   syn::transfer<1> s_166(c182, e312.out,var_fvar132.in[0]);
+   a1of1 c183;
+   syn::fullseq s_167(c183,c182);
+  syn::expr::nullint<1> e313(var_fvar132.out[0]);
+   syn::expr::null e314;
+   e314.out.r = c183.r; c183.a = e313.out.r; e314.out.d=e313.out.d;
+   a1of1 c184;
+  syn::expr::nullint<32> e315(var_instruction.out[53]);
+   syn::expr::wrap_to_array<32> e316(e315.out);
+   syn::expr::blk281 e317(e316.out);
+   // wrap and ctl bypass
+   syn::expr::null e318(e317.out);
+   //end expr blk281
+   syn::sdtvar<1> fvar133;
+   syn::var_int_ports<1,1,1> var_fvar133(fvar133);
+   a1of1 c185;
+   syn::transfer<1> s_168(c185, e318.out,var_fvar133.in[0]);
+   a1of1 c186;
+   syn::fullseq s_169(c186,c185);
+  syn::expr::nullint<1> e319(var_fvar133.out[0]);
+   syn::expr::null e320;
+   e320.out.r = c186.r; c186.a = e319.out.r; e320.out.d=e319.out.d;
+   a1of1 c187;
+   syn::expr::blk282 e321();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e322(e321.out);
+   //end expr blk282
+   syn::transfer<4> s_170(c187, e322.out,alu__sel_muxo.m[12]);
+   a1of1 c188;
+   syn::expr::blk283 e323();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e324(e323.out);
+   //end expr blk283
+   syn::transfer<4> s_171(c188, e324.out,alu__sel_muxo.m[13]);
+   syn::select<1,true> s_172(c184,{e320.out},{c187,c188});
+   a1of1 c189;
+   syn::expr::blk284 e325();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e326(e325.out);
+   //end expr blk284
+   syn::transfer<4> s_173(c189, e326.out,alu__sel_muxo.m[14]);
+   a1of1 c190;
+   syn::expr::blk285 e327();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e328(e327.out);
+   //end expr blk285
+   syn::transfer<4> s_174(c190, e328.out,alu__sel_muxo.m[15]);
+   a1of1 c191;
+   syn::expr::blk286 e329();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e330(e329.out);
+   //end expr blk286
+   syn::transfer<4> s_175(c191, e330.out,alu__sel_muxo.m[16]);
+   a1of1 c192;
+   syn::expr::blk287 e331();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e332(e331.out);
+   //end expr blk287
+   syn::transfer<4> s_176(c192, e332.out,alu__sel_muxo.m[17]);
+   a1of1 c193;
+   syn::expr::blk288 e333();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e334(e333.out);
+   //end expr blk288
+   syn::transfer<4> s_177(c193, e334.out,alu__sel_muxo.m[18]);
+   a1of1 c194;
+   syn::expr::blk289 e335();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e336(e335.out);
+   //end expr blk289
+   syn::transfer<4> s_178(c194, e336.out,alu__sel_muxo.m[19]);
+   a1of1 c195;
+  syn::expr::nullint<32> e337(var_instruction.out[54]);
+   syn::expr::wrap_to_array<32> e338(e337.out);
+   syn::expr::blk290 e339(e338.out);
+   // wrap and ctl bypass
+   syn::expr::null e340(e339.out);
+   //end expr blk290
+   syn::sdtvar<1> fvar134;
+   syn::var_int_ports<1,1,1> var_fvar134(fvar134);
+   a1of1 c196;
+   syn::transfer<1> s_179(c196, e340.out,var_fvar134.in[0]);
+   a1of1 c197;
+   syn::fullseq s_180(c197,c196);
+  syn::expr::nullint<1> e341(var_fvar134.out[0]);
+   syn::expr::null e342;
+   e342.out.r = c197.r; c197.a = e341.out.r; e342.out.d=e341.out.d;
+   a1of1 c198;
+   syn::expr::blk291 e343();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e344(e343.out);
+   //end expr blk291
+   syn::transfer<4> s_181(c198, e344.out,alu__sel_muxo.m[20]);
+   a1of1 c199;
+   syn::expr::blk292 e345();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e346(e345.out);
+   //end expr blk292
+   syn::transfer<4> s_182(c199, e346.out,alu__sel_muxo.m[21]);
+   syn::select<1,true> s_183(c195,{e342.out},{c198,c199});
+   syn::select<8,false> s_184(c167,{e266.out,e274.out,e282.out,e288.out,e294.out,e300.out,e308.out,e314.out},{c184,c189,c190,c191,c192,c193,c194,c195});
+   syn::comma<3> s_185(c161,{c162,c164,c166});
+   a1of1 c200;
+   a1of1 c201;
+   a1of1 c202;
+   syn::comma<2> s_186(c200,{c201,c202});
+   syn::recvport<32,32> s_187(c201,alu__output_muxi.m[4],var_temp1.in[6]);   alu__output_muxi.ctrl[4]=c202;
+   a1of1 c203;
+   a1of1 c204;
+   a1of1 c205;
+   syn::semi<1> s_188(c204,{c205});
+  syn::expr::nullint<32> e347(var_temp1.out[6]);
+   syn::expr::wrap_to_array<32> e348(e347.out);
+   syn::expr::blk293 e349(e348.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e350(e349.out);
+   //end expr blk293
+   syn::transfer<32> s_189(c205, e350.out,reg__write__data_muxo.m[3]);
+   a1of1 c206;
+   a1of1 c207;
+   syn::semi<1> s_190(c206,{c207});
+  syn::expr::nullint<32> e351(var_instruction.out[55]);
+   syn::expr::wrap_to_array<32> e352(e351.out);
+   syn::expr::blk294 e353(e352.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e354(e353.out);
+   //end expr blk294
+   syn::transfer<5> s_191(c207, e354.out,r__d_muxo.m[3]);
+   a1of1 c208;
+   a1of1 c209;
+   syn::semi<1> s_192(c208,{c209});
+   syn::expr::blk295 e355();
+   // wrap and ctl bypass
+   syn::expr::null e356(e355.out);
+   //end expr blk295
+   syn::transfer<1> s_193(c209, e356.out,reg__rw_muxo.m[5]);
+   syn::comma<3> s_194(c203,{c204,c206,c208});
+   syn::semi<5> s_195(c144,{c145,c152,c161,c200,c203});
+   a1of1 c210;
+   a1of1 c211;
+   a1of1 c212;
+   a1of1 c213;
+   syn::semi<1> s_196(c212,{c213});
+  syn::expr::nullint<32> e357(var_instruction.out[56]);
+   syn::expr::wrap_to_array<32> e358(e357.out);
+   syn::expr::blk296 e359(e358.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e360(e359.out);
+   //end expr blk296
+   syn::transfer<5> s_197(c213, e360.out,r__s1_muxo.m[2]);
+   a1of1 c214;
+   a1of1 c215;
+   syn::semi<1> s_198(c214,{c215});
+  syn::expr::nullint<32> e361(var_instruction.out[57]);
+   syn::expr::wrap_to_array<32> e362(e361.out);
+   syn::expr::blk297 e363(e362.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e364(e363.out);
+   //end expr blk297
+   syn::transfer<5> s_199(c215, e364.out,r__s2_muxo.m[2]);
+   a1of1 c216;
+   a1of1 c217;
+   syn::semi<1> s_200(c216,{c217});
+   syn::expr::blk298 e365();
+   // wrap and ctl bypass
+   syn::expr::null e366(e365.out);
+   //end expr blk298
+   syn::transfer<1> s_201(c217, e366.out,reg__rw_muxo.m[6]);
+   syn::comma<3> s_202(c211,{c212,c214,c216});
+   a1of1 c218;
+   a1of1 c219;
+   a1of1 c220;
+   syn::semi<1> s_203(c219,{c220});
+   a1of1 c221;
+   a1of1 c222;
+   syn::comma<2> s_204(c220,{c221,c222});
+   syn::recvport<32,32> s_205(c221,reg__read__data1_muxi.m[2],var_temp1.in[7]);   reg__read__data1_muxi.ctrl[2]=c222;
+   a1of1 c223;
+   a1of1 c224;
+   syn::semi<1> s_206(c223,{c224});
+   a1of1 c225;
+   a1of1 c226;
+   syn::comma<2> s_207(c224,{c225,c226});
+   syn::recvport<32,32> s_208(c225,reg__read__data2_muxi.m[2],var_temp2.in[2]);   reg__read__data2_muxi.ctrl[2]=c226;
+   syn::comma<2> s_209(c218,{c219,c223});
+   a1of1 c227;
+   a1of1 c228;
+   a1of1 c229;
+   syn::semi<1> s_210(c228,{c229});
+  syn::expr::nullint<32> e367(var_temp1.out[7]);
+   syn::expr::wrap_to_array<32> e368(e367.out);
+   syn::expr::blk299 e369(e368.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e370(e369.out);
+   //end expr blk299
+   syn::transfer<32> s_211(c229, e370.out,alu__input1_muxo.m[5]);
+   a1of1 c230;
+   a1of1 c231;
+   syn::semi<1> s_212(c230,{c231});
+  syn::expr::nullint<32> e371(var_temp2.out[1]);
+   syn::expr::wrap_to_array<32> e372(e371.out);
+   syn::expr::blk300 e373(e372.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e374(e373.out);
+   //end expr blk300
+   syn::transfer<32> s_213(c231, e374.out,alu__input2_muxo.m[6]);
+   a1of1 c232;
+   a1of1 c233;
+   syn::semi<1> s_214(c232,{c233});
+  syn::expr::nullint<32> e375(var_instruction.out[58]);
+  syn::expr::nullint<32> e376(var_instruction.out[59]);
+   syn::expr::wrap_to_array<32> e377(e376.out);
+   syn::expr::wrap_to_array<32> e378(e375.out);
+   syn::expr::blk301 e379(e377.out, e378.out);
+   // wrap and ctl bypass
+   syn::expr::null e380(e379.out);
+   //end expr blk301
+   syn::sdtvar<1> fvar135;
+   syn::var_int_ports<1,1,1> var_fvar135(fvar135);
+   a1of1 c234;
+   syn::transfer<1> s_215(c234, e380.out,var_fvar135.in[0]);
+   a1of1 c235;
+   syn::fullseq s_216(c235,c234);
+  syn::expr::nullint<1> e381(var_fvar135.out[0]);
+   syn::expr::null e382;
+   e382.out.r = c235.r; c235.a = e381.out.r; e382.out.d=e381.out.d;
+  syn::expr::nullint<32> e383(var_instruction.out[60]);
+   syn::expr::wrap_to_array<32> e384(e383.out);
+   syn::expr::blk302 e385(e384.out);
+   // wrap and ctl bypass
+   syn::expr::null e386(e385.out);
+   //end expr blk302
+   syn::sdtvar<1> fvar136;
+   syn::var_int_ports<1,1,1> var_fvar136(fvar136);
+   a1of1 c236;
+   syn::transfer<1> s_217(c236, e386.out,var_fvar136.in[0]);
+   a1of1 c237;
+   syn::fullseq s_218(c237,c236);
+  syn::expr::nullint<1> e387(var_fvar136.out[0]);
+   syn::expr::null e388;
+   e388.out.r = c237.r; c237.a = e387.out.r; e388.out.d=e387.out.d;
+  syn::expr::nullint<32> e389(var_instruction.out[61]);
+   syn::expr::wrap_to_array<32> e390(e389.out);
+   syn::expr::blk303 e391(e390.out);
+   // wrap and ctl bypass
+   syn::expr::null e392(e391.out);
+   //end expr blk303
+   syn::sdtvar<1> fvar137;
+   syn::var_int_ports<1,1,1> var_fvar137(fvar137);
+   a1of1 c238;
+   syn::transfer<1> s_219(c238, e392.out,var_fvar137.in[0]);
+   a1of1 c239;
+   syn::fullseq s_220(c239,c238);
+  syn::expr::nullint<1> e393(var_fvar137.out[0]);
+   syn::expr::null e394;
+   e394.out.r = c239.r; c239.a = e393.out.r; e394.out.d=e393.out.d;
+   a1of1 c240;
+   syn::expr::blk304 e395();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e396(e395.out);
+   //end expr blk304
+   syn::transfer<4> s_221(c240, e396.out,alu__sel_muxo.m[22]);
+   a1of1 c241;
+   syn::expr::blk305 e397();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e398(e397.out);
+   //end expr blk305
+   syn::transfer<4> s_222(c241, e398.out,alu__sel_muxo.m[23]);
+   a1of1 c242;
+   syn::expr::blk306 e399();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e400(e399.out);
+   //end expr blk306
+   syn::transfer<4> s_223(c242, e400.out,alu__sel_muxo.m[24]);
+   syn::select<3,false> s_224(c233,{e382.out,e388.out,e394.out},{c240,c241,c242});
+   syn::comma<3> s_225(c227,{c228,c230,c232});
+   a1of1 c243;
+   a1of1 c244;
+   a1of1 c245;
+   syn::comma<2> s_226(c243,{c244,c245});
+   syn::recvport<32,32> s_227(c244,alu__output_muxi.m[5],var_temp1.in[8]);   alu__output_muxi.ctrl[5]=c245;
+   a1of1 c246;
+   a1of1 c247;
+   a1of1 c248;
+   syn::semi<1> s_228(c247,{c248});
+  syn::expr::nullint<32> e401(var_temp1.out[8]);
+   syn::expr::wrap_to_array<32> e402(e401.out);
+   syn::expr::blk307 e403(e402.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e404(e403.out);
+   //end expr blk307
+   syn::transfer<32> s_229(c248, e404.out,alu__input1_muxo.m[6]);
+   a1of1 c249;
+   a1of1 c250;
+   syn::semi<1> s_230(c249,{c250});
+  syn::expr::nullint<32> e405(var_instruction.out[62]);
+   syn::expr::wrap_to_array<32> e406(e405.out);
+   syn::expr::blk308 e407(e406.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e408(e407.out);
+   //end expr blk308
+   syn::transfer<32> s_231(c250, e408.out,alu__input2_muxo.m[7]);
+   a1of1 c251;
+   a1of1 c252;
+   syn::semi<1> s_232(c251,{c252});
+   syn::expr::blk309 e409();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e410(e409.out);
+   //end expr blk309
+   syn::transfer<4> s_233(c252, e410.out,alu__sel_muxo.m[25]);
+   syn::comma<3> s_234(c246,{c247,c249,c251});
+   a1of1 c253;
+   a1of1 c254;
+   a1of1 c255;
+   syn::comma<2> s_235(c253,{c254,c255});
+   syn::recvport<32,32> s_236(c254,alu__output_muxi.m[6],var_temp1.in[9]);   alu__output_muxi.ctrl[6]=c255;
+   a1of1 c256;
+  syn::expr::nullint<32> e411(var_temp1.out[9]);
+   syn::expr::wrap_to_array<32> e412(e411.out);
+   syn::expr::blk310 e413(e412.out);
+   // wrap and ctl bypass
+   syn::expr::null e414(e413.out);
+   //end expr blk310
+   syn::transfer<1> s_237(c256, e414.out,var_branch__taken.in[1]);
+   syn::semi<7> s_238(c210,{c211,c218,c227,c243,c246,c253,c256});
+   a1of1 c257;
+   a1of1 c258;
+  syn::expr::nullint<32> e415(var_instruction.out[63]);
+   syn::expr::wrap_to_array<32> e416(e415.out);
+   syn::expr::blk311 e417(e416.out);
+   // wrap and ctl bypass
+   syn::expr::null e418(e417.out);
+   //end expr blk311
+   syn::sdtvar<1> fvar138;
+   syn::var_int_ports<1,1,1> var_fvar138(fvar138);
+   a1of1 c259;
+   syn::transfer<1> s_239(c259, e418.out,var_fvar138.in[0]);
+   a1of1 c260;
+   syn::fullseq s_240(c260,c259);
+  syn::expr::nullint<1> e419(var_fvar138.out[0]);
+   syn::expr::null e420;
+   e420.out.r = c260.r; c260.a = e419.out.r; e420.out.d=e419.out.d;
+   a1of1 c261;
+   a1of1 c262;
+   a1of1 c263;
+   a1of1 c264;
+   syn::semi<1> s_241(c263,{c264});
+  syn::expr::nullint<32> e421(var_instruction.out[64]);
+   syn::expr::wrap_to_array<32> e422(e421.out);
+   syn::expr::blk312 e423(e422.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e424(e423.out);
+   //end expr blk312
+   syn::transfer<5> s_242(c264, e424.out,r__s1_muxo.m[3]);
+   a1of1 c265;
+   a1of1 c266;
+   syn::semi<1> s_243(c265,{c266});
+   syn::expr::blk313 e425();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e426(e425.out);
+   //end expr blk313
+   syn::transfer<5> s_244(c266, e426.out,r__s2_muxo.m[3]);
+   a1of1 c267;
+   a1of1 c268;
+   syn::semi<1> s_245(c267,{c268});
+   syn::expr::blk314 e427();
+   // wrap and ctl bypass
+   syn::expr::null e428(e427.out);
+   //end expr blk314
+   syn::transfer<1> s_246(c268, e428.out,reg__rw_muxo.m[7]);
+   syn::comma<3> s_247(c262,{c263,c265,c267});
+   a1of1 c269;
+   a1of1 c270;
+   a1of1 c271;
+   syn::semi<1> s_248(c270,{c271});
+   a1of1 c272;
+   a1of1 c273;
+   syn::comma<2> s_249(c271,{c272,c273});
+   syn::recvport<32,32> s_250(c272,reg__read__data1_muxi.m[3],var_temp1.in[10]);   reg__read__data1_muxi.ctrl[3]=c273;
+   a1of1 c274;
+   a1of1 c275;
+   syn::semi<1> s_251(c274,{c275});
+   a1of1 c276;
+   a1of1 c277;
+   syn::comma<2> s_252(c275,{c276,c277});
+   syn::recvport<32,32> s_253(c276,reg__read__data2_muxi.m[3],var_temp2.in[3]);   reg__read__data2_muxi.ctrl[3]=c277;
+   syn::comma<2> s_254(c269,{c270,c274});
+   syn::semi<2> s_255(c261,{c262,c269});
+   a1of1 c278;
+   syn::sskip s_256(c278);
+   syn::select<1,true> s_257(c258,{e420.out},{c261,c278});
+   a1of1 c279;
+   a1of1 c280;
+   a1of1 c281;
+   syn::semi<1> s_258(c280,{c281});
+  syn::expr::nullint<32> e429(var_pc.out[2]);
+   syn::expr::wrap_to_array<32> e430(e429.out);
+   syn::expr::blk315 e431(e430.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e432(e431.out);
+   //end expr blk315
+   syn::transfer<32> s_259(c281, e432.out,alu__input1_muxo.m[7]);
+   a1of1 c282;
+   a1of1 c283;
+   syn::semi<1> s_260(c282,{c283});
+   syn::expr::blk316 e433();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e434(e433.out);
+   //end expr blk316
+   syn::transfer<32> s_261(c283, e434.out,alu__input2_muxo.m[8]);
+   a1of1 c284;
+   a1of1 c285;
+   syn::semi<1> s_262(c284,{c285});
+   syn::expr::blk317 e435();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e436(e435.out);
+   //end expr blk317
+   syn::transfer<4> s_263(c285, e436.out,alu__sel_muxo.m[26]);
+   syn::comma<3> s_264(c279,{c280,c282,c284});
+   a1of1 c286;
+   a1of1 c287;
+   a1of1 c288;
+   syn::comma<2> s_265(c286,{c287,c288});
+   syn::recvport<32,32> s_266(c287,alu__output_muxi.m[7],var_temp1.in[11]);   alu__output_muxi.ctrl[7]=c288;
+   a1of1 c289;
+   a1of1 c290;
+   a1of1 c291;
+   syn::semi<1> s_267(c290,{c291});
+  syn::expr::nullint<32> e437(var_temp1.out[10]);
+   syn::expr::wrap_to_array<32> e438(e437.out);
+   syn::expr::blk318 e439(e438.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e440(e439.out);
+   //end expr blk318
+   syn::transfer<32> s_268(c291, e440.out,reg__write__data_muxo.m[4]);
+   a1of1 c292;
+   a1of1 c293;
+   syn::semi<1> s_269(c292,{c293});
+  syn::expr::nullint<32> e441(var_instruction.out[65]);
+   syn::expr::wrap_to_array<32> e442(e441.out);
+   syn::expr::blk319 e443(e442.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e444(e443.out);
+   //end expr blk319
+   syn::transfer<5> s_270(c293, e444.out,r__d_muxo.m[4]);
+   a1of1 c294;
+   a1of1 c295;
+   syn::semi<1> s_271(c294,{c295});
+   syn::expr::blk320 e445();
+   // wrap and ctl bypass
+   syn::expr::null e446(e445.out);
+   //end expr blk320
+   syn::transfer<1> s_272(c295, e446.out,reg__rw_muxo.m[8]);
+   syn::comma<3> s_273(c289,{c290,c292,c294});
+   a1of1 c296;
+   syn::expr::blk321 e447();
+   // wrap and ctl bypass
+   syn::expr::null e448(e447.out);
+   //end expr blk321
+   syn::transfer<1> s_274(c296, e448.out,var_jump.in[1]);
+   syn::semi<5> s_275(c257,{c258,c279,c286,c289,c296});
+   a1of1 c297;
+   a1of1 c298;
+   a1of1 c299;
+   a1of1 c300;
+   syn::semi<1> s_276(c299,{c300});
+  syn::expr::nullint<32> e449(var_instruction.out[66]);
+   syn::expr::wrap_to_array<32> e450(e449.out);
+   syn::expr::blk322 e451(e450.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e452(e451.out);
+   //end expr blk322
+   syn::transfer<5> s_277(c300, e452.out,r__s1_muxo.m[4]);
+   a1of1 c301;
+   a1of1 c302;
+   syn::semi<1> s_278(c301,{c302});
+  syn::expr::nullint<32> e453(var_instruction.out[67]);
+   syn::expr::wrap_to_array<32> e454(e453.out);
+   syn::expr::blk323 e455(e454.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e456(e455.out);
+   //end expr blk323
+   syn::transfer<5> s_279(c302, e456.out,r__s2_muxo.m[4]);
+   a1of1 c303;
+   a1of1 c304;
+   syn::semi<1> s_280(c303,{c304});
+   syn::expr::blk324 e457();
+   // wrap and ctl bypass
+   syn::expr::null e458(e457.out);
+   //end expr blk324
+   syn::transfer<1> s_281(c304, e458.out,reg__rw_muxo.m[9]);
+   syn::comma<3> s_282(c298,{c299,c301,c303});
+   a1of1 c305;
+   a1of1 c306;
+   a1of1 c307;
+   syn::semi<1> s_283(c306,{c307});
+   a1of1 c308;
+   a1of1 c309;
+   syn::comma<2> s_284(c307,{c308,c309});
+   syn::recvport<32,32> s_285(c308,reg__read__data1_muxi.m[4],var_temp1.in[12]);   reg__read__data1_muxi.ctrl[4]=c309;
+   a1of1 c310;
+   a1of1 c311;
+   syn::semi<1> s_286(c310,{c311});
+   a1of1 c312;
+   a1of1 c313;
+   syn::comma<2> s_287(c311,{c312,c313});
+   syn::recvport<32,32> s_288(c312,reg__read__data2_muxi.m[4],var_temp2.in[4]);   reg__read__data2_muxi.ctrl[4]=c313;
+   syn::comma<2> s_289(c305,{c306,c310});
+   a1of1 c314;
+   a1of1 c315;
+   a1of1 c316;
+   syn::semi<1> s_290(c315,{c316});
+  syn::expr::nullint<32> e459(var_temp1.out[11]);
+   syn::expr::wrap_to_array<32> e460(e459.out);
+   syn::expr::blk325 e461(e460.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e462(e461.out);
+   //end expr blk325
+   syn::transfer<32> s_291(c316, e462.out,alu__input1_muxo.m[8]);
+   a1of1 c317;
+   a1of1 c318;
+   syn::semi<1> s_292(c317,{c318});
+  syn::expr::nullint<32> e463(var_instruction.out[68]);
+  syn::expr::nullint<32> e464(var_instruction.out[69]);
+   syn::expr::wrap_to_array<32> e465(e464.out);
+   syn::expr::wrap_to_array<32> e466(e463.out);
+   syn::expr::blk326 e467(e465.out, e466.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e468(e467.out);
+   //end expr blk326
+   syn::transfer<32> s_293(c318, e468.out,alu__input2_muxo.m[9]);
+   a1of1 c319;
+   a1of1 c320;
+   syn::semi<1> s_294(c319,{c320});
+   syn::expr::blk327 e469();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e470(e469.out);
+   //end expr blk327
+   syn::transfer<4> s_295(c320, e470.out,alu__sel_muxo.m[27]);
+   syn::comma<3> s_296(c314,{c315,c317,c319});
+   a1of1 c321;
+   a1of1 c322;
+   a1of1 c323;
+   syn::comma<2> s_297(c321,{c322,c323});
+   syn::recvport<32,32> s_298(c322,alu__output_muxi.m[8],var_temp1.in[13]);   alu__output_muxi.ctrl[8]=c323;
+   a1of1 c324;
+   a1of1 c325;
+   a1of1 c326;
+   syn::semi<1> s_299(c325,{c326});
+  syn::expr::nullint<32> e471(var_temp1.out[12]);
+   syn::expr::wrap_to_array<32> e472(e471.out);
+   syn::expr::blk328 e473(e472.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e474(e473.out);
+   //end expr blk328
+   syn::transfer<32> s_300(c326, e474.out,mem__address_muxo.m[1]);
+   a1of1 c327;
+   a1of1 c328;
+   syn::semi<1> s_301(c327,{c328});
+   syn::expr::blk329 e475();
+   // wrap and ctl bypass
+   syn::expr::null e476(e475.out);
+   //end expr blk329
+   syn::transfer<1> s_302(c328, e476.out,mem__rw_muxo.m[1]);
+   a1of1 c329;
+   a1of1 c330;
+   syn::semi<1> s_303(c329,{c330});
+  syn::expr::nullint<32> e477(var_instruction.out[70]);
+  syn::expr::nullint<32> e478(var_instruction.out[71]);
+   syn::expr::wrap_to_array<32> e479(e478.out);
+   syn::expr::wrap_to_array<32> e480(e477.out);
+   syn::expr::blk330 e481(e479.out, e480.out);
+   // wrap and ctl bypass
+   syn::expr::null e482(e481.out);
+   //end expr blk330
+   syn::sdtvar<1> fvar139;
+   syn::var_int_ports<1,1,1> var_fvar139(fvar139);
+   a1of1 c331;
+   syn::transfer<1> s_304(c331, e482.out,var_fvar139.in[0]);
+   a1of1 c332;
+   syn::fullseq s_305(c332,c331);
+  syn::expr::nullint<1> e483(var_fvar139.out[0]);
+   syn::expr::null e484;
+   e484.out.r = c332.r; c332.a = e483.out.r; e484.out.d=e483.out.d;
+  syn::expr::nullint<32> e485(var_instruction.out[72]);
+  syn::expr::nullint<32> e486(var_instruction.out[73]);
+   syn::expr::wrap_to_array<32> e487(e486.out);
+   syn::expr::wrap_to_array<32> e488(e485.out);
+   syn::expr::blk331 e489(e487.out, e488.out);
+   // wrap and ctl bypass
+   syn::expr::null e490(e489.out);
+   //end expr blk331
+   syn::sdtvar<1> fvar140;
+   syn::var_int_ports<1,1,1> var_fvar140(fvar140);
+   a1of1 c333;
+   syn::transfer<1> s_306(c333, e490.out,var_fvar140.in[0]);
+   a1of1 c334;
+   syn::fullseq s_307(c334,c333);
+  syn::expr::nullint<1> e491(var_fvar140.out[0]);
+   syn::expr::null e492;
+   e492.out.r = c334.r; c334.a = e491.out.r; e492.out.d=e491.out.d;
+  syn::expr::nullint<32> e493(var_instruction.out[74]);
+   syn::expr::wrap_to_array<32> e494(e493.out);
+   syn::expr::blk332 e495(e494.out);
+   // wrap and ctl bypass
+   syn::expr::null e496(e495.out);
+   //end expr blk332
+   syn::sdtvar<1> fvar141;
+   syn::var_int_ports<1,1,1> var_fvar141(fvar141);
+   a1of1 c335;
+   syn::transfer<1> s_308(c335, e496.out,var_fvar141.in[0]);
+   a1of1 c336;
+   syn::fullseq s_309(c336,c335);
+  syn::expr::nullint<1> e497(var_fvar141.out[0]);
+   syn::expr::null e498;
+   e498.out.r = c336.r; c336.a = e497.out.r; e498.out.d=e497.out.d;
+   a1of1 c337;
+  syn::expr::nullint<32> e499(var_temp2.out[2]);
+   syn::expr::wrap_to_array<32> e500(e499.out);
+   syn::expr::blk333 e501(e500.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e502(e501.out);
+   //end expr blk333
+   syn::transfer<32> s_310(c337, e502.out,mem__write__data_muxo.m[0]);
+   a1of1 c338;
+  syn::expr::nullint<32> e503(var_temp2.out[3]);
+   syn::expr::wrap_to_array<32> e504(e503.out);
+   syn::expr::blk334 e505(e504.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e506(e505.out);
+   //end expr blk334
+   syn::transfer<32> s_311(c338, e506.out,mem__write__data_muxo.m[1]);
+   a1of1 c339;
+  syn::expr::nullint<32> e507(var_temp2.out[4]);
+   syn::expr::wrap_to_array<32> e508(e507.out);
+   syn::expr::blk335 e509(e508.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e510(e509.out);
+   //end expr blk335
+   syn::transfer<32> s_312(c339, e510.out,mem__write__data_muxo.m[2]);
+   syn::select<3,false> s_313(c330,{e484.out,e492.out,e498.out},{c337,c338,c339});
+   syn::comma<3> s_314(c324,{c325,c327,c329});
+   syn::semi<5> s_315(c297,{c298,c305,c314,c321,c324});
+   a1of1 c340;
+   a1of1 c341;
+   a1of1 c342;
+   a1of1 c343;
+   syn::semi<1> s_316(c342,{c343});
+  syn::expr::nullint<32> e511(var_instruction.out[75]);
+   syn::expr::wrap_to_array<32> e512(e511.out);
+   syn::expr::blk336 e513(e512.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e514(e513.out);
+   //end expr blk336
+   syn::transfer<5> s_317(c343, e514.out,r__s1_muxo.m[5]);
+   a1of1 c344;
+   a1of1 c345;
+   syn::semi<1> s_318(c344,{c345});
+  syn::expr::nullint<32> e515(var_instruction.out[76]);
+   syn::expr::wrap_to_array<32> e516(e515.out);
+   syn::expr::blk337 e517(e516.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e518(e517.out);
+   //end expr blk337
+   syn::transfer<5> s_319(c345, e518.out,r__s2_muxo.m[5]);
+   a1of1 c346;
+   a1of1 c347;
+   syn::semi<1> s_320(c346,{c347});
+   syn::expr::blk338 e519();
+   // wrap and ctl bypass
+   syn::expr::null e520(e519.out);
+   //end expr blk338
+   syn::transfer<1> s_321(c347, e520.out,reg__rw_muxo.m[10]);
+   syn::comma<3> s_322(c341,{c342,c344,c346});
+   a1of1 c348;
+   a1of1 c349;
+   a1of1 c350;
+   syn::semi<1> s_323(c349,{c350});
+   a1of1 c351;
+   a1of1 c352;
+   syn::comma<2> s_324(c350,{c351,c352});
+   syn::recvport<32,32> s_325(c351,reg__read__data1_muxi.m[5],var_temp1.in[14]);   reg__read__data1_muxi.ctrl[5]=c352;
+   a1of1 c353;
+   a1of1 c354;
+   syn::semi<1> s_326(c353,{c354});
+   a1of1 c355;
+   a1of1 c356;
+   syn::comma<2> s_327(c354,{c355,c356});
+   syn::recvport<32,32> s_328(c355,reg__read__data2_muxi.m[5],var_temp2.in[5]);   reg__read__data2_muxi.ctrl[5]=c356;
+   syn::comma<2> s_329(c348,{c349,c353});
+   a1of1 c357;
+   a1of1 c358;
+   a1of1 c359;
+   syn::semi<1> s_330(c358,{c359});
+  syn::expr::nullint<32> e521(var_temp1.out[13]);
+   syn::expr::wrap_to_array<32> e522(e521.out);
+   syn::expr::blk339 e523(e522.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e524(e523.out);
+   //end expr blk339
+   syn::transfer<32> s_331(c359, e524.out,alu__input1_muxo.m[9]);
+   a1of1 c360;
+   a1of1 c361;
+   syn::semi<1> s_332(c360,{c361});
+  syn::expr::nullint<32> e525(var_instruction.out[77]);
+   syn::expr::wrap_to_array<32> e526(e525.out);
+   syn::expr::blk340 e527(e526.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e528(e527.out);
+   //end expr blk340
+   syn::transfer<32> s_333(c361, e528.out,alu__input2_muxo.m[10]);
+   a1of1 c362;
+   a1of1 c363;
+   syn::semi<1> s_334(c362,{c363});
+   syn::expr::blk341 e529();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e530(e529.out);
+   //end expr blk341
+   syn::transfer<4> s_335(c363, e530.out,alu__sel_muxo.m[28]);
+   syn::comma<3> s_336(c357,{c358,c360,c362});
+   a1of1 c364;
+   a1of1 c365;
+   a1of1 c366;
+   syn::comma<2> s_337(c364,{c365,c366});
+   syn::recvport<32,32> s_338(c365,alu__output_muxi.m[9],var_temp1.in[15]);   alu__output_muxi.ctrl[9]=c366;
+   a1of1 c367;
+   a1of1 c368;
+   a1of1 c369;
+   syn::semi<1> s_339(c368,{c369});
+  syn::expr::nullint<32> e531(var_temp1.out[14]);
+   syn::expr::wrap_to_array<32> e532(e531.out);
+   syn::expr::blk342 e533(e532.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e534(e533.out);
+   //end expr blk342
+   syn::transfer<32> s_340(c369, e534.out,mem__address_muxo.m[2]);
+   a1of1 c370;
+   a1of1 c371;
+   syn::semi<1> s_341(c370,{c371});
+   syn::expr::blk343 e535();
+   // wrap and ctl bypass
+   syn::expr::null e536(e535.out);
+   //end expr blk343
+   syn::transfer<1> s_342(c371, e536.out,mem__rw_muxo.m[2]);
+   syn::comma<2> s_343(c367,{c368,c370});
+   a1of1 c372;
+   a1of1 c373;
+   a1of1 c374;
+   syn::comma<2> s_344(c372,{c373,c374});
+   syn::recvport<32,32> s_345(c373,mem__read__data_muxi.m[1],var_temp1.in[16]);   mem__read__data_muxi.ctrl[1]=c374;
+   a1of1 c375;
+   a1of1 c376;
+   a1of1 c377;
+   syn::semi<1> s_346(c376,{c377});
+  syn::expr::nullint<32> e537(var_instruction.out[78]);
+   syn::expr::wrap_to_array<32> e538(e537.out);
+   syn::expr::blk344 e539(e538.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<5> e540(e539.out);
+   //end expr blk344
+   syn::transfer<5> s_347(c377, e540.out,r__d_muxo.m[5]);
+   a1of1 c378;
+   a1of1 c379;
+   syn::semi<1> s_348(c378,{c379});
+   syn::expr::blk345 e541();
+   // wrap and ctl bypass
+   syn::expr::null e542(e541.out);
+   //end expr blk345
+   syn::transfer<1> s_349(c379, e542.out,reg__rw_muxo.m[11]);
+   a1of1 c380;
+   a1of1 c381;
+   syn::semi<1> s_350(c380,{c381});
+  syn::expr::nullint<32> e543(var_instruction.out[79]);
+  syn::expr::nullint<32> e544(var_instruction.out[80]);
+   syn::expr::wrap_to_array<32> e545(e544.out);
+   syn::expr::wrap_to_array<32> e546(e543.out);
+   syn::expr::blk346 e547(e545.out, e546.out);
+   // wrap and ctl bypass
+   syn::expr::null e548(e547.out);
+   //end expr blk346
+   syn::sdtvar<1> fvar142;
+   syn::var_int_ports<1,1,1> var_fvar142(fvar142);
+   a1of1 c382;
+   syn::transfer<1> s_351(c382, e548.out,var_fvar142.in[0]);
+   a1of1 c383;
+   syn::fullseq s_352(c383,c382);
+  syn::expr::nullint<1> e549(var_fvar142.out[0]);
+   syn::expr::null e550;
+   e550.out.r = c383.r; c383.a = e549.out.r; e550.out.d=e549.out.d;
+  syn::expr::nullint<32> e551(var_instruction.out[81]);
+   syn::expr::wrap_to_array<32> e552(e551.out);
+   syn::expr::blk347 e553(e552.out);
+   // wrap and ctl bypass
+   syn::expr::null e554(e553.out);
+   //end expr blk347
+   syn::sdtvar<1> fvar143;
+   syn::var_int_ports<1,1,1> var_fvar143(fvar143);
+   a1of1 c384;
+   syn::transfer<1> s_353(c384, e554.out,var_fvar143.in[0]);
+   a1of1 c385;
+   syn::fullseq s_354(c385,c384);
+  syn::expr::nullint<1> e555(var_fvar143.out[0]);
+   syn::expr::null e556;
+   e556.out.r = c385.r; c385.a = e555.out.r; e556.out.d=e555.out.d;
+  syn::expr::nullint<32> e557(var_instruction.out[82]);
+  syn::expr::nullint<32> e558(var_instruction.out[83]);
+   syn::expr::wrap_to_array<32> e559(e558.out);
+   syn::expr::wrap_to_array<32> e560(e557.out);
+   syn::expr::blk348 e561(e559.out, e560.out);
+   // wrap and ctl bypass
+   syn::expr::null e562(e561.out);
+   //end expr blk348
+   syn::sdtvar<1> fvar144;
+   syn::var_int_ports<1,1,1> var_fvar144(fvar144);
+   a1of1 c386;
+   syn::transfer<1> s_355(c386, e562.out,var_fvar144.in[0]);
+   a1of1 c387;
+   syn::fullseq s_356(c387,c386);
+  syn::expr::nullint<1> e563(var_fvar144.out[0]);
+   syn::expr::null e564;
+   e564.out.r = c387.r; c387.a = e563.out.r; e564.out.d=e563.out.d;
+  syn::expr::nullint<32> e565(var_instruction.out[84]);
+   syn::expr::wrap_to_array<32> e566(e565.out);
+   syn::expr::blk349 e567(e566.out);
+   // wrap and ctl bypass
+   syn::expr::null e568(e567.out);
+   //end expr blk349
+   syn::sdtvar<1> fvar145;
+   syn::var_int_ports<1,1,1> var_fvar145(fvar145);
+   a1of1 c388;
+   syn::transfer<1> s_357(c388, e568.out,var_fvar145.in[0]);
+   a1of1 c389;
+   syn::fullseq s_358(c389,c388);
+  syn::expr::nullint<1> e569(var_fvar145.out[0]);
+   syn::expr::null e570;
+   e570.out.r = c389.r; c389.a = e569.out.r; e570.out.d=e569.out.d;
+  syn::expr::nullint<32> e571(var_instruction.out[85]);
+  syn::expr::nullint<32> e572(var_instruction.out[86]);
+   syn::expr::wrap_to_array<32> e573(e572.out);
+   syn::expr::wrap_to_array<32> e574(e571.out);
+   syn::expr::blk350 e575(e573.out, e574.out);
+   // wrap and ctl bypass
+   syn::expr::null e576(e575.out);
+   //end expr blk350
+   syn::sdtvar<1> fvar146;
+   syn::var_int_ports<1,1,1> var_fvar146(fvar146);
+   a1of1 c390;
+   syn::transfer<1> s_359(c390, e576.out,var_fvar146.in[0]);
+   a1of1 c391;
+   syn::fullseq s_360(c391,c390);
+  syn::expr::nullint<1> e577(var_fvar146.out[0]);
+   syn::expr::null e578;
+   e578.out.r = c391.r; c391.a = e577.out.r; e578.out.d=e577.out.d;
+   a1of1 c392;
+  syn::expr::nullint<32> e579(var_temp1.out[15]);
+   syn::expr::wrap_to_array<32> e580(e579.out);
+   syn::expr::blk351 e581(e580.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e582(e581.out);
+   //end expr blk351
+   syn::transfer<32> s_361(c392, e582.out,reg__write__data_muxo.m[5]);
+   a1of1 c393;
+  syn::expr::nullint<32> e583(var_temp1.out[16]);
+   syn::expr::wrap_to_array<32> e584(e583.out);
+   syn::expr::blk352 e585(e584.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e586(e585.out);
+   //end expr blk352
+   syn::transfer<32> s_362(c393, e586.out,reg__write__data_muxo.m[6]);
+   a1of1 c394;
+  syn::expr::nullint<32> e587(var_temp1.out[17]);
+   syn::expr::wrap_to_array<32> e588(e587.out);
+   syn::expr::blk353 e589(e588.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e590(e589.out);
+   //end expr blk353
+   syn::transfer<32> s_363(c394, e590.out,reg__write__data_muxo.m[7]);
+   a1of1 c395;
+  syn::expr::nullint<32> e591(var_temp1.out[18]);
+   syn::expr::wrap_to_array<32> e592(e591.out);
+   syn::expr::blk354 e593(e592.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e594(e593.out);
+   //end expr blk354
+   syn::transfer<32> s_364(c395, e594.out,reg__write__data_muxo.m[8]);
+   a1of1 c396;
+  syn::expr::nullint<32> e595(var_temp1.out[19]);
+   syn::expr::wrap_to_array<32> e596(e595.out);
+   syn::expr::blk355 e597(e596.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e598(e597.out);
+   //end expr blk355
+   syn::transfer<32> s_365(c396, e598.out,reg__write__data_muxo.m[9]);
+   syn::select<5,false> s_366(c381,{e550.out,e556.out,e564.out,e570.out,e578.out},{c392,c393,c394,c395,c396});
+   syn::comma<3> s_367(c375,{c376,c378,c380});
+   syn::semi<7> s_368(c340,{c341,c348,c357,c364,c367,c372,c375});
+   a1of1 c397;
+   syn::sskip s_369(c397);
+   syn::select<8,true> s_370(c15,{e20.out,e28.out,e36.out,e44.out,e50.out,e58.out,e66.out,e74.out},{c32,c50,c78,c144,c210,c257,c297,c340,c397});
+   a1of1 c398;
+   a1of1 c399;
+   a1of1 c400;
+   syn::semi<1> s_371(c399,{c400});
+   syn::expr::blk356 e599();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<4> e600(e599.out);
+   //end expr blk356
+   syn::transfer<4> s_372(c400, e600.out,alu__sel_muxo.m[29]);
+   a1of1 c401;
+   a1of1 c402;
+   syn::semi<1> s_373(c401,{c402});
+  syn::expr::nullint<1> e601(var_branch__taken.out[0]);
+   syn::expr::blk357 e602(e601.out);
+   // wrap and ctl bypass
+   syn::expr::null e603(e602.out);
+   //end expr blk357
+   syn::sdtvar<1> fvar147;
+   syn::var_int_ports<1,1,1> var_fvar147(fvar147);
+   a1of1 c403;
+   syn::transfer<1> s_374(c403, e603.out,var_fvar147.in[0]);
+   a1of1 c404;
+   syn::fullseq s_375(c404,c403);
+  syn::expr::nullint<1> e604(var_fvar147.out[0]);
+   syn::expr::null e605;
+   e605.out.r = c404.r; c404.a = e604.out.r; e605.out.d=e604.out.d;
+  syn::expr::nullint<1> e606(var_jump.out[0]);
+  syn::expr::nullint<32> e607(var_instruction.out[87]);
+   syn::expr::wrap_to_array<32> e608(e607.out);
+   syn::expr::blk358 e609(e608.out, e606.out);
+   // wrap and ctl bypass
+   syn::expr::null e610(e609.out);
+   //end expr blk358
+   syn::sdtvar<1> fvar148;
+   syn::var_int_ports<1,1,1> var_fvar148(fvar148);
+   a1of1 c405;
+   syn::transfer<1> s_376(c405, e610.out,var_fvar148.in[0]);
+   a1of1 c406;
+   syn::fullseq s_377(c406,c405);
+  syn::expr::nullint<1> e611(var_fvar148.out[0]);
+   syn::expr::null e612;
+   e612.out.r = c406.r; c406.a = e611.out.r; e612.out.d=e611.out.d;
+  syn::expr::nullint<1> e613(var_jump.out[1]);
+  syn::expr::nullint<32> e614(var_instruction.out[88]);
+   syn::expr::wrap_to_array<32> e615(e614.out);
+   syn::expr::blk359 e616(e615.out, e613.out);
+   // wrap and ctl bypass
+   syn::expr::null e617(e616.out);
+   //end expr blk359
+   syn::sdtvar<1> fvar149;
+   syn::var_int_ports<1,1,1> var_fvar149(fvar149);
+   a1of1 c407;
+   syn::transfer<1> s_378(c407, e617.out,var_fvar149.in[0]);
+   a1of1 c408;
+   syn::fullseq s_379(c408,c407);
+  syn::expr::nullint<1> e618(var_fvar149.out[0]);
+   syn::expr::null e619;
+   e619.out.r = c408.r; c408.a = e618.out.r; e619.out.d=e618.out.d;
+   a1of1 c409;
+   a1of1 c410;
+   a1of1 c411;
+   syn::semi<1> s_380(c410,{c411});
+  syn::expr::nullint<32> e620(var_pc.out[3]);
+   syn::expr::wrap_to_array<32> e621(e620.out);
+   syn::expr::blk360 e622(e621.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e623(e622.out);
+   //end expr blk360
+   syn::transfer<32> s_381(c411, e623.out,alu__input1_muxo.m[10]);
+   a1of1 c412;
+   a1of1 c413;
+   syn::semi<1> s_382(c412,{c413});
+  syn::expr::nullint<32> e624(var_instruction.out[89]);
+  syn::expr::nullint<32> e625(var_instruction.out[90]);
+  syn::expr::nullint<32> e626(var_instruction.out[91]);
+  syn::expr::nullint<32> e627(var_instruction.out[92]);
+  syn::expr::nullint<32> e628(var_instruction.out[93]);
+   syn::expr::wrap_to_array<32> e629(e628.out);
+   syn::expr::wrap_to_array<32> e630(e627.out);
+   syn::expr::wrap_to_array<32> e631(e626.out);
+   syn::expr::wrap_to_array<32> e632(e625.out);
+   syn::expr::wrap_to_array<32> e633(e624.out);
+   syn::expr::blk361 e634(e629.out, e630.out, e631.out, e632.out, e633.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e635(e634.out);
+   //end expr blk361
+   syn::transfer<32> s_383(c413, e635.out,alu__input2_muxo.m[11]);
+   syn::comma<2> s_384(c409,{c410,c412});
+   a1of1 c414;
+   a1of1 c415;
+   a1of1 c416;
+   syn::semi<1> s_385(c415,{c416});
+  syn::expr::nullint<32> e636(var_pc.out[4]);
+   syn::expr::wrap_to_array<32> e637(e636.out);
+   syn::expr::blk362 e638(e637.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e639(e638.out);
+   //end expr blk362
+   syn::transfer<32> s_386(c416, e639.out,alu__input1_muxo.m[11]);
+   a1of1 c417;
+   a1of1 c418;
+   syn::semi<1> s_387(c417,{c418});
+  syn::expr::nullint<32> e640(var_instruction.out[94]);
+  syn::expr::nullint<32> e641(var_instruction.out[95]);
+  syn::expr::nullint<32> e642(var_instruction.out[96]);
+  syn::expr::nullint<32> e643(var_instruction.out[97]);
+  syn::expr::nullint<32> e644(var_instruction.out[98]);
+   syn::expr::wrap_to_array<32> e645(e644.out);
+   syn::expr::wrap_to_array<32> e646(e643.out);
+   syn::expr::wrap_to_array<32> e647(e642.out);
+   syn::expr::wrap_to_array<32> e648(e641.out);
+   syn::expr::wrap_to_array<32> e649(e640.out);
+   syn::expr::blk363 e650(e645.out, e646.out, e647.out, e648.out, e649.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e651(e650.out);
+   //end expr blk363
+   syn::transfer<32> s_388(c418, e651.out,alu__input2_muxo.m[12]);
+   syn::comma<2> s_389(c414,{c415,c417});
+   a1of1 c419;
+   a1of1 c420;
+   a1of1 c421;
+   syn::semi<1> s_390(c420,{c421});
+  syn::expr::nullint<32> e652(var_temp2.out[5]);
+   syn::expr::wrap_to_array<32> e653(e652.out);
+   syn::expr::blk364 e654(e653.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e655(e654.out);
+   //end expr blk364
+   syn::transfer<32> s_391(c421, e655.out,alu__input1_muxo.m[12]);
+   a1of1 c422;
+   a1of1 c423;
+   syn::semi<1> s_392(c422,{c423});
+  syn::expr::nullint<32> e656(var_instruction.out[99]);
+   syn::expr::wrap_to_array<32> e657(e656.out);
+   syn::expr::blk365 e658(e657.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e659(e658.out);
+   //end expr blk365
+   syn::transfer<32> s_393(c423, e659.out,alu__input2_muxo.m[13]);
+   syn::comma<2> s_394(c419,{c420,c422});
+   a1of1 c424;
+   a1of1 c425;
+   a1of1 c426;
+   syn::semi<1> s_395(c425,{c426});
+  syn::expr::nullint<32> e660(var_pc.out[5]);
+   syn::expr::wrap_to_array<32> e661(e660.out);
+   syn::expr::blk366 e662(e661.out);
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e663(e662.out);
+   //end expr blk366
+   syn::transfer<32> s_396(c426, e663.out,alu__input1_muxo.m[13]);
+   a1of1 c427;
+   a1of1 c428;
+   syn::semi<1> s_397(c427,{c428});
+   syn::expr::blk367 e664();
+   // wrap and ctl bypass
+   syn::expr::wrap_from_array<32> e665(e664.out);
+   //end expr blk367
+   syn::transfer<32> s_398(c428, e665.out,alu__input2_muxo.m[14]);
+   syn::comma<2> s_399(c424,{c425,c427});
+   syn::select<3,true> s_400(c402,{e605.out,e612.out,e619.out},{c409,c414,c419,c424});
+   syn::comma<2> s_401(c398,{c399,c401});
+   a1of1 c429;
+   a1of1 c430;
+   a1of1 c431;
+   syn::comma<2> s_402(c429,{c430,c431});
+   syn::recvport<32,32> s_403(c430,alu__output_muxi.m[10],var_pc.in[1]);   alu__output_muxi.ctrl[10]=c431;
+   syn::semi<8> s_404(c3,{c4,c9,c12,c13,c14,c15,c398,c429});
+   syn::loop<1> s_405(c2,{e2.out},{c3});
+   syn::semi<2> s_406(c0,{c1,c2});
+/*--- connect reset to go signal ---*/
+   a1of1 c432;
+   syn::sinit s432 (c0);
+ }
+}
+
+defproc sdt_ASAM <: ASAM ()
++{
+  sdt_Reg_File RF;
+  sdt_ALU AL;
+  syn::sdtchan<32> mem_read_data;
+  syn::sdtchan<32> mem_write_data;
+  sdt_Control_Unit CU;
+  syn::sdtchan<32> mem_address;
+  syn::sdtchan<1> mem_rw;
+}
+{
+}
+
